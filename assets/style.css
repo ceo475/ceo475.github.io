@@ -714,6 +714,24 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 }
 .lead-magnet h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); margin-bottom: .35em; }
 .lead-magnet p { margin-bottom: 0; color: var(--ink-soft); font-size: .95rem; }
+.lead-magnet-cta { display: grid; gap: 10px; min-width: 268px; }
+@media (max-width: 780px) {
+  .lead-magnet-cta { min-width: 0; }
+}
+
+/* ---------- 무료 맛보기 상단 띠 ---------- */
+.free-strip {
+  background: linear-gradient(90deg, #e85818 0%, #ff6b2c 55%, #e8b45a 100%);
+  color: #fff;
+  text-align: center;
+  font-size: .9rem;
+  line-height: 1.45;
+  padding: 11px 18px;
+}
+.free-strip a { color: #fff; text-decoration: none; display: inline-block; }
+.free-strip a:hover { text-decoration: underline; }
+.free-strip b { font-weight: 700; }
+@media (max-width: 560px) { .free-strip { font-size: .8rem; padding: 9px 14px; } }
 
 /* ---------- 면책 ---------- */
 .disclaimer {
