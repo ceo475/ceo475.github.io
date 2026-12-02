@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 로켓그로스 마진 계산기 — 진짜 순마진·손익분기 ROAS 10초</title>
+<meta name="description" content="판매가·원가·수수료율·사이즈 6단계·광고 ROAS만 넣으면 부가세 ×1.1을 반영한 건당 순마진과 손익분기 ROAS, 월 순손익을 바로 계산합니다. 초보 암산과 정산서 실제 금액을 나란히 비교하는 무료 계산기.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/calc.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 로켓그로스 진짜 마진·손익분기 ROAS 10초 계산기 (무료)">
+<meta property="og:description" content="부가세 ×1.1을 빼먹은 초보 암산은 흑자를 적자로 바꿉니다. 판매가·원가·수수료율·사이즈·ROAS만 넣고 건당 순마진과 손익분기 ROAS를 확인하세요.">
+<meta property="og:url" content="https://ceo475.github.io/calc.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 마진·손익분기 ROAS 무료 계산기 화면 이미지">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 로켓그로스 마진 계산기 — 순마진·손익분기 ROAS 10초">
+<meta name="twitter:description" content="부가세 ×1.1 반영 순마진, 손익분기 ROAS, 80cm 한 단계 다이어트 절감액까지 한 화면에서. 회원가입 없는 무료 계산기.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 마진 계산기 카드 이미지">
+<!-- 채널 계정: 스레드·인스타그램 @pickle.ai.coupang -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ceo475.github.io/calc.html#app",
+      "name": "쿠팡 로켓그로스 진짜 마진·손익분기 ROAS 10초 계산기",
+      "url": "https://ceo475.github.io/calc.html",
+      "description": "판매가, 매입원가, 카테고리 판매수수료율, 6단계 사이즈 구간, 현재 광고 ROAS, 월 예상 판매수량을 입력하면 부가세 10%를 반영한 건당 순마진, 손익분기 ROAS, 월 순손익, 80cm 한 단계 다이어트 절감액을 즉시 계산합니다.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "browserRequirements": "JavaScript",
+      "author": { "@id": "https://ceo475.github.io/about.html#person" },
+      "publisher": { "@id": "https://ceo475.github.io/#organization" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/calc.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ceo475.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "로켓그로스 마진 계산기", "item": "https://ceo475.github.io/calc.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/calc.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부가세를 왜 ×1.1로 곱하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쿠팡이 공개한 판매수수료율과 입출고·배송 단가는 모두 부가세 별도 금액이기 때문입니다. 정산서에서 실제로 차감되는 금액은 요율과 단가에 10%를 더한 값입니다. 수수료율 10.8%는 실차감 11.88%가 되고, 극소형 물류비 2,050원은 2,255원이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사이즈 구간 단가는 어떤 값을 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쿠팡 로켓그로스 6단계 사이즈 구간의 입출고·배송비를 부가세 별도 기준 단가로 넣었습니다. 극소형 2,050원과 소형 2,300원은 본문 계산 예시와 같은 기준이고, 중형 이상은 공개 요율표의 프로모션 상한(3,350원·3,575원·5,475원·6,975원)을 그대로 씁니다. 실제 청구액은 센터 실측 치수와 프로모션 적용 여부에 따라 달라지므로 Wing 최신 요율표로 다시 대조해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 ROAS는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "건당 순마진을 판매가로 나눈 뒤 100을 곱합니다. 판매가 15,000원에 순마진 6,463원이면 232%이고, 광고 ROAS가 232% 아래로 내려가면 한 개 팔 때마다 손해가 쌓입니다. 부가세를 빼고 계산하면 이 수치를 220%로 착각하게 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보관료·반품 회수비·월 이용료도 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산기에 포함되지 않습니다. 이 계산기는 판매수수료, 입출고·배송비, 매입원가, 광고비만 다룹니다. 보관료는 입고 후 30일이 지나면 붙고, 반품 회수·재입고비는 월 20건을 넘으면 유료이며, 월 매출 100만 원을 넘으면 월 이용료 55,000원이 고정비로 더해집니다. 세 항목은 결과에서 따로 빼서 확인하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과를 저장하거나 공유할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입력값과 결과를 한 번에 복사하는 버튼이 있습니다. 오픈채팅방이나 카페 댓글에 그대로 붙여 넣을 수 있고, 개인정보는 저장하지 않습니다. 새로고침하면 기본값으로 돌아갑니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="calc.html" aria-current="page">무료 계산기</a>
+      <a href="index.html#free">무료 맛보기</a>
+      <a href="index.html#offer">특가 세팅 대행</a>
+      <a href="index.html#ebook">전자책 39,000원</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="calc/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= 히어로 ================= -->
+  <section class="hero tool-hero" aria-labelledby="tool-title">
+    <div class="container">
+      <p class="hero-badge">무료 도구 · 회원가입 없음 · 저장 없음</p>
+      <h1 id="tool-title">쿠팡 로켓그로스<br><span class="accent">진짜 마진·손익분기 ROAS 10초 계산기</span></h1>
+      <p class="lead">판매가 15,000원, 원가 4,500원, 수수료 10.8%, 극소형. 초보 암산으로는 <strong>+12원 흑자</strong>, 정산서는 <strong>건당 −355원 적자</strong>입니다. 부가세 ×1.1 한 줄이 그 차이를 만듭니다.</p>
+      <ul class="tool-stats">
+        <li><b>6단계</b> 사이즈 구간 자동 반영</li>
+        <li><b>×1.1</b> 부가세 포함 실차감</li>
+        <li><b>80cm</b> 한 단계 다이어트 절감액</li>
+        <li><b>복사</b> 오픈채팅 공유용</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 계산기 ================= -->
+  <section class="section mint" id="calc" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Calculator</p>
+        <h2 id="calc-title">숫자 6개만 넣으면 바로 나옵니다</h2>
+        <p>입력하는 즉시 다시 계산됩니다. 판매수수료율은 내 상품의 최하위 세부 카테고리 요율을 Wing에서 확인해 넣으세요.</p>
+      </div>
+
+      <div class="aeo">
+        이 계산기는 판매가, 매입원가, 카테고리 판매수수료율, 6단계 사이즈 구간, 현재 광고 ROAS, 월 예상 판매수량 여섯 개를 입력받아 건당 순마진과 손익분기 ROAS를 계산합니다. 판매수수료와 입출고·배송비에 부가세 10%를 더한 실제 차감액으로 계산하기 때문에, 요율만 빼고 암산한 값과 나란히 비교할 수 있습니다. 계산 결과는 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.
+      </div>
+
+      <div class="calculator">
+        <form class="panel calc-form" id="calcForm" autocomplete="off" aria-label="마진 계산 입력">
+          <p class="panel-title">입력값</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="price">판매가</label>
+              <div class="input-wrap">
+                <input type="number" id="price" name="price" value="15000" min="0" step="100" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cost">매입원가</label>
+              <div class="input-wrap">
+                <input type="number" id="cost" name="cost" value="4500" min="0" step="100" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">통관·운임·바코드 작업비 포함</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="feeRate">판매수수료율</label>
+            <div class="input-wrap">
+              <input type="number" id="feeRate" name="feeRate" value="10.8" min="0" max="50" step="0.1" inputmode="decimal">
+              <span class="unit">%</span>
+            </div>
+            <span class="hint">부가세 별도 요율. 생활용품 7.8~10.8% · 뷰티 9.6% · 가전 4.5~7.8%</span>
+          </div>
+
+          <div class="field">
+            <label for="size">사이즈 구간 (포장 후 세 변의 합·무게)</label>
+            <select id="size" name="size">
+              <option value="xs" selected>극소형 · 80cm 이하 · 물류 2,050원</option>
+              <option value="s">소형 · 100cm 이하 · 물류 2,300원</option>
+              <option value="m">중형 · 120cm 이하 · 물류 3,350원</option>
+              <option value="l1">대형 1 · 140cm 이하 · 물류 3,575원</option>
+              <option value="l2">대형 2 · 160cm 이하 · 물류 5,475원</option>
+              <option value="xl">특대형 · 250cm 이하 · 물류 6,975원</option>
+            </select>
+            <span class="hint">단가는 입출고+배송 합계, 부가세 별도. 계산기가 ×1.1을 붙입니다.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="roas">현재 광고 ROAS</label>
+              <div class="input-wrap">
+                <input type="number" id="roas" name="roas" value="220" min="1" step="10" inputmode="numeric">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="qty">월 예상 판매수량</label>
+              <div class="input-wrap">
+                <input type="number" id="qty" name="qty" value="500" min="0" step="10" inputmode="numeric">
+                <span class="unit">개</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button type="button" class="btn btn-outline btn-sm" id="resetBtn">기본 예시로 되돌리기</button>
+            <p class="form-note">입력값은 저장되지 않습니다.</p>
+          </div>
+        </form>
+
+        <div class="panel result-panel" aria-live="polite" id="resultPanel">
+          <p class="panel-title">계산 결과</p>
+
+          <div class="verdict bad" id="verdict">
+            <span class="big" id="verdictBig">계산 중…</span>
+            <small id="verdictSmall"></small>
+          </div>
+
+          <div class="calc">
+            <dl>
+              <div class="row"><dt>판매가</dt><dd id="rPrice">15,000원</dd></div>
+              <div class="row"><dt id="feeLabel">− 판매수수료 (10.8% × 1.1)</dt><dd id="rFee">−1,782원</dd></div>
+              <div class="row"><dt id="logiLabel">− 입출고·배송비 (2,050원 × 1.1)</dt><dd id="rLogi">−2,255원</dd></div>
+              <div class="row"><dt>= 정산 예정액</dt><dd id="rSettle">10,963원</dd></div>
+              <div class="row"><dt>− 총매입 원가</dt><dd id="rCost">−4,500원</dd></div>
+              <div class="row total"><dt>광고 전 순마진</dt><dd id="rMargin">6,463원 (43.1%)</dd></div>
+              <div class="row"><dt>− 광고비 (ROAS 220% → 건당)</dt><dd id="rAd">−6,818원</dd></div>
+              <div class="row total"><dt>광고 후 건당 순손익</dt><dd id="rAfter" class="neg">−355원</dd></div>
+              <div class="row total"><dt>손익분기 ROAS</dt><dd id="rBep">232%</dd></div>
+            </dl>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span>월 순손익 (건당 × 수량)</span>
+              <b id="kMonth" class="neg">−177,500원</b>
+              <small id="kMonthSub">500개 기준</small>
+            </div>
+            <div class="kpi">
+              <span>부가세 누락 착시</span>
+              <b id="kLeak" class="neg">367원/건</b>
+              <small id="kLeakSub">초보 암산이 부풀린 마진</small>
+            </div>
+            <div class="kpi">
+              <span>초보 암산 기준 건당</span>
+              <b id="kNaive" class="pos">+12원</b>
+              <small id="kNaiveSub">부가세 빼고 계산하면</small>
+            </div>
+            <div class="kpi">
+              <span>한 단계 다이어트 절감</span>
+              <b id="kDiet">0원/월</b>
+              <small id="kDietSub">이미 최저 구간</small>
+            </div>
+          </div>
+
+          <p class="diet-line" id="dietLine">극소형은 6단계 중 가장 낮은 구간입니다. 포장을 75~77cm로 유지해 경계선을 지키는 것이 목표입니다.</p>
+
+          <div class="copy-row">
+            <button type="button" class="btn btn-primary btn-sm" id="copyBtn">📋 계산 결과 복사하기</button>
+            <span class="copy-msg" id="copyMsg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 초보 암산 vs 정산서 ================= -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Beginner vs statement</p>
+        <h2 id="compare-title">초보 암산과 정산서는 어디서 갈라지나</h2>
+        <p>같은 상품, 같은 판매가인데 마지막 줄의 부호가 바뀝니다. 갈라지는 곳은 딱 두 줄입니다.</p>
+      </div>
+
+      <div class="aeo">
+        차이는 판매수수료와 입출고·배송비 두 줄에서만 생깁니다. 공개 요율표와 물류 단가는 부가세 별도 금액이라 정산서에서는 1.1배로 차감되고, 판매가 15,000원·수수료 10.8%·극소형 기준으로 판매수수료는 1,620원이 아니라 1,782원, 물류비는 2,050원이 아니라 2,255원입니다. 두 줄 합계 367원이 건당 마진을 부풀려 흑자를 적자로 뒤집습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 초보 암산 vs 실제 정산서 — 판매가 15,000원 · 원가 4,500원 · 수수료 10.8% · 극소형 기준</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">초보 암산 (부가세 누락)</th>
+              <th scope="col">정산서 실제 (×1.1)</th>
+              <th scope="col">차이</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">판매수수료</th>
+              <td class="num">1,620원</td>
+              <td class="num">1,782원</td>
+              <td class="num">−162원</td>
+            </tr>
+            <tr>
+              <th scope="row">입출고·배송비</th>
+              <td class="num">2,050원</td>
+              <td class="num">2,255원</td>
+              <td class="num">−205원</td>
+            </tr>
+            <tr>
+              <th scope="row">광고 전 순마진</th>
+              <td class="num">6,830원</td>
+              <td class="num">6,463원</td>
+              <td class="num">−367원</td>
+            </tr>
+            <tr>
+              <th scope="row">손익분기 ROAS</th>
+              <td class="num">220%</td>
+              <td class="num">232%</td>
+              <td class="num">12%p</td>
+            </tr>
+            <tr>
+              <th scope="row">ROAS 220%에서 건당 손익</th>
+              <td class="num">+12원</td>
+              <td class="num">−355원</td>
+              <td class="num">−367원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">부가세를 빼고 계산하면 손익분기 ROAS를 12%p 낮게 잡게 됩니다. 그 12%p가 “조금 더 써도 본전”이라는 착각을 만듭니다.</p>
+      </div>
+
+      <div class="grid grid-2" style="align-items:start">
+        <div>
+          <h3>계산식은 두 줄입니다</h3>
+          <pre style="background:#0d1420;color:#e8f5ec;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.6"><code>순마진 = 판매가 − (수수료×1.1) − (물류비×1.1) − 원가
+손익분기 ROAS(%) = 판매가 ÷ 순마진 × 100
+
+광고 후 손익 = 순마진 − (판매가 ÷ ROAS × 100)</code></pre>
+          <p style="font-size:.92rem;color:var(--ink-soft)">손익분기 ROAS가 232%라면, ROAS 232%에서 광고비가 순마진과 정확히 같아집니다. 그보다 낮으면 팔수록 손해이고, 높으면 남습니다.</p>
+        </div>
+        <div>
+          <h3>계산기에 넣은 것과 넣지 않은 것</h3>
+          <ul class="scope-list">
+            <li><b>넣었습니다</b> — 판매수수료(×1.1), 입출고·배송비(×1.1), 매입원가, 광고비, 월 판매수량</li>
+            <li><b>넣지 않았습니다</b> — 보관료(입고 30일 초과), 반품 회수·재입고비(월 20건 초과), 월 이용료 55,000원(월 매출 100만 원 초과)</li>
+            <li><b>이유</b> — 앞의 세 항목은 재고 회전과 반품률에 따라 달라져 상품 1개 계산에 고정값으로 넣을 수 없습니다. 대신 아래에서 따로 점검하십시오.</li>
+          </ul>
+          <p class="table-note">Wing 최신 요율표와 실제 정산서를 대조하는 것이 마지막 단계입니다. 계산기는 판단을 돕는 도구이고, 정산 금액을 보장하지 않습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 80cm 다이어트 ================= -->
+  <section class="section dark" id="diet" aria-labelledby="diet-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">80cm line</p>
+        <h2 id="diet-title">80cm 경계 하나로 건당 275원, 월 13만 원</h2>
+        <p>사이즈 구간은 사람이 줄자로 재지 않고 컨베이어 레이저가 가장 튀어나온 끝을 잽니다.</p>
+      </div>
+
+      <div class="aeo">
+        로켓그로스 입출고·배송비는 포장 후 세 변의 합과 무게 중 더 높은 구간으로 정해집니다. 극소형(80cm 이하·2kg 이하)과 소형(100cm 이하·5kg 이하)의 단가 차이는 부가세 별도 250원, 포함 275원입니다. 79cm로 재었는데 OPP 비닐 날개가 2cm 삐져나와 81cm로 찍히면 그 순간 소형 요금이 붙고, 월 500개면 13만 7,500원이 사라집니다.
+      </div>
+
+      <div class="table-wrap" style="background:transparent;border-color:rgba(255,255,255,.14)">
+        <table class="tier-table" style="color:#dbe4ee">
+          <caption style="color:#93a2b5">표 2. 사이즈 6단계와 계산기 기준 단가 (부가세 별도)</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">구간</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">세 변의 합</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">무게</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">계산기 단가</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">×1.1</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">이 가격에서 순마진</th>
+            </tr>
+          </thead>
+          <tbody id="tierBody">
+            <tr><th scope="row">극소형</th><td>80cm 이하</td><td>2kg 이하</td><td class="num">2,050원</td><td class="num">2,255원</td><td class="num">6,463원</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note" style="color:#93a2b5">극소형·소형은 본문 계산 예시와 같은 기준 단가(2,050원·2,300원), 중형 이상은 공개 요율표의 프로모션 상한을 씁니다. 실제 청구는 센터 실측과 프로모션 적용에 따라 다릅니다.</p>
+      </div>
+
+      <div class="proof" style="margin-top:26px">
+        <div class="proof-item">
+          <span class="tick" aria-hidden="true">1</span>
+          <div><b>줄이는 순서 1 — 컬러 박스 벗기기</b><span>공장 컬러 단상자를 벗기고 밀착 폴리백으로 바꾸면 세 변이 10~15cm 줄어 소형이 극소형으로 내려갑니다.</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="tick" aria-hidden="true">2</span>
+          <div><b>줄이는 순서 2 — 분리·중첩 포장</b><span>수납함·선반은 다리를 분리해 납작하게 눕힙니다. 중형이 소형으로 내려가는 가장 빠른 길입니다.</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="tick" aria-hidden="true">3</span>
+          <div><b>줄이는 순서 3 — 비닐 날개·헤더 제거</b><span>마트 진열용 걸이와 OPP 봉투 끝단은 레이저 스캐너에 그대로 길이로 잡힙니다. 2cm가 250원입니다.</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="tick" aria-hidden="true">4</span>
+          <div><b>목표는 경계선 3~5cm 안쪽</b><span>극소형을 노린다면 75~77cm. 레이저 오차와 포장 여유를 감안한 계산입니다.</span></div>
+        </div>
+      </div>
+
+      <p style="margin-top:24px;color:#b9c6d6;font-size:.92rem">계산기에서 사이즈 구간을 한 단계 올려 보면 같은 상품의 순마진이 얼마나 빠지는지 바로 보입니다. 반대로 지금 소형·중형이라면 한 단계 내리는 것만으로 월 절감액이 계산됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= CTA 3종 ================= -->
+  <section class="section" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next step</p>
+        <h2 id="next-title">계산은 여기서 끝, 다음은 내 상품에 적용하는 일</h2>
+        <p>계산기로 숫자는 나왔습니다. 남은 것은 포장·상세페이지·광고 컷라인을 실제로 바꾸는 일입니다.</p>
+      </div>
+
+      <div class="cta-3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3>1:1 세팅 대행</h3>
+          <p class="price-line">99,000원<small>정가 299,000원 · 72시간 한정 · 선착순 15명</small></p>
+          <ul>
+            <li>소싱 5단계 검증 시트</li>
+            <li>7단 상세페이지 카피·구성</li>
+            <li>자동화 프롬프트 5종 + 90분 세션</li>
+          </ul>
+          <a class="btn btn-primary" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="calc/odkcy" rel="noopener">99,000원으로 신청하기</a>
+        </article>
+
+        <article class="card">
+          <span class="num">2</span>
+          <h3>3종 풀패키지</h3>
+          <p class="price-line">69,000원<small>정가 87,000원 · 소싱 + 상세페이지 + 상품등록</small></p>
+          <ul>
+            <li>PDF 146쪽 · 프롬프트 32종</li>
+            <li>소명서 템플릿 3종</li>
+            <li>결제 즉시 다운로드</li>
+          </ul>
+          <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="calc/r4kou" rel="noopener">69,000원으로 3종 받기</a>
+        </article>
+
+        <article class="card">
+          <span class="num">3</span>
+          <h3>무료 맛보기 PDF 10쪽</h3>
+          <p class="price-line">0원<small>결제·회원가입 없이 바로 다운로드</small></p>
+          <ul>
+            <li>수수료·마진 계산 5단계</li>
+            <li>80cm 방어 체크리스트</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <a class="btn btn-gold" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" data-goatcounter-click="calc/free-sample-10p" download>무료 PDF 받기</a>
+        </article>
+      </div>
+      <p class="table-note" style="margin-top:16px">수익을 보장하지 않습니다. 계산 구조·문장·세팅을 제공하고, 결과는 상품과 시장과 실행에 따라 달라집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">계산기에 대해 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 부가세를 왜 ×1.1로 곱하나요?</h3>
+          <p>쿠팡이 공개한 판매수수료율과 입출고·배송 단가는 모두 부가세 별도 금액이기 때문입니다. 정산서에서 실제로 차감되는 금액은 요율과 단가에 10%를 더한 값입니다. 수수료율 10.8%는 실차감 11.88%가 되고, 극소형 물류비 2,050원은 2,255원이 됩니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 사이즈 구간 단가는 어떤 값을 쓰나요?</h3>
+          <p>6단계 사이즈 구간의 입출고·배송비를 부가세 별도 기준 단가로 넣었습니다. 극소형 2,050원과 소형 2,300원은 본문 계산 예시와 같은 기준이고, 중형 이상은 공개 요율표의 프로모션 상한(3,350원·3,575원·5,475원·6,975원)을 씁니다. 실제 청구액은 센터 실측 치수와 프로모션 적용 여부에 따라 달라지므로 Wing 최신 요율표로 다시 대조하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 손익분기 ROAS는 어떻게 계산하나요?</h3>
+          <p>건당 순마진을 판매가로 나눈 뒤 100을 곱합니다. 판매가 15,000원에 순마진 6,463원이면 232%이고, 광고 ROAS가 232% 아래로 내려가면 한 개 팔 때마다 손해가 쌓입니다. 부가세를 빼고 계산하면 이 수치를 220%로 착각하게 됩니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 보관료·반품 회수비·월 이용료도 계산되나요?</h3>
+          <p>계산기에 포함되지 않습니다. 이 계산기는 판매수수료, 입출고·배송비, 매입원가, 광고비만 다룹니다. 보관료는 입고 후 30일이 지나면 붙고, 반품 회수·재입고비는 월 20건을 넘으면 유료이며, 월 매출 100만 원을 넘으면 월 이용료 55,000원이 고정비로 더해집니다. 세 항목은 결과에서 따로 빼서 확인하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 계산 결과를 저장하거나 공유할 수 있나요?</h3>
+          <p>입력값과 결과를 한 번에 복사하는 버튼이 있습니다. 오픈채팅방이나 카페 댓글에 그대로 붙여 넣을 수 있고, 개인정보는 저장하지 않습니다. 새로고침하면 기본값으로 돌아갑니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">이번 달 광고, 손익분기 위에서 돌고 있습니까</h2>
+      <p>숫자를 한 번 넣어 보면 광고를 끄거나 줄일지, 포장을 줄일지가 바로 정해집니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold btn-lg" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" data-goatcounter-click="calc/free-sample-10p" download>🎁 무료 맛보기 PDF (10쪽) 받기</a>
+        <a class="btn btn-primary btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="calc/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="calc/r4kou" rel="noopener">3종 풀패키지 69,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 계산기는 판매수수료·입출고·배송비·매입원가·광고비만 반영합니다. 보관료, 반품 회수·재입고비, 월 이용료, 반품률은 포함하지 않습니다.</li>
+        <li>수수료율·물류 단가는 2026년 11월 기준 공개 요율을 정리한 값이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실제 정산 전 Wing 최신 요율표와 대조하십시오.</li>
+        <li>세무·법률·인증 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오.</li>
+        <li>이 계산기는 정보 제공 목적의 무료 도구이며, 특정 수익을 보장하지 않습니다.</li>
+        <li>입력값은 서버로 전송되지 않고 브라우저 안에서만 계산되며, 개인정보를 수집하지 않습니다(방문 통계는 쿠키 없는 GoatCounter 사용).</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>상품</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="calc/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="calc/r4kou" rel="noopener">3종 풀패키지 69,000원</a></li>
+          <li><a href="index.html#ebook">전자책 39,000원</a></li>
+          <li><a href="index.html#series">3종 시리즈 각 29,000원</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>채널·문의</h2>
+        <ul>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>스레드·인스타그램 — <a href="https://www.threads.net/@pickle.ai.coupang" data-goatcounter-click="sns/threads" rel="noopener">@pickle.ai.coupang</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+          <li><a href="about.html">운영자 소개(About)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-03. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 특가<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="calc/odkcy" rel="noopener">신청하기</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SIZES = [
+    { key: "xs", name: "극소형", base: 2050, prev: null },
+    { key: "s", name: "소형", base: 2300, prev: "xs" },
+    { key: "m", name: "중형", base: 3350, prev: "s" },
+    { key: "l1", name: "대형 1", base: 3575, prev: "m" },
+    { key: "l2", name: "대형 2", base: 5475, prev: "l1" },
+    { key: "xl", name: "특대형", base: 6975, prev: "l2" }
+  ];
+  var DEFAULTS = { price: 15000, cost: 4500, feeRate: 10.8, size: "xs", roas: 220, qty: 500 };
+
+  var el = function (id) { return document.getElementById(id); };
+  var inputPrice = el("price"), inputCost = el("cost"), inputFee = el("feeRate");
+  var inputSize = el("size"), inputRoas = el("roas"), inputQty = el("qty");
+
+  function toNumber(node, fallback) {
+    var raw = String(node.value == null ? "" : node.value).replace(/[^0-9.\-]/g, "");
+    var n = Number(raw);
+    return isFinite(n) ? n : fallback;
+  }
+  function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+  function won(n) { return Math.round(Math.abs(n)).toLocaleString("ko-KR"); }
+  function money(n) { return (n < 0 ? "−" : "") + won(n) + "원"; }
+  function signed(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + won(n) + "원"; }
+  function pct(n) { return n.toFixed(1) + "%"; }
+
+  function sizeByKey(key) {
+    for (var i = 0; i < SIZES.length; i++) { if (SIZES[i].key === key) { return SIZES[i]; } }
+    return SIZES[0];
+  }
+  function sizeIndex(key) {
+    for (var i = 0; i < SIZES.length; i++) { if (SIZES[i].key === key) { return i; } }
+    return 0;
+  }
+
+  var state = null;
+
+  function compute() {
+    var price = clamp(toNumber(inputPrice, DEFAULTS.price), 0, 100000000);
+    var cost = clamp(toNumber(inputCost, DEFAULTS.cost), 0, 100000000);
+    var feeRate = clamp(toNumber(inputFee, DEFAULTS.feeRate), 0, 50);
+    var roas = clamp(toNumber(inputRoas, DEFAULTS.roas), 0, 100000);
+    var qty = clamp(Math.round(toNumber(inputQty, DEFAULTS.qty)), 0, 10000000);
+    var size = sizeByKey(inputSize.value);
+
+    var feeReal = Math.round(price * feeRate / 100 * 1.1);
+    var feeNaive = Math.round(price * feeRate / 100);
+    var logiReal = Math.round(size.base * 1.1);
+    var logiNaive = Math.round(size.base);
+
+    var settle = price - feeReal - logiReal;
+    var margin = settle - cost;
+    var marginRate = price > 0 ? margin / price * 100 : 0;
+    var bep = margin > 0 ? Math.round(price / margin * 100) : null;
+
+    var adCost = roas > 0 ? Math.round(price / (roas / 100)) : 0;
+    var after = margin - adCost;
+    var month = after * qty;
+
+    var naiveMargin = price - feeNaive - logiNaive - cost;
+    var naiveBep = naiveMargin > 0 ? Math.round(price / naiveMargin * 100) : null;
+    var naiveAfter = naiveMargin - adCost;
+    var leak = naiveMargin - margin;
+
+    var idx = sizeIndex(size.key);
+    var downBase = idx > 0 ? SIZES[idx - 1].base : null;
+    var dietUnit = downBase === null ? 0 : Math.round((size.base - downBase) * 1.1);
+    var dietMonth = dietUnit * qty;
+
+    return {
+      price: price, cost: cost, feeRate: feeRate, roas: roas, qty: qty, size: size, idx: idx,
+      feeReal: feeReal, feeNaive: feeNaive, logiReal: logiReal, logiNaive: logiNaive,
+      settle: settle, margin: margin, marginRate: marginRate, bep: bep,
+      adCost: adCost, after: after, month: month,
+      naiveMargin: naiveMargin, naiveBep: naiveBep, naiveAfter: naiveAfter, leak: leak,
+      downBase: downBase, dietUnit: dietUnit, dietMonth: dietMonth
+    };
+  }
+
+  function render() {
+    var d = compute();
+    state = d;
+
+    el("rPrice").textContent = money(d.price);
+    el("rFee").textContent = "−" + won(d.feeReal) + "원";
+    el("feeLabel").textContent = "− 판매수수료 (" + d.feeRate.toFixed(1) + "% × 1.1)";
+    el("logiLabel").textContent = "− 입출고·배송비 (" + won(d.size.base) + "원 × 1.1)";
+    el("rLogi").textContent = "−" + won(d.logiReal) + "원";
+    el("rSettle").textContent = money(d.settle);
+    el("rCost").textContent = "−" + won(d.cost) + "원";
+    el("rMargin").textContent = money(d.margin) + " (" + pct(d.marginRate) + ")";
+    el("rAd").textContent = "−" + won(d.adCost) + "원";
+    el("rAfter").textContent = signed(d.after);
+    el("rAfter").className = d.after < 0 ? "neg" : "pos";
+
+    var bepNode = el("rBep");
+    if (d.bep === null) {
+      bepNode.textContent = "계산 불가 (순마진 0 이하)";
+      bepNode.className = "neg";
+    } else {
+      bepNode.textContent = d.bep + "%";
+      bepNode.className = d.roas < d.bep ? "neg" : "pos";
+    }
+
+    // KPI
+    var kMonth = el("kMonth");
+    kMonth.textContent = signed(d.month);
+    kMonth.className = d.month < 0 ? "neg" : "pos";
+    el("kMonthSub").textContent = won(d.qty) + "개 × " + signed(d.after) + "/건";
+
+    var kLeak = el("kLeak");
+    kLeak.textContent = won(d.leak) + "원/건";
+    kLeak.className = d.leak > 0 ? "neg" : "";
+    el("kLeakSub").textContent = "월 " + won(d.leak * d.qty) + "원 부풀려 보임";
+
+    var kNaive = el("kNaive");
+    kNaive.textContent = signed(d.naiveAfter);
+    kNaive.className = d.naiveAfter < 0 ? "neg" : "pos";
+    el("kNaiveSub").textContent = d.naiveBep === null
+      ? "부가세 빼면 순마진이 0 이하"
+      : "초보 BEP ROAS " + d.naiveBep + "%";
+
+    var kDiet = el("kDiet");
+    kDiet.textContent = d.idx === 0 ? "0원/월" : won(d.dietMonth) + "원/월";
+    kDiet.className = d.idx === 0 ? "" : "pos";
+    el("kDietSub").textContent = d.idx === 0
+      ? "이미 최저 구간(극소형)"
+      : d.size.name + " → " + SIZES[d.idx - 1].name + " (" + won(d.dietUnit) + "원/건)";
+
+    var dietLine = el("dietLine");
+    if (d.idx === 0) {
+      dietLine.innerHTML = "지금은 <b>극소형</b>입니다. 더 내릴 구간이 없으니 포장 후 세 변의 합을 <b>75~77cm</b>로 유지해 경계선(80cm)을 지키는 것이 목표입니다. 화면의 사이즈 구간을 소형으로 바꾸면 한 단계 차이를 직접 볼 수 있습니다.";
+    } else {
+      dietLine.innerHTML = "한 단계만 내려도 <b>건당 " + won(d.dietUnit) + "원</b>, <b>월 " + won(d.dietMonth) + "원</b>이 남습니다. " + d.size.name + "(" + won(d.size.base) + "원) → " + SIZES[d.idx - 1].name + "(" + won(d.downBase) + "원) 기준입니다.";
+    }
+
+    // 판정 배너
+    var verdict = el("verdict");
+    var big = el("verdictBig");
+    var small = el("verdictSmall");
+    verdict.className = "verdict bad";
+
+    if (d.margin <= 0) {
+      big.textContent = "이 조합은 광고 전부터 마이너스입니다";
+      small.textContent = "판매가에서 수수료·물류비·원가를 빼면 " + signed(d.margin) + "입니다. 광고를 줄이는 문제가 아니라 판매가·원가·포장 구조를 다시 잡아야 합니다.";
+    } else if (d.after < 0 && d.naiveAfter >= 0) {
+      verdict.className = "verdict bad";
+      big.textContent = "초보 암산 " + signed(d.naiveAfter) + " · 실제 " + signed(d.after) + " 적자";
+      small.textContent = "부가세 ×1.1을 빼면 수수료·물류비가 " + won(d.leak) + "원 더 나갑니다. 지금 ROAS " + d.roas + "%는 손익분기 " + d.bep + "%보다 낮아, 한 개 팔 때마다 " + won(d.after) + "원씩 잃습니다.";
+    } else if (d.after < 0) {
+      big.textContent = "지금 ROAS " + d.roas + "%는 손익분기 " + d.bep + "% 아래";
+      small.textContent = "건당 " + signed(d.after) + ", 월 " + signed(d.month) + "입니다. 광고를 끄거나 ROAS를 " + d.bep + "% 위로 올리기 전에는 판매량이 늘수록 손실도 늘어납니다.";
+    } else {
+      verdict.className = "verdict good";
+      big.textContent = "건당 " + signed(d.after) + " 흑자 · 손익분기 ROAS " + d.bep + "%";
+      small.textContent = "월 " + won(d.qty) + "개면 " + signed(d.month) + "입니다. 다만 보관료·반품 회수비·월 이용료는 별도이므로, 30일 내 소진과 반품률을 함께 확인하십시오.";
+    }
+    if (d.bep === null && d.margin <= 0) {
+      small.textContent = "순마진이 0 이하라 손익분기 ROAS를 계산할 수 없습니다. 이 상태에서는 어떤 ROAS에서도 광고는 손실입니다.";
+    }
+
+    // 사이즈 구간 표
+    var body = el("tierBody");
+    var rows = "";
+    for (var i = 0; i < SIZES.length; i++) {
+      var s = SIZES[i];
+      var logi = Math.round(s.base * 1.1);
+      var m = d.price - d.feeReal - logi - d.cost;
+      var isCur = i === d.idx;
+      rows += "<tr" + (isCur ? ' class="is-current"' : "") + ">"
+        + '<th scope="row">' + s.name + (isCur ? '<span class="tier-badge">현재</span>' : "") + "</th>"
+        + "<td>" + (s.key === "xs" ? "80cm 이하" : s.key === "s" ? "100cm 이하" : s.key === "m" ? "120cm 이하" : s.key === "l1" ? "140cm 이하" : s.key === "l2" ? "160cm 이하" : "250cm 이하") + "</td>"
+        + "<td>" + (s.key === "xs" ? "2kg 이하" : s.key === "s" ? "5kg 이하" : s.key === "m" ? "10kg 이하" : s.key === "l1" ? "15kg 이하" : s.key === "l2" ? "20kg 이하" : "30kg 이하") + "</td>"
+        + '<td class="num">' + won(s.base) + "원</td>"
+        + '<td class="num">' + won(logi) + "원</td>"
+        + '<td class="num">' + money(m) + "</td>"
+        + "</tr>";
+    }
+    body.innerHTML = rows;
+
+    window.__calcState = d;
+  }
+
+  function buildShareText(d) {
+    var lines = [];
+    lines.push("[쿠팡 로켓그로스 마진 계산]");
+    lines.push("판매가 " + won(d.price) + "원 / 원가 " + won(d.cost) + "원 / 수수료 " + d.feeRate.toFixed(1) + "% / " + d.size.name + "(" + won(d.size.base) + "원)");
+    lines.push("· 판매수수료(×1.1): " + won(d.feeReal) + "원");
+    lines.push("· 입출고·배송(×1.1): " + won(d.logiReal) + "원");
+    lines.push("· 정산 예정액: " + won(d.settle) + "원 → 건당 순마진 " + won(d.margin) + "원 (" + pct(d.marginRate) + ")");
+    lines.push("· 손익분기 ROAS: " + (d.bep === null ? "계산 불가" : d.bep + "%"));
+    lines.push("· 현재 ROAS " + d.roas + "% → 건당 " + signed(d.after) + " / 월 " + signed(d.month));
+    lines.push("· 초보 암산(부가세 누락)은 " + signed(d.naiveAfter) + " → 부가세 " + won(d.leak) + "원 착시");
+    if (d.idx > 0) {
+      lines.push("· " + d.size.name + " → " + SIZES[d.idx - 1].name + " 한 단계: 월 " + won(d.dietMonth) + "원 절감");
+    }
+    lines.push("계산: https://ceo475.github.io/calc.html");
+    return lines.join("\n");
+  }
+
+  function copyText(text, done, fail) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done, fail); });
+      return;
+    }
+    fallbackCopy(text, done, fail);
+  }
+  function fallbackCopy(text, done, fail) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) { done(); } else { fail(); }
+  }
+
+  var copyMsg = el("copyMsg");
+  var copyBtn = el("copyBtn");
+  copyBtn.addEventListener("click", function () {
+    var text = buildShareText(state || compute());
+    copyText(text, function () {
+      copyMsg.textContent = "복사됐습니다. 오픈채팅방에 붙여 넣으세요.";
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: "calc/copy-result", title: "계산 결과 복사", event: true });
+      }
+      window.setTimeout(function () { copyMsg.textContent = ""; }, 4000);
+    }, function () {
+      copyMsg.textContent = "복사가 막혔습니다. 결과를 길게 눌러 직접 선택해 주세요.";
+      copyMsg.style.color = "#c2410c";
+      window.setTimeout(function () { copyMsg.textContent = ""; copyMsg.style.color = ""; }, 5000);
+    });
+  });
+
+  el("resetBtn").addEventListener("click", function () {
+    inputPrice.value = DEFAULTS.price;
+    inputCost.value = DEFAULTS.cost;
+    inputFee.value = DEFAULTS.feeRate;
+    inputSize.value = DEFAULTS.size;
+    inputRoas.value = DEFAULTS.roas;
+    inputQty.value = DEFAULTS.qty;
+    render();
+  });
+
+  [inputPrice, inputCost, inputFee, inputRoas, inputQty].forEach(function (node) {
+    node.addEventListener("input", render);
+    node.addEventListener("change", render);
+  });
+  inputSize.addEventListener("change", render);
+
+  render();
+})();
+</script>
+
+</body>
+</html>
