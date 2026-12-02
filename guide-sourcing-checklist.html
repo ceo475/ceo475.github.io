@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 로켓그로스 소싱 체크리스트 — 사입 마진 계산으로 적자 상품 피하기</title>
+<meta name="description" content="쿠팡 로켓그로스 소싱을 수요·경쟁·마진·공급·리스크 5단계로 거르는 체크리스트입니다. 원가율 50%, 순마진율 22%, 건당 4,000원 통과선과 사입 마진 계산 5단계, 실측 탈락 3건을 표로 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/guide-sourcing-checklist.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 로켓그로스 소싱 체크리스트 — 사입 마진 계산으로 적자 상품 피하기">
+<meta property="og:description" content="수요·경쟁·마진·공급·리스크 5단계 검증과 원가율 50%·순마진율 22%·건당 4,000원 통과선. 실측 탈락 사례로 보는 적자 패턴.">
+<meta property="og:url" content="https://ceo475.github.io/guide-sourcing-checklist.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 소싱 5단계 체크리스트 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 로켓그로스 소싱 체크리스트 — 5단계 검증과 마진 계산">
+<meta name="twitter:description" content="발주 전 5분. 수요·경쟁·마진·공급·리스크로 거르고, 원가율 50%·순마진 22%·건당 4,000원으로 판정합니다.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 소싱 체크리스트 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ceo475.github.io/guide-sourcing-checklist.html#article",
+      "headline": "쿠팡 로켓그로스 소싱 체크리스트 — 사입 마진 계산으로 적자 상품 피하기",
+      "description": "수요·경쟁·마진·공급·리스크 5단계 검증 기준과 사입 마진 계산 5단계, 원가율 50%·순마진율 22%·건당 4,000원 통과선, 실측 탈락 사례를 정리한 소싱 가이드입니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "articleSection": "쿠팡 로켓그로스 소싱",
+      "keywords": ["쿠팡 로켓그로스 소싱", "사입 마진 계산", "적자 상품 피하기", "목표 매입가 상한", "소싱 체크리스트"],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": { "@id": "https://ceo475.github.io/guide-sourcing-checklist.html" },
+      "image": "https://ceo475.github.io/assets/og-image.png",
+      "isPartOf": { "@id": "https://ceo475.github.io/guides.html#collection" },
+      "about": [
+        { "@type": "Thing", "name": "쿠팡 로켓그로스 상품 소싱" },
+        { "@type": "Thing", "name": "사입 마진 계산" },
+        { "@type": "Thing", "name": "목표 매입가 상한" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/guide-sourcing-checklist.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ceo475.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://ceo475.github.io/guides.html" },
+        { "@type": "ListItem", "position": 3, "name": "소싱 5단계 체크리스트", "item": "https://ceo475.github.io/guide-sourcing-checklist.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/guide-sourcing-checklist.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡 로켓그로스 소싱에서 가장 먼저 볼 숫자는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원가율입니다. 매입 원가를 판매가로 나눈 값이 50%를 넘으면 예외 없이 적자이거나 한 자릿수 마진입니다. 실측 검증 10종에서도 원가율 50% 초과 후보는 모두 제외됐습니다. 원가율 다음에 순마진율 22%와 건당 순이익 4,000원을 확인합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사입 마진은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매가에서 판매수수료(요율×1.1), 입출고·배송비(구간 단가×1.1), 보관·반품 예비 3%, 포장·부자재, 매입 원가를 차례로 빼면 광고 전 순이익이 나옵니다. 판매가 19,900원·원가 7,000원·수수료 10.8%·중형(3,350원) 기준이면 19,900 − 2,364 − 3,685 − 597 − 800 − 7,000 = 5,454원(27.4%)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "목표 매입가 상한은 어떻게 정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매가 × (1 − 0.1188 − 0.03 − 목표마진율) − 물류비 − 포장비로 계산합니다. 목표마진율 22%와 건당 4,500원 조건 중 더 낮은 값을 상한으로 잡습니다. 판매가 19,900원·중형(3,685원)·포장 800원이면 22% 기준 8,076원, 4,500원 기준 7,954원이므로 7,954원이 상한입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "리뷰 수가 적으면 무조건 탈락인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "탈락이 아니라 ‘수요 미검증’입니다. 상위 상품 리뷰가 10건 미만이면 가격이 높아서 안 팔린 것인지 상품이 없어서 안 팔린 것인지 구분할 수 없습니다. 이때는 초도 수량을 최소로 잡고 테스트만 하거나, 검증된 인접 카테고리를 먼저 하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI로 소싱 후보를 정리해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정리와 계산은 맡겨도 됩니다. 다만 AI가 낸 표를 그대로 믿지 말고 부가세 1.1과 사이즈 구간 두 줄을 다시 확인하십시오. 견적 문의나 발주 같은 외부 연락은 AI에 맡기지 말고 조건을 먼저 보고받은 뒤 본인이 승인해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="guide-sourcing/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="sourcing-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="guides.html" style="color:#c9d3e0">실전 가이드</a> <span aria-hidden="true">›</span> <span>소싱 체크리스트</span>
+      </nav>
+      <p class="hero-badge">2편 · 소싱 판정</p>
+      <h1 id="sourcing-title">쿠팡 로켓그로스<span class="accent">소싱 체크리스트</span></h1>
+      <p class="lead">후보 10개를 감으로 고르면 발주 뒤에 후회합니다. 수요·경쟁·마진·공급·리스크 다섯 단계와 세 개의 숫자로 먼저 거르십시오.</p>
+
+      <div class="answer-block">
+        <p><strong>쿠팡 로켓그로스 소싱 체크리스트는</strong> 수요·경쟁·마진·공급·리스크 5단계로 후보를 거르는 판정표입니다.<br>
+        통과선은 원가율 50% 이하, 순마진율 22% 이상, 건당 순이익 4,000원 이상 세 가지이며,<br>
+        하나라도 미달이면 발주하지 않고, 탈락 사유를 시트에 꼭 숫자로 남깁니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="https://www.latpeed.com/products/htBzF" data-goatcounter-click="guide-sourcing/htbzf" rel="noopener">1편 소싱 전자책 보기 (29,000원)</a>
+        <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="guide-sourcing/calc">🧮 마진 계산기로 확인</a>
+      </div>
+      <p class="hero-note">2026년 12월 3일 업데이트 · 읽는 시간 약 13분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 무너지는 세 지점 ================= -->
+  <section class="section" id="why" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Why sourcing fails</p>
+        <h2 id="why-title">소싱이 무너지는 세 지점</h2>
+        <p>대부분은 상품을 잘못 골라서가 아니라, 고르기 전에 확인해야 할 세 가지를 건너뛰어서 무너집니다.</p>
+      </div>
+
+      <div class="aeo">
+        소싱 실패는 세 곳에서 시작됩니다. ① 표면 단가만 보고 마진을 계산하는 것 ② 규격·구성을 오해해 반품을 만드는 것 ③ 인증·지재권 확인을 발주 뒤로 미루는 것입니다. 특히 ①은 원가가 싸도 객단가가 낮으면 고정비가 마진을 다 먹는 구조라, 원가율만 보면 절대 걸러지지 않습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 소싱이 무너지는 세 지점과 확인 순서</caption>
+          <thead>
+            <tr>
+              <th scope="col">지점</th>
+              <th scope="col">전형적인 착각</th>
+              <th scope="col">실제로 벌어지는 일</th>
+              <th scope="col">언제 확인하나</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">① 표면 단가</th>
+              <td>“개당 167원이면 남겠지”</td>
+              <td>판매가 11,900원에서 고정비 4,650원이 39%를 가져가 순이익 479원(4.0%)</td>
+              <td>발주 전 마진 계산</td>
+            </tr>
+            <tr>
+              <th scope="row">② 규격·구성</th>
+              <td>“사진이랑 비슷하겠지”</td>
+              <td>세 변의 합이 구간을 넘어 물류비 상승, 구성 오해로 반품 증가</td>
+              <td>발주 전 치수·중량 실측</td>
+            </tr>
+            <tr>
+              <th scope="row">③ 인증·지재권</th>
+              <td>“팔면서 서류 챙기면 되지”</td>
+              <td>등록 직후 판매 중지, 소명 준비에 3~10일, 그동안 순위·리뷰 손실</td>
+              <td>발주 전 12항목 점검</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">세 지점은 모두 발주 전에 5분이면 확인할 수 있습니다. 발주 뒤에는 되돌리는 비용이 훨씬 큽니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 5단계 검증 ================= -->
+  <section class="section mint" id="checklist" aria-labelledby="checklist-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">5 steps</p>
+        <h2 id="checklist-title">소싱 5단계 검증 — 무엇을 보고 어떻게 판정하나</h2>
+        <p>각 단계는 ‘통과 / 미달 / 확인 불가’ 셋 중 하나로만 적습니다. 애매한 판정이 발주를 만듭니다.</p>
+      </div>
+
+      <div class="aeo">
+        소싱 5단계 검증은 수요, 경쟁, 마진, 공급, 리스크 순서로 진행합니다. 수요는 상위 상품 리뷰 수와 가격 밴드로, 경쟁은 상위 20개의 구성·가격으로, 마진은 원가율·순마진율·건당 순이익으로, 공급은 MOQ·박스 단수·리드타임으로, 리스크는 KC·식약처·지재권으로 판정합니다. ‘확인 불가’가 세 개 이상이면 발주를 보류합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 5단계 검증 항목과 판정 기준</caption>
+          <thead>
+            <tr>
+              <th scope="col">단계</th>
+              <th scope="col">확인 항목</th>
+              <th scope="col">통과 기준</th>
+              <th scope="col">탈락·보류 신호</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1. 수요</th>
+              <td>상위 상품 리뷰 수, 가격 밴드, 검색량 추세</td>
+              <td>리뷰 10건 이상 · 내 가격이 밴드 안</td>
+              <td>리뷰 10건 미만 = 수요 미검증</td>
+            </tr>
+            <tr>
+              <th scope="row">2. 경쟁</th>
+              <td>상위 20개의 구성·가격·배송 조건</td>
+              <td>같은 구성에서 상위 20% 가격 이내</td>
+              <td>시세 대비 170% 이상 비쌈</td>
+            </tr>
+            <tr>
+              <th scope="row">3. 마진</th>
+              <td>원가율, 순마진율, 건당 순이익, 손익분기 ROAS</td>
+              <td>원가율 50% 이하 · 순마진율 22% 이상 · 4,000원 이상</td>
+              <td>건당 4,000원 미만 또는 BEP ROAS 500% 초과</td>
+            </tr>
+            <tr>
+              <th scope="row">4. 공급</th>
+              <td>MOQ, 박스 단수, 리드타임, 재고 소진 속도</td>
+              <td>초도 물량이 30일 내 소진되는 양</td>
+              <td>3개월 치 강매 · 리드타임 45일 초과</td>
+            </tr>
+            <tr>
+              <th scope="row">5. 리스크</th>
+              <td>KC·식약처·지재권·상표, 오탐지 가능성</td>
+              <td>인증 서류 확보 또는 비대상 확인</td>
+              <td>‘확인 불가’ 3개 이상이면 보류</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">수요·경쟁 판정은 ‘판매량’이 아니라 ‘리뷰 수와 가격 밴드’로 합니다. 쿠팡에서 판매량은 공개되지 않지만 리뷰 수와 재구매 흔적은 관찰할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 마진 계산 5단계 ================= -->
+  <section class="section" id="margin" aria-labelledby="margin-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Margin math</p>
+        <h2 id="margin-title">사입 마진 계산 5단계 — 숫자 여섯 개면 끝</h2>
+        <p>판매가·원가·수수료율·물류 구간·포장비·보관·반품 예비. 이 여섯 개로 순이익과 손익분기 ROAS가 나옵니다.</p>
+      </div>
+
+      <div class="aeo">
+        사입 마진은 판매가에서 ① 판매수수료(요율×1.1) ② 입출고·배송비(구간 단가×1.1) ③ 보관·반품 예비 3% ④ 포장·부자재 ⑤ 매입 원가를 차례로 빼서 계산합니다. 판매가 19,900원·원가 7,000원·수수료 10.8%·중형(3,350원)·포장 800원이면 19,900 − 2,364 − 3,685 − 597 − 800 − 7,000 = 5,454원, 순마진율 27.4%, 손익분기 ROAS 365%입니다.
+      </div>
+
+      <div class="calc">
+        <div class="calc-head">예시 — 주방 수납 3종 세트<span>판매가 19,900원 · 원가 7,000원(원가율 35.2%) · 수수료 10.8% · 중형(120cm·10kg) · 포장 800원</span></div>
+        <dl>
+          <div class="row"><dt>판매가</dt><dd>19,900원</dd></div>
+          <div class="row"><dt>− 판매수수료 (2,149원 × 1.1)</dt><dd>−2,364원</dd></div>
+          <div class="row"><dt>− 입출고·배송비 (3,350원 × 1.1)</dt><dd>−3,685원</dd></div>
+          <div class="row"><dt>− 보관·반품 예비 (판매가 × 3%)</dt><dd>−597원</dd></div>
+          <div class="row"><dt>− 포장·부자재</dt><dd>−800원</dd></div>
+          <div class="row"><dt>− 매입 원가</dt><dd>−7,000원</dd></div>
+          <div class="row total"><dt>광고 전 순이익</dt><dd>5,454원 (27.4%)</dd></div>
+          <div class="row total"><dt>손익분기 ROAS</dt><dd>365%</dd></div>
+        </dl>
+      </div>
+
+      <h3>같은 계산을 세 줄로 쓰면</h3>
+      <pre style="background:#0d1420;color:#e8f5ec;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.6"><code>광고 전 순이익 = 판매가 − (수수료율×1.1×판매가) − (물류 단가×1.1) − (판매가×0.03) − 포장비 − 매입 원가
+순마진율(%) = 순이익 ÷ 판매가 × 100
+손익분기 ROAS(%) = 판매가 ÷ 순이익 × 100  (= 100 ÷ 순마진율)</code></pre>
+      <p class="table-note">무료 계산기(calc.html)는 수수료·물류·원가·광고비만 다룹니다. 보관·반품 예비와 포장비는 이 표처럼 따로 더해서 보십시오.</p>
+
+      <h3>통과선 세 가지</h3>
+      <div class="grid grid-3" style="margin-bottom:8px">
+        <article class="card">
+          <span class="num">1</span>
+          <h3>원가율 50% 이하</h3>
+          <p class="small">원가 ÷ 판매가. 50%를 넘으면 예외 없이 적자이거나 한 자릿수 마진이었습니다.</p>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3>순마진율 22% 이상</h3>
+          <p class="small">광고를 켤 여력의 기준입니다. 22%면 손익분기 ROAS가 455%로, 일반적인 광고 구간 안에 들어옵니다.</p>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3>건당 순이익 4,000원</h3>
+          <p class="small">마진율 20%라도 판매가 10,000원이면 2,000원입니다. 반품 1건에 그 달이 마이너스가 됩니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 목표 매입가 상한 ================= -->
+  <section class="section mint" id="ceiling" aria-labelledby="ceiling-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Price ceiling</p>
+        <h2 id="ceiling-title">목표 매입가 상한 — 협상 전에 정해 두는 숫자</h2>
+        <p>“얼마까지 주면 되나”를 먼저 정해 두면 견적서를 받은 자리에서 바로 판단할 수 있습니다.</p>
+      </div>
+
+      <div class="aeo">
+        목표 매입가 상한은 판매가 × (1 − 0.1188 − 0.03 − 목표마진율) − 물류비 − 포장비로 계산합니다. 목표마진율 22% 조건과 건당 4,500원 조건을 각각 구해 더 낮은 값을 상한으로 잡습니다. 판매가 19,900원·중형(3,685원)·포장 800원이면 8,076원과 7,954원이 나오므로 7,954원이 상한입니다. 상한은 내 판단 기준이지 상대에게 먼저 제시할 숫자가 아닙니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 판매가별 매입가 상한 (물류 3,685원 = 중형 ×1.1, 포장 800원 기준)</caption>
+          <thead>
+            <tr>
+              <th scope="col">판매가</th>
+              <th scope="col">22% 마진 기준</th>
+              <th scope="col">4,500원 기준</th>
+              <th scope="col">적용 상한</th>
+              <th scope="col">이 가격에 사면</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">12,900원</th>
+              <td class="num">3,657원</td>
+              <td class="num">1,995원</td>
+              <td class="num"><b>1,995원</b></td>
+              <td>건당 4,500원</td>
+            </tr>
+            <tr>
+              <th scope="row">15,900원</th>
+              <td class="num">5,551원</td>
+              <td class="num">4,549원</td>
+              <td class="num"><b>4,549원</b></td>
+              <td>건당 4,500원</td>
+            </tr>
+            <tr>
+              <th scope="row">19,900원</th>
+              <td class="num">8,076원</td>
+              <td class="num">7,954원</td>
+              <td class="num"><b>7,954원</b></td>
+              <td>건당 4,500원</td>
+            </tr>
+            <tr>
+              <th scope="row">24,900원</th>
+              <td class="num">11,232원</td>
+              <td class="num">12,210원</td>
+              <td class="num"><b>11,232원</b></td>
+              <td>마진 22%</td>
+            </tr>
+            <tr>
+              <th scope="row">29,900원</th>
+              <td class="num">14,388원</td>
+              <td class="num">16,466원</td>
+              <td class="num"><b>14,388원</b></td>
+              <td>마진 22%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">포장 후 세 변의 합이 120cm를 넘으면 물류비가 올라 상한이 그만큼 내려갑니다. 견적 전에 <a href="guide-rocketgrowth-fees.html">1편 사이즈 요율표</a>로 내 구간을 먼저 확인하십시오.</p>
+      </div>
+
+      <h3>상한을 쓰는 순서</h3>
+      <ol class="steps">
+        <li>
+          <h3>견적을 먼저 받는다</h3>
+          <p>상한을 먼저 말하면 상대가 그 숫자에 맞춰 조건을 만듭니다. 수량·구성·포장 조건을 받은 뒤 비교합니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>상한과 차이를 계산한다</h3>
+          <p>차이가 나면 단가를 깎기보다 수량·구성·포장으로 메웁니다. 단가 인하는 다음 발주에도 남습니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>차이가 안 메워지면 발주하지 않는다</h3>
+          <p>“일단 팔아 보자”로 넘긴 차이는 광고를 켜는 순간 두 배가 됩니다.</p>
+          <span class="meta">판정</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 5. 적자 패턴 ================= -->
+  <section class="section dark" id="traps" aria-labelledby="traps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Failure patterns</p>
+        <h2 id="traps-title">적자 상품을 만드는 네 가지 패턴</h2>
+        <p>실측 검증 10종에서 탈락한 이유는 네 가지로 정리됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        적자를 만드는 패턴은 네 가지입니다. 원가율 50% 초과, 객단가 1.3만 원 미만에서 고정비가 잠식하는 경우, 시세 밴드를 크게 벗어난 가격, 그리고 물류 구간이 한 단계 올라가는 경우입니다. 옷걸이 30개입은 원가율 42%로 좋아 보였지만 판매가 11,900원에서 고정비 4,650원이 39%를 가져가 순이익 479원(4.0%)으로 끝났습니다.
+      </div>
+
+      <div class="table-wrap" style="background:transparent;border-color:rgba(255,255,255,.14)">
+        <table style="color:#dbe4ee">
+          <caption style="color:#93a2b5">표 4. 실측 검증 10종의 판정 (물류 3,850원·포장 800원·보관·반품 3% 가정)</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">후보</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">원가</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">판매가</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">원가율</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">광고 전 순이익</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">판정</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">유리 양념통 5종</th>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">7,000</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">19,900</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">35%</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">5,289 (26.6%)</td>
+              <td style="border-color:rgba(255,255,255,.1)">통과</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">김치통 3종</th>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">7,000</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">15,900</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">44%</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">1,884 (11.8%)</td>
+              <td style="border-color:rgba(255,255,255,.1)">조건부</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">팬트리 정리함 3종</th>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">6,000</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">15,900</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">38%</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">2,884 (18.1%)</td>
+              <td style="border-color:rgba(255,255,255,.1)">제외(시세 178%)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">옷걸이 30개입</th>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">5,000</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">11,900</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">42%</td>
+              <td class="num" style="border-color:rgba(255,255,255,.1)">479 (4.0%)</td>
+              <td style="border-color:rgba(255,255,255,.1)">제외</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff">주방 5종</th>
+              <td class="num">9,000</td>
+              <td class="num">14,900</td>
+              <td class="num">60%</td>
+              <td class="num">−967 (적자)</td>
+              <td>제외</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note" style="color:#93a2b5">같은 원가율에서도 객단가가 결과를 바꿉니다. 고정비 4,650원은 판매가 15,900원에서 29%, 19,900원에서 23%로 줄어듭니다.</p>
+      </div>
+
+      <div class="proof" style="margin-top:26px">
+        <div class="proof-item">
+          <span class="tick" aria-hidden="true">1</span>
+          <div><b>원가율 50% 초과</b><span>예외 없이 적자 또는 한 자릿수. 원가율은 1차 필터로만 쓰고, 통과했다고 끝내지 마십시오.</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="tick" aria-hidden="true">2</span>
+          <div><b>객단가 1.3만 원 미만 + 원가 5,000원 이상</b><span>고정비가 39%를 가져갑니다. 구성을 늘려 객단가를 올리거나 후보에서 빼야 합니다.</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="tick" aria-hidden="true">3</span>
+          <div><b>시세 밴드 밖 가격</b><span>같은 구성 시세가 13,000원대인데 15,900원을 부르면 노출·전환을 기대할 수 없습니다.</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="tick" aria-hidden="true">4</span>
+          <div><b>물류 구간 한 단계 상승</b><span>세 변의 합 120cm를 넘으면 건당 1,155원이 더 나갑니다. 판정이 바뀌는 지점입니다.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. 검증 시트 ================= -->
+  <section class="section" id="sheet" aria-labelledby="sheet-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Verification sheet</p>
+        <h2 id="sheet-title">후보 10개를 한 장에 놓는 검증 시트</h2>
+        <p>같은 기준으로 나란히 놓으면 ‘느낌’이 사라지고 순위가 보입니다.</p>
+      </div>
+
+      <div class="aeo">
+        5단계 검증 시트는 후보마다 9개 열을 적습니다. 후보명, 판매가, 원가, 원가율, 광고 전 순이익, 순마진율, 손익분기 ROAS, 판정, 탈락 사유입니다. 여기에 발주 전 확인 질문 3개(MOQ, 박스 단수, 리드타임)를 붙이면 한 장으로 발주 여부를 결정할 수 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. 검증 시트 열 구성과 작성 예</caption>
+          <thead>
+            <tr>
+              <th scope="col">열</th>
+              <th scope="col">무엇을 적나</th>
+              <th scope="col">작성 예</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">후보명</th><td>상품명 + 구성 수량</td><td>주방 수납 3종 세트</td></tr>
+            <tr><th scope="row">판매가</th><td>내가 팔 가격(시세 밴드 안)</td><td>19,900원</td></tr>
+            <tr><th scope="row">원가</th><td>통관·운임·작업비 포함 총매입</td><td>7,000원</td></tr>
+            <tr><th scope="row">원가율</th><td>원가 ÷ 판매가</td><td>35.2%</td></tr>
+            <tr><th scope="row">광고 전 순이익</th><td>5단계 계산 결과</td><td>5,454원</td></tr>
+            <tr><th scope="row">순마진율</th><td>순이익 ÷ 판매가</td><td>27.4%</td></tr>
+            <tr><th scope="row">손익분기 ROAS</th><td>100 ÷ 순마진율</td><td>365%</td></tr>
+            <tr><th scope="row">판정</th><td>통과 / 조건부 / 제외</td><td>통과</td></tr>
+            <tr><th scope="row">탈락 사유</th><td>수치로 한 줄</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">탈락 사유를 꼭 적으십시오. 3개월 뒤 같은 후보가 다시 올라올 때 판단이 빨라지고, 같은 실수를 반복하지 않습니다.</p>
+      </div>
+
+      <h3>AI로 5분 만에 줄 세우기</h3>
+      <p>계산과 정리는 AI에 맡겨도 됩니다. 다만 결과를 그대로 믿지 말고 두 줄을 다시 봅니다. <strong>부가세 1.1</strong>과 <strong>사이즈 구간</strong>입니다. 이 두 줄만 확인해도 실수의 대부분이 걸러집니다.</p>
+      <pre style="background:#0d1420;color:#e8f5ec;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.86rem;line-height:1.65"><code>아래 후보 10개의 사입 마진을 표로 계산해 줘.
+조건: 쿠팡 로켓그로스, 판매수수료 = 카테고리 요율 × 1.1, 물류비 = 6단계 구간 단가 × 1.1,
+보관·반품 예비 = 판매가의 3%, 포장비 = 800원.
+출력 열: 후보 | 판매가 | 원가 | 원가율 | 광고 전 순이익 | 순마진율 | 손익분기 ROAS | 판정(통과/미달/불가)
+판정 기준: 원가율 50% 이하, 순마진율 22% 이상, 건당 4,000원 이상.
+외부 연락·견적 문의는 하지 말고 계산만 해.
+[후보 목록: 상품명 / 판매가 / 원가 / 포장 후 세 변의 합·무게]</code></pre>
+      <p class="table-note">AI가 낸 판정은 초안입니다. 최종 발주는 본인이 하고, 견적 문의는 조건을 먼저 보고받은 뒤 승인하십시오. MOQ와 박스 단수가 붙는 순간 마진 구조가 바뀝니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">소싱·마진 계산에 대해 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡 로켓그로스 소싱에서 가장 먼저 볼 숫자는 무엇인가요?</h3>
+          <p>원가율입니다. 매입 원가를 판매가로 나눈 값이 50%를 넘으면 예외 없이 적자이거나 한 자릿수 마진입니다. 실측 검증 10종에서도 원가율 50% 초과 후보는 모두 제외됐습니다. 원가율 다음에 순마진율 22%와 건당 순이익 4,000원을 확인합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 사입 마진은 어떻게 계산하나요?</h3>
+          <p>판매가에서 판매수수료(요율×1.1), 입출고·배송비(구간 단가×1.1), 보관·반품 예비 3%, 포장·부자재, 매입 원가를 차례로 빼면 광고 전 순이익이 나옵니다. 판매가 19,900원·원가 7,000원·수수료 10.8%·중형(3,350원) 기준이면 19,900 − 2,364 − 3,685 − 597 − 800 − 7,000 = 5,454원(27.4%)입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 목표 매입가 상한은 어떻게 정하나요?</h3>
+          <p>판매가 × (1 − 0.1188 − 0.03 − 목표마진율) − 물류비 − 포장비로 계산합니다. 목표마진율 22%와 건당 4,500원 조건 중 더 낮은 값을 상한으로 잡습니다. 판매가 19,900원·중형(3,685원)·포장 800원이면 22% 기준 8,076원, 4,500원 기준 7,954원이므로 7,954원이 상한입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 리뷰 수가 적으면 무조건 탈락인가요?</h3>
+          <p>탈락이 아니라 ‘수요 미검증’입니다. 상위 상품 리뷰가 10건 미만이면 가격이 높아서 안 팔린 것인지 상품이 없어서 안 팔린 것인지 구분할 수 없습니다. 이때는 초도 수량을 최소로 잡고 테스트만 하거나, 검증된 인접 카테고리를 먼저 하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> AI로 소싱 후보를 정리해도 되나요?</h3>
+          <p>정리와 계산은 맡겨도 됩니다. 다만 AI가 낸 표를 그대로 믿지 말고 부가세 1.1과 사이즈 구간 두 줄을 다시 확인하십시오. 견적 문의나 발주 같은 외부 연락은 AI에 맡기지 말고 조건을 먼저 보고받은 뒤 본인이 승인해야 합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 가이드 ================= -->
+  <section class="section tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">통과한 후보가 있다면</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></h3>
+          <p class="small">마진 계산에 넣을 6단계 물류 단가와 부가세 1.1 구조.</p>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></h3>
+          <p class="small">통과한 상품을 클릭과 구매로 바꾸는 페이지 구조.</p>
+        </article>
+        <article class="card">
+          <span class="num">4</span>
+          <h3><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></h3>
+          <p class="small">발주 뒤 매달 새는 돈을 확인하는 정산 점검표.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="guides.html">가이드 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 소싱 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-cta-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>이 5단계를 프롬프트 10종과 시트로 묶어 둔 것이 1편입니다.</p>
+          <p class="big">후보 10개 → 4줄 메모 →<br>5단계 검증 → 발주 판정</p>
+          <p>『피클 AI 상품소싱 자동화 실전가이드』 PDF 53쪽 + 프롬프트 10종 + 5단계 검증 시트, 29,000원. 실측 탈락 케이스 5건과 목표 매입가 상한 공식이 그대로 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_sourcing_ebook.webp">
+            <img src="assets/cover_sourcing_ebook.png" width="1200" height="1200" alt="피클 AI 상품소싱 자동화 실전가이드 표지 — 4단계 워크플로우, 5단계 시장성 검증, 프롬프트 10종, 53쪽" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h3 id="ebook-cta-title">1편 소싱 전자책 (29,000원)</h3>
+          <p>가이드에서 기준만 잡고, 실제 후보 10개를 줄 세우는 작업은 전자책의 4단계 워크플로우와 프롬프트로 끝냅니다. 세 편을 한 번에 받으려면 3종 번들(69,000원, 정가 87,000원)이 낫습니다.</p>
+          <ul>
+            <li>PDF 53쪽 · 4단계 워크플로우 · 5단계 검증 시트</li>
+            <li>복붙 프롬프트 10종 (후보 정리·비교표·상한 계산)</li>
+            <li>실측 탈락 케이스 5건과 판정 사유</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/htBzF" data-goatcounter-click="guide-sourcing/htbzf" rel="noopener">1편 29,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="guide-sourcing/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">발주 버튼을 누르기 전에 세 숫자만 확인하십시오</h2>
+      <p>원가율 50%, 순마진율 22%, 건당 4,000원. 셋 중 하나라도 미달이면 이번 후보는 넘기면 됩니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="guide-sourcing/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="guide-sourcing/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="guide-sourcing/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 순이익·마진율은 명시된 가정(수수료 10.8%×1.1, 중형 3,350원×1.1, 포장 800원, 보관·반품 3%)을 대입한 계산 결과이며 실제 정산 금액과 일치하지 않을 수 있습니다.</li>
+        <li>실측 검증 표의 후보명·금액은 과거 검증 기록을 정리한 것으로, 현재 시세와 다를 수 있습니다.</li>
+        <li>수수료율·물류 단가는 2026년 11월 기준이며 쿠팡 정책에 따라 변경될 수 있습니다. 정산 전 Wing 최신 요율표와 대조하십시오.</li>
+        <li>세무·법률·인증 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="guide-sourcing/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="guide-sourcing/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/htBzF" data-goatcounter-click="guide-sourcing/htbzf" rel="noopener">1편 소싱 전자책 29,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="guide-sourcing/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="guide-sourcing/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-03. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">소싱 전자책<b>29,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/htBzF" data-goatcounter-click="guide-sourcing/htbzf" rel="noopener">받기</a>
+</div>
+
+</body>
+</html>

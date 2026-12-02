@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 상세페이지 제작 — 첫 화면 3초 훅과 7단 구조로 전환율 높이기</title>
+<meta name="description" content="쿠팡 상세페이지 제작을 모바일 첫 화면 3초 훅, 7단 설득 구조, 리뷰 역설계로 정리했습니다. 이탈이 일어나는 세 구간, 15~25자 카피 30개 공식, 표시광고법 금지어를 안전어로 바꾸는 표까지.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/guide-detail-page-ctr.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 상세페이지 제작 — 첫 화면 3초 훅과 7단 구조로 전환율 높이기">
+<meta property="og:description" content="모바일 첫 화면 3초, 7단 설득 구조, 리뷰 비율 역설계. 클릭은 오는데 구매가 없을 때 손볼 곳을 순서대로 정리했습니다.">
+<meta property="og:url" content="https://ceo475.github.io/guide-detail-page-ctr.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 상세페이지 7단 구조와 첫 화면 훅 정리 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 상세페이지 제작 — 첫 화면 3초 훅과 7단 구조">
+<meta name="twitter:description" content="이탈은 세 구간에서만 일어납니다. 첫 화면 후킹, 7단 설계, 리뷰 역설계, 금지어 치환을 한 편에.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 상세페이지 7단 구조 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ceo475.github.io/guide-detail-page-ctr.html#article",
+      "headline": "쿠팡 상세페이지 제작 — 첫 화면 3초 훅과 7단 구조로 전환율 높이기",
+      "description": "쿠팡 상세페이지에서 이탈이 일어나는 세 구간, 모바일 첫 화면 3초 훅 카피 공식, 7단 설득 구조, 리뷰 역설계와 표시광고법 금지어 치환을 정리한 가이드입니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "articleSection": "쿠팡 상세페이지 제작",
+      "keywords": ["쿠팡 상세페이지 제작", "클릭률 전환율 높이는 법", "AI 상세페이지", "7단 상세페이지", "표시광고법 금지어"],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": { "@id": "https://ceo475.github.io/guide-detail-page-ctr.html" },
+      "image": "https://ceo475.github.io/assets/og-image.png",
+      "isPartOf": { "@id": "https://ceo475.github.io/guides.html#collection" },
+      "about": [
+        { "@type": "Thing", "name": "쿠팡 상세페이지" },
+        { "@type": "Thing", "name": "전환율" },
+        { "@type": "Thing", "name": "표시광고법" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/guide-detail-page-ctr.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ceo475.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://ceo475.github.io/guides.html" },
+        { "@type": "ListItem", "position": 3, "name": "상세페이지 첫 화면·7단", "item": "https://ceo475.github.io/guide-detail-page-ctr.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/guide-detail-page-ctr.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡 상세페이지는 몇 단으로 만들어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7단이 기준입니다. ① 3초 후킹 ② 한 장 요약 비교표 ③ 핵심 혜택 3선 ④ 실물 디테일 ⑤ 옵션·구성 ⑥ 불안 해소 FAQ ⑦ 고시·실측 스펙 순서입니다. 단을 늘리는 것보다 각 단이 고객 질문 하나씩을 끝내는 것이 중요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "첫 화면 카피는 몇 자가 적당한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "모바일에서 1~2줄로 읽히는 15~25자입니다. 40자 문장은 4줄로 꺾여 읽히기 전에 피로를 만들고, ‘최고의·프리미엄·혁신적’ 같은 추상 형용사는 0.5초 만에 무시됩니다. 숫자·불만·상황 중 하나는 반드시 넣으십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "클릭률과 전환율은 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "클릭률은 검색 결과에서 내 상품을 누르는 비율이라 썸네일·상품명·가격·리뷰 수가 결정합니다. 전환율은 상세페이지에 들어온 사람이 사는 비율이라 첫 화면·7단 구조·옵션·FAQ가 결정합니다. 둘을 섞으면 썸네일을 고쳐야 할 때 본문을 고치는 일이 생깁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "리뷰는 어떻게 읽어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "별점 5점이 아니라 1~4점의 불만을, 그것도 개수가 아니라 비율로 읽습니다. 전체 리뷰에서 5% 미만인 불만은 FAQ로 보내고, 20% 이상인 불만만 첫 화면과 비교표로 올립니다. 눈에 띄는 한두 개의 자극적인 리뷰에 첫 화면을 맞추면 대다수 고객과 어긋납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI로 상세페이지를 만들면 판매 중지 위험이 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI는 초안을 빨리 만들 뿐 위험을 없애지 않습니다. ‘100% 보장’, ‘최고’, ‘항균’, ‘무독성’ 같은 표현은 시험성적서나 근거가 없으면 표시광고법·쿠팡 정책 위반입니다. 생성된 문장은 금지어 치환표로 한 번, 고시·규격과 숫자가 맞는지 한 번 더 확인해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="guide-detail/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="detail-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="guides.html" style="color:#c9d3e0">실전 가이드</a> <span aria-hidden="true">›</span> <span>상세페이지·7단</span>
+      </nav>
+      <p class="hero-badge">3편 · 상세페이지</p>
+      <h1 id="detail-title">쿠팡 상세페이지 제작<span class="accent">첫 화면 3초 · 7단 구조</span></h1>
+      <p class="lead">클릭은 썸네일이 만들고, 구매는 첫 화면과 7단이 만듭니다. 페이지를 갈아엎지 말고 이탈이 일어나는 세 구간부터 손보십시오.</p>
+
+      <div class="answer-block">
+        <p><strong>쿠팡 상세페이지 제작은</strong> 모바일 첫 화면 3초 훅과 7단 설득 구조로 설계합니다.<br>
+        고객 질문을 한 단씩 끝내는 순서(후킹→비교표→혜택→실물→옵션→FAQ→스펙)와<br>
+        15~25자 카피 규칙과 리뷰 불만 비율 배치가 클릭 이후의 구매를 가릅니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="https://www.latpeed.com/products/YmKTH" data-goatcounter-click="guide-detail/ymkth" rel="noopener">2편 상세페이지 전자책 (29,000원)</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="guide-detail/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026년 12월 3일 업데이트 · 읽는 시간 약 12분 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 클릭률 vs 전환율 ================= -->
+  <section class="section" id="two-metrics" aria-labelledby="two-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">CTR vs CVR</p>
+        <h2 id="two-title">클릭률과 전환율은 다른 문제입니다</h2>
+        <p>같은 ‘안 팔린다’인데 손볼 곳이 정반대일 수 있습니다. 먼저 어느 쪽이 문제인지 가르십시오.</p>
+      </div>
+
+      <div class="aeo">
+        클릭률은 검색 결과에서 내 상품을 누르는 비율로, 썸네일·상품명·가격·리뷰 수·배송 조건이 결정합니다. 전환율은 상세페이지에 들어온 고객이 구매하는 비율로, 첫 화면·7단 구조·옵션명·FAQ가 결정합니다. 노출은 있는데 클릭이 적으면 썸네일과 상품명을, 클릭은 있는데 구매가 적으면 상세페이지를 손봐야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 클릭 단계와 전환 단계 — 무엇을 보고 어디를 고치나</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">클릭 단계 (CTR)</th>
+              <th scope="col">전환 단계 (CVR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">고객이 보는 것</th>
+              <td>검색 결과의 썸네일·상품명·가격·리뷰 수·배송 문구</td>
+              <td>상세페이지 첫 화면부터 7단까지</td>
+            </tr>
+            <tr>
+              <th scope="row">신호</th>
+              <td>노출 대비 클릭이 적다 · 순위가 낮다</td>
+              <td>클릭 대비 장바구니·구매가 적다</td>
+            </tr>
+            <tr>
+              <th scope="row">흔한 원인</th>
+              <td>썸네일이 경쟁 상품과 구분되지 않음, 상품명에 검색어 누락</td>
+              <td>첫 화면에서 ‘내 물건 맞나’가 해결되지 않음, 비교 기준 부재</td>
+            </tr>
+            <tr>
+              <th scope="row">먼저 손볼 곳</th>
+              <td>대표 이미지 1장과 상품명 앞 15자</td>
+              <td>1단 후킹 카피와 2단 비교표</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">쿠팡은 판매량을 공개하지 않으므로, 클릭·전환 판단은 내 상품의 노출·클릭·구매 추이와 경쟁 상품의 리뷰 증가 속도로 합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 세 구간 ================= -->
+  <section class="section mint" id="gates" aria-labelledby="gates-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">3 gates</p>
+        <h2 id="gates-title">이탈은 세 구간에서만 일어납니다</h2>
+        <p>페이지 전체를 갈아엎는 것은 대부분 낭비입니다. 뒤로 가기를 누르는 지점은 정해져 있습니다.</p>
+      </div>
+
+      <div class="aeo">
+        상세페이지 이탈은 세 구간에서 일어납니다. 1차는 모바일 첫 화면 3초로, 검색어·썸네일과 첫 화면이 이어지지 않으면 여기서 나갑니다. 2차는 중상단 비교·설득 구간으로, 스펙만 있고 체감 혜택이 없으면 설득의 고리가 끊깁니다. 3차는 옵션 선택·불안 해소 구간으로, 옵션명이 모호하거나 규격·반품 걱정이 방치되면 결제 직전에 멈춥니다. 세 구간을 동시에 고치면 무엇이 효과였는지 알 수 없으므로 한 번에 한 구간만 바꿉니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 세 구간의 고객 질문과 우선 점검 항목</caption>
+          <thead>
+            <tr>
+              <th scope="col">구간</th>
+              <th scope="col">고객의 질문</th>
+              <th scope="col">흔한 이탈 원인</th>
+              <th scope="col">우선 확인</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1. 첫 화면 (3초)</th>
+              <td>“내가 찾던 그 물건 맞나?”</td>
+              <td>3초 안에 핵심 전달 실패, 글씨 작고 빽빽함</td>
+              <td>후킹 카피·가독성·썸네일 연계</td>
+            </tr>
+            <tr>
+              <th scope="row">2. 중상단</th>
+              <td>“그래서 왜 이게 더 나은데?”</td>
+              <td>스펙 나열, 비교 기준 모호</td>
+              <td>혜택 문장·3열 비교표·움짤</td>
+            </tr>
+            <tr>
+              <th scope="row">3. 옵션·FAQ</th>
+              <td>“뭘 고르지? 안 맞으면?”</td>
+              <td>옵션 구분 불명확, 규격·반품 불안</td>
+              <td>옵션명·실측 규격·FAQ 3~5개</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">한 구간, 한 변수만 바꾸고 7일을 관찰하십시오. 두 개를 동시에 바꾸면 다음 페이지에서 같은 시행착오를 반복합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 1단 후킹 ================= -->
+  <section class="section" id="hook" aria-labelledby="hook-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">3-second hook</p>
+        <h2 id="hook-title">1단 — 첫 화면에서 질문을 바꾸는 법</h2>
+        <p>첫 화면의 역할은 설명이 아니라 질문을 바꾸는 것입니다. “이게 뭐지?”를 “어? 내 얘기네”로 바꿔야 스크롤이 내려갑니다.</p>
+      </div>
+
+      <div class="aeo">
+        첫 화면에는 세 가지만 넣습니다. 고객이 겪는 핵심 불편 1가지(경쟁사 1~3점 리뷰에서 그대로), 제품이 주는 직관적 해결 문장, 대표 연출컷 또는 작동 움짤 1개입니다. 카피는 모바일 1~2줄인 15~25자로 끊고, 숫자·불만·상황 중 하나를 반드시 넣습니다. 한 문장을 붙잡고 고민하지 말고 5가지 유형 × 6개, 30개를 뽑아 펼쳐 놓으십시오.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 후킹 카피 5유형과 예시</caption>
+          <thead>
+            <tr>
+              <th scope="col">유형</th>
+              <th scope="col">예시</th>
+              <th scope="col">왜 먹히는가</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">고통 직격</th>
+              <td>붙인 지 일주일 만에 툭 떨어지는 욕실 선반, 지겹지 않으세요?</td>
+              <td>경쟁사 리뷰의 표현을 그대로 씀</td>
+            </tr>
+            <tr>
+              <th scope="row">숫자·시간</th>
+              <td>공구 없이 3분 컷, 샴푸 4통 올려도 끄떡없는 15cm 틈새 수납</td>
+              <td>형용사 대신 수치</td>
+            </tr>
+            <tr>
+              <th scope="row">역발상·기대치</th>
+              <td>화려한 포장비 1,500원 뺐습니다. 대신 알루미늄 두께에 올인</td>
+              <td>솔직함으로 의심 해제</td>
+            </tr>
+            <tr>
+              <th scope="row">타깃 저격</th>
+              <td>월세 자취방, 타일에 못 박기 눈치 보일 때 딱 하나만</td>
+              <td>구체적 상황 호출</td>
+            </tr>
+            <tr>
+              <th scope="row">기존 방식 대비</th>
+              <td>아직도 녹슨 철제 선반 닦으세요?</td>
+              <td>교체 욕구 자극</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">예시는 문장 구조를 보여주는 샘플입니다. 내 상품의 리뷰 문장과 실측 수치로 바꿔 쓰십시오.</p>
+      </div>
+
+      <h3>첫 화면 점검 3줄</h3>
+      <ul class="checklist">
+        <li>브랜드 로고가 아니라 <strong>고객 불만</strong>이 첫 줄에 있는가</li>
+        <li>카피가 모바일 1~2줄(<strong>15~25자</strong>)인가</li>
+        <li><strong>썸네일에서 본 것과 첫 화면이 이어지는가</strong> — 썸네일이 ‘3분 설치’를 말했는데 첫 화면이 원단 이야기로 시작하면 이탈합니다</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 4. 7단 ================= -->
+  <section class="section dark" id="seven" aria-labelledby="seven-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">7-step wireframe</p>
+        <h2 id="seven-title">2~7단 — 단마다 질문 하나씩 끝내기</h2>
+        <p>와이어프레임은 표 한 장입니다. 각 단이 끝나면 고객의 질문이 하나 줄어야 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        7단 구성은 ① 3초 후킹 ② 한 장 요약 비교표 ③ 핵심 혜택 3선 ④ 실물 디테일 ⑤ 옵션·구성 ⑥ 불안 해소 FAQ ⑦ 고시·실측 스펙입니다. 2단 비교표는 3열을 넘기지 않고 특정 브랜드를 겨냥하지 않습니다. 3단은 기능을 생활로 번역한 혜택 3개, 4단은 크기 착각을 지우는 세 컷, 5단은 상황 꼬리표를 붙인 옵션명, 6단은 수집한 질문으로 만든 FAQ, 7단은 고시와 실측 숫자로 끝냅니다.
+      </div>
+
+      <div class="table-wrap" style="background:transparent;border-color:rgba(255,255,255,.14)">
+        <table style="color:#dbe4ee">
+          <caption style="color:#93a2b5">표 4. 7단 구성 — 넣을 것과 흔한 실수</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">단</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">고객 질문</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">넣을 것</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">흔한 실수</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">1. 후킹</th>
+              <td style="border-color:rgba(255,255,255,.1)">내 물건 맞나?</td>
+              <td style="border-color:rgba(255,255,255,.1)">불편 1가지 + 해결 문장 + 대표컷</td>
+              <td style="border-color:rgba(255,255,255,.1)">스펙 나열, 감성 문구만</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">2. 비교표</th>
+              <td style="border-color:rgba(255,255,255,.1)">왜 이게 낫지?</td>
+              <td style="border-color:rgba(255,255,255,.1)">3열 요약, 규격·구성·편의 항목</td>
+              <td style="border-color:rgba(255,255,255,.1)">4열 이상, 경쟁 브랜드 지목</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">3. 혜택 3선</th>
+              <td style="border-color:rgba(255,255,255,.1)">내 생활이 어떻게 바뀌나?</td>
+              <td style="border-color:rgba(255,255,255,.1)">기능→생활 번역 3개 + 근거 수치</td>
+              <td style="border-color:rgba(255,255,255,.1)">기능 10개 나열</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">4. 실물</th>
+              <td style="border-color:rgba(255,255,255,.1)">실제로 얼마나 크지?</td>
+              <td style="border-color:rgba(255,255,255,.1)">손에 든 컷·설치 컷·비교 컷</td>
+              <td style="border-color:rgba(255,255,255,.1)">연출컷만, 치수 비유 없음</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">5. 옵션</th>
+              <td style="border-color:rgba(255,255,255,.1)">뭘 골라야 하지?</td>
+              <td style="border-color:rgba(255,255,255,.1)">상황 꼬리표 옵션명, 구성품 한 컷</td>
+              <td style="border-color:rgba(255,255,255,.1)">A타입/B타입</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">6. FAQ</th>
+              <td style="border-color:rgba(255,255,255,.1)">안 맞으면 어쩌지?</td>
+              <td style="border-color:rgba(255,255,255,.1)">실제 문의에서 뽑은 5~10개</td>
+              <td style="border-color:rgba(255,255,255,.1)">상상해서 만든 질문</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff">7. 스펙</th>
+              <td>숫자가 맞나?</td>
+              <td>고시 정보 + 실측 규격·재질·중량</td>
+              <td>고시와 본문 숫자 불일치</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note" style="color:#93a2b5">7단을 다 채우는 것보다 1~3단을 정확히 채우는 편이 전환에 가깝습니다. 4~7단은 그 뒤를 받칩니다.</p>
+      </div>
+
+      <h3 style="margin-top:26px">2단 비교표의 네 가지 원칙</h3>
+      <ul class="checklist" style="color:#c6d3e2">
+        <li><strong>비교 대상은 ‘시중 일반형·낱개 구성·기존 방식’</strong>으로 적고 특정 브랜드를 지목하지 않습니다.</li>
+        <li><strong>항목은 확인 가능한 요소</strong>(규격·구성·소재·세척 방식)로만 채웁니다.</li>
+        <li><strong>3열·짧은 문구</strong>로 3초 안에 읽히게 합니다. 4열부터는 아무도 읽지 않습니다.</li>
+        <li><strong>자사 열에만 은은한 배경 톤</strong>을 주고, 상대 열을 어둡게 칠해 깎아내리지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 5. 리뷰 역설계 ================= -->
+  <section class="section" id="reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Review-to-copy</p>
+        <h2 id="reviews-title">리뷰 역설계 — 별점이 아니라 비율을 읽습니다</h2>
+        <p>리뷰 300~500개를 읽는 데 5분이면 됩니다. 단, 5점은 빼고 1~4점만 봅니다.</p>
+      </div>
+
+      <div class="aeo">
+        리뷰 역설계는 경쟁 상품의 1~4점 리뷰만 모아 불만을 유형별로 세고, 전체에서 차지하는 비율을 계산하는 방식입니다. 비율이 20% 이상인 불만은 첫 화면 카피와 2단 비교표로, 5% 미만인 불만은 FAQ로 보냅니다. 별점 5점 리뷰는 데이터가 아니라 인사말이라, 읽으면 확증 편향만 남습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. 불만 비율에 따른 배치 규칙</caption>
+          <thead>
+            <tr>
+              <th scope="col">불만 비율</th>
+              <th scope="col">배치</th>
+              <th scope="col">이유</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">20% 이상</th>
+              <td>1단 첫 화면 + 2단 비교표 1행 + 3단 혜택</td>
+              <td>대다수가 겪는 문제이므로 내가 해결할 수 있으면 가장 강한 소구점이 됩니다</td>
+            </tr>
+            <tr>
+              <th scope="row">5~20%</th>
+              <td>3단 혜택 또는 4단 실물 컷</td>
+              <td>특정 상황에서만 생기는 문제라 조건과 함께 설명합니다</td>
+            </tr>
+            <tr>
+              <th scope="row">5% 미만</th>
+              <td>6단 FAQ</td>
+              <td>전체를 대표하지 않으므로 첫 화면에 올리면 오히려 어긋납니다</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">‘접착력이 약하다’가 38%인지 3%인지에 따라 첫 화면에 쓸지 FAQ로 숨길지가 결정됩니다. AI에 맡길 때도 비율을 숫자로 출력하게 시키십시오.</p>
+      </div>
+
+      <h3>4단계로 끝내는 절차</h3>
+      <ol class="steps">
+        <li>
+          <h3>1~4점 리뷰만 모은다</h3>
+          <p>경쟁 상품 2~3개의 1~4점 리뷰를 300~500개 수집합니다. 5점은 제외합니다.</p>
+          <span class="meta">15분</span>
+        </li>
+        <li>
+          <h3>불만을 5~7개 유형으로 묶는다</h3>
+          <p>“배송”, “규격”, “내구성”, “설치”, “냄새”처럼 행동이 갈리는 단위로 묶습니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>비율을 계산한다</h3>
+          <p>유형별 개수 ÷ 전체 리뷰 수. 이 숫자가 배치를 결정합니다.</p>
+          <span class="meta">5분</span>
+        </li>
+        <li>
+          <h3>배치표대로 문장을 옮긴다</h3>
+          <p>20% 이상은 첫 화면, 5% 미만은 FAQ. 리뷰 표현을 그대로 쓰면 고객 언어가 됩니다.</p>
+          <span class="meta">30분</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 6. AI 활용 ================= -->
+  <section class="section mint" id="ai" aria-labelledby="ai-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">AI workflow</p>
+        <h2 id="ai-title">AI로 초안 30분, 사람이 고치는 세 곳</h2>
+        <p>AI는 빈 캔버스를 없애 줍니다. 대신 사람이 반드시 다시 봐야 하는 곳이 세 군데 있습니다.</p>
+      </div>
+
+      <div class="aeo">
+        AI 상세페이지 작업은 ① 상품 스펙과 리뷰 비율을 넣어 7단 초안을 뽑고 ② 1단 카피 30개를 생성해 1개를 고르고 ③ 금지어를 치환하는 순서로 진행합니다. 사람이 반드시 다시 볼 곳은 첫 화면 카피(썸네일과 이어지는가), 고시·규격 숫자(본문과 일치하는가), 금지 표현(근거 없는 최상급·기능성 표현이 남았는가) 세 곳입니다.
+      </div>
+
+      <pre style="background:#0d1420;color:#e8f5ec;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.86rem;line-height:1.65"><code>@이마케터 모드로 아래 상품의 쿠팡 모바일 상세페이지 7단 기획안을 작성해 줘.
+1단: 고객 불만 1가지 + 해결 문장, 카피는 15~25자로 6개 후보
+2~7단: 비교표(3열) / 혜택 3선 / 실물 컷 3장 / 옵션명 / FAQ 5개 / 고시·실측 스펙
+조건: 특정 브랜드 지목 금지, 최상급·보장·항균·무독성 표현 금지,
+경쟁사 1~4점 리뷰의 불만 비율을 근거로 배치할 것.
+상품: [ ], 판매가: [ ], 규격·중량: [ ], 리뷰 불만 유형·비율: [ ]</code></pre>
+
+      <div class="grid grid-3" style="margin-top:20px">
+        <article class="card">
+          <span class="num">1</span>
+          <h3>첫 화면 카피</h3>
+          <p class="small">AI가 쓴 문장이 썸네일에서 본 것과 이어지는지, 숫자나 상황이 들어갔는지 직접 확인합니다.</p>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3>고시·규격 숫자</h3>
+          <p class="small">재질·중량·치수·제조국이 고시 정보와 본문, 옵션명에서 같은 값을 말하는지 대조합니다.</p>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3>금지 표현</h3>
+          <p class="small">‘100% 보장’, ‘최고’, ‘항균’, ‘무독성’이 남아 있는지 치환표로 한 번 더 훑습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. 금지어 치환 ================= -->
+  <section class="section" id="compliance" aria-labelledby="compliance-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Compliance</p>
+        <h2 id="compliance-title">과장 한 줄이 계정을 멈춥니다 — 금지어를 안전어로</h2>
+        <p>지우기만 하면 페이지가 밋밋해집니다. 그 자리에 스펙·구조·사용 조건을 채워 넣으십시오.</p>
+      </div>
+
+      <div class="aeo">
+        표시광고법과 쿠팡 정책에서 위험한 표현은 최상급·보장·기능성 단정입니다. ‘100% 보장’, ‘최고’, ‘국내 유일’, ‘항균 99.9%’, ‘무독성’, ‘치료’ 같은 문구는 근거 자료가 없으면 위반이고, 본문이 아니라 썸네일·비교표·옵션명에 남아 있어도 같은 위반입니다. 안전한 대체는 단정을 빼는 것이 아니라 설계·스펙·사용 조건으로 바꾸는 것입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 6. 금지·위험 표현과 안전한 대체 표현 (발췌)</caption>
+          <thead>
+            <tr>
+              <th scope="col">금지·위험 표현</th>
+              <th scope="col">왜 위험한가</th>
+              <th scope="col">안전한 대체 표현</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">100% 보장 / 완벽</th>
+              <td>표시광고법상 보장·최상급</td>
+              <td>“설계상 ~하도록 만들었습니다”, “실사용 기준 ~”</td>
+            </tr>
+            <tr>
+              <th scope="row">최고 / 1위 / 국내 유일</th>
+              <td>근거 없는 비교·최상급</td>
+              <td>“1996년부터 판매된 라인”(연혁은 사실)</td>
+            </tr>
+            <tr>
+              <th scope="row">무조건 / 절대 / 반드시</th>
+              <td>단정</td>
+              <td>“대부분의 경우”, “일반적인 사용 환경에서”</td>
+            </tr>
+            <tr>
+              <th scope="row">평생 / 반영구 / 영구</th>
+              <td>수명 단정</td>
+              <td>“제조일로부터 36개월”, “개봉 후 12개월”</td>
+            </tr>
+            <tr>
+              <th scope="row">항균 / 살균 / 99.9%</th>
+              <td>시험성적서 없으면 위반</td>
+              <td>“열탕 소독이 가능한 소재”, “세척 후 건조 권장”</td>
+            </tr>
+            <tr>
+              <th scope="row">무독성 / 친환경</th>
+              <td>공식 인증 없으면 위반</td>
+              <td>“재활용 분리배출 안내 포함”</td>
+            </tr>
+            <tr>
+              <th scope="row">완전 방수 / 절대 안 샘</th>
+              <td>성능 단정</td>
+              <td>“생활 방수(물 튀는 정도)”, “물세척 가능”</td>
+            </tr>
+            <tr>
+              <th scope="row">리뷰 이벤트 / 별점 5점 부탁</th>
+              <td>쿠팡 정책 위반</td>
+              <td>삭제. 어떤 형태로도 불가</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">이 표는 공통 최소선입니다. 화장품·식품·건강기능식품·생활화학제품은 카테고리별 추가 금지어가 따로 있고, 최종 판단은 판매자와 해당 기관의 확인이 필요합니다.</p>
+      </div>
+
+      <h3>치환 예시 3문장</h3>
+      <ul class="leak-list">
+        <li><span class="k">보장 →</span><span>“무조건 안 떨어지는 완벽 고정!” → “밀착 면적을 넓히고 하단 미끄럼 방지 패드를 더해 흔들림을 줄이도록 설계했습니다.”</span></li>
+        <li><span class="k">만능 →</span><span>“누구나 100% 만족하는 만능 사이즈” → “가로·세로·높이 실측 규격을 기준으로 좁은 수납 공간에 맞춰 쓰기 좋습니다.”</span></li>
+        <li><span class="k">항균 →</span><span>“99.9% 항균 실리콘으로 아기 이유식도 평생 안심!” → “열탕 소독이 가능해 매일 위생적으로 관리할 수 있는 실리콘 소재입니다.”</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">상세페이지 제작에 대해 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡 상세페이지는 몇 단으로 만들어야 하나요?</h3>
+          <p>7단이 기준입니다. ① 3초 후킹 ② 한 장 요약 비교표 ③ 핵심 혜택 3선 ④ 실물 디테일 ⑤ 옵션·구성 ⑥ 불안 해소 FAQ ⑦ 고시·실측 스펙 순서입니다. 단을 늘리는 것보다 각 단이 고객 질문 하나씩을 끝내는 것이 중요합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 첫 화면 카피는 몇 자가 적당한가요?</h3>
+          <p>모바일에서 1~2줄로 읽히는 15~25자입니다. 40자 문장은 4줄로 꺾여 읽히기 전에 피로를 만들고, ‘최고의·프리미엄·혁신적’ 같은 추상 형용사는 0.5초 만에 무시됩니다. 숫자·불만·상황 중 하나는 반드시 넣으십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 클릭률과 전환율은 무엇이 다른가요?</h3>
+          <p>클릭률은 검색 결과에서 내 상품을 누르는 비율이라 썸네일·상품명·가격·리뷰 수가 결정합니다. 전환율은 상세페이지에 들어온 사람이 사는 비율이라 첫 화면·7단 구조·옵션·FAQ가 결정합니다. 둘을 섞으면 썸네일을 고쳐야 할 때 본문을 고치는 일이 생깁니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 리뷰는 어떻게 읽어야 하나요?</h3>
+          <p>별점 5점이 아니라 1~4점의 불만을, 그것도 개수가 아니라 비율로 읽습니다. 전체 리뷰에서 5% 미만인 불만은 FAQ로 보내고, 20% 이상인 불만만 첫 화면과 비교표로 올립니다. 눈에 띄는 한두 개의 자극적인 리뷰에 첫 화면을 맞추면 대다수 고객과 어긋납니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> AI로 상세페이지를 만들면 판매 중지 위험이 없나요?</h3>
+          <p>AI는 초안을 빨리 만들 뿐 위험을 없애지 않습니다. ‘100% 보장’, ‘최고’, ‘항균’, ‘무독성’ 같은 표현은 시험성적서나 근거가 없으면 표시광고법·쿠팡 정책 위반입니다. 생성된 문장은 금지어 치환표로 한 번, 고시·규격과 숫자가 맞는지 한 번 더 확인해야 합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 가이드 ================= -->
+  <section class="section tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">페이지를 고쳤다면, 숫자도 확인하십시오</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></h3>
+          <p class="small">페이지에서 약속한 배송·구성이 마진 안에서 가능한지 확인.</p>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></h3>
+          <p class="small">다음 상품을 고를 때 같은 기준으로 판정하기.</p>
+        </article>
+        <article class="card">
+          <span class="num">4</span>
+          <h3><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></h3>
+          <p class="small">전환이 올라도 광고가 적자면 의미가 없습니다. 컷라인 확인.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="guides.html">가이드 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 상세페이지 전자책 CTA ================= -->
+  <section class="section" id="ebook" aria-labelledby="ebook-cta-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>이 7단을 문장과 이미지 리스트까지 채운 것이 2편입니다.</p>
+          <p class="big">7단 와이어프레임 +<br>카피 프리셋 6종 + 프롬프트 12종</p>
+          <p>『피클 AI 상세페이지 생성 자동화 실전가이드』 PDF 50쪽, 29,000원. 금지어→안전어 치환표 24행과 카테고리별 추가 금지어 8행, 촬영 지시서가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_detailpage_ebook.webp">
+            <img src="assets/cover_detailpage_ebook.png" width="1200" height="1200" alt="피클 AI 상세페이지 생성 자동화 실전가이드 표지 — 7단 설득 구조, 금지어 치환표, 프롬프트 12종, 50쪽" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h3 id="ebook-cta-title">2편 상세페이지 전자책 (29,000원)</h3>
+          <p>가이드로 구조를 잡고, 실제 상품 1개의 1~7단 대제목·서브카피·이미지 리스트를 완성하려면 2편을 쓰십시오. 세 편을 함께 받으면 3종 번들(69,000원, 정가 87,000원)입니다.</p>
+          <ul>
+            <li>8파트 33챕터 · 7단 와이어프레임 · 카피 프리셋 6종</li>
+            <li>리뷰 역설계 4단계 · 금지어 치환표 24행</li>
+            <li>복붙 프롬프트 12종 + 통합 체크리스트</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/YmKTH" data-goatcounter-click="guide-detail/ymkth" rel="noopener">2편 29,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="guide-detail/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">이번 주에는 첫 화면 한 곳만 바꿔 보십시오</h2>
+      <p>세 구간을 동시에 고치면 무엇이 효과였는지 알 수 없습니다. 한 구간, 한 변수, 7일이면 판정이 됩니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="https://www.latpeed.com/products/YmKTH" data-goatcounter-click="guide-detail/ymkth" rel="noopener">2편 상세페이지 전자책 29,000원</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="guide-detail/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="guide-detail/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지는 판매자의 운영 경험과 공개된 정책 일반 원칙을 정리한 정보 제공 자료이며, 특정 매출·전환율을 보장하지 않습니다.</li>
+        <li>수수료율·물류 단가는 2026년 11월 기준 공개 자료를 정리한 값이며, 쿠팡 정책에 따라 변경될 수 있습니다. 판매 전 Wing 최신 요율표와 대조하십시오.</li>
+        <li>금지어·대체 표현은 2026년 11월 기준 쿠팡 운영 정책과 표시광고법 일반 원칙을 정리한 것이고, 카테고리별 심의 기준과 최종 법적 판단은 판매자와 해당 기관의 확인이 필요합니다.</li>
+        <li>리뷰 수집·인용 시 개인정보와 초상권에 유의하고, 원문을 그대로 복제하지 마십시오.</li>
+        <li>세무·법률·인증 관련 최종 판단은 전문가(변리사·세무사)의 확인을 받으십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="guide-detail/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="guide-detail/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/YmKTH" data-goatcounter-click="guide-detail/ymkth" rel="noopener">2편 상세페이지 전자책 29,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="guide-detail/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="guide-detail/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-03. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">상세페이지 전자책<b>29,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/YmKTH" data-goatcounter-click="guide-detail/ymkth" rel="noopener">받기</a>
+</div>
+
+</body>
+</html>

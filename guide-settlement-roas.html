@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 정산서 보는 법 — 새는 돈 3곳과 손익분기 ROAS 계산</title>
+<meta name="description" content="쿠팡 정산서에서 새는 돈 3곳(부가세 ×1.1·80cm·30일 보관료)과 손익분기 ROAS 계산법을 정리했습니다. 판매가 15,000원 예시로 순마진 6,463원·BEP ROAS 232%를 검산하고 광고 컷라인을 정합니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/guide-settlement-roas.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 정산서 보는 법 — 새는 돈 3곳과 손익분기 ROAS 계산">
+<meta property="og:description" content="부가세 ×1.1, 80cm 경계, 30일 보관료. 정산서에서 조용히 빠지는 세 곳과 광고 컷라인을 정하는 손익분기 ROAS 공식을 계산 예시로 정리했습니다.">
+<meta property="og:url" content="https://ceo475.github.io/guide-settlement-roas.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 정산서 누수 3곳과 손익분기 ROAS 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 정산서 보는 법 — 새는 돈 3곳과 손익분기 ROAS">
+<meta name="twitter:description" content="500개 팔고 90만 원이 남은 이유. 부가세·80cm·보관료와 BEP ROAS 232%를 숫자로 검산합니다.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 정산서 손익분기 ROAS 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ceo475.github.io/guide-settlement-roas.html#article",
+      "headline": "쿠팡 정산서 보는 법 — 새는 돈 3곳과 손익분기 ROAS 계산",
+      "description": "쿠팡 정산서에서 조용히 빠지는 부가세 1.1배, 80cm 사이즈 경계, 30일 보관료 세 곳과 손익분기 ROAS 계산법, 광고 컷라인 판정, 정산서 대조 절차를 정리한 가이드입니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "articleSection": "쿠팡 정산·광고",
+      "keywords": ["쿠팡 정산서 보는 법", "손익분기 ROAS 계산", "쿠팡 광고 적자", "부가세 1.1", "로켓그로스 보관료"],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": { "@id": "https://ceo475.github.io/guide-settlement-roas.html" },
+      "image": "https://ceo475.github.io/assets/og-image.png",
+      "isPartOf": { "@id": "https://ceo475.github.io/guides.html#collection" },
+      "about": [
+        { "@type": "Thing", "name": "쿠팡 정산서" },
+        { "@type": "Thing", "name": "손익분기 ROAS" },
+        { "@type": "Thing", "name": "로켓그로스 보관료" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/guide-settlement-roas.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ceo475.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://ceo475.github.io/guides.html" },
+        { "@type": "ListItem", "position": 3, "name": "정산서·손익분기 ROAS", "item": "https://ceo475.github.io/guide-settlement-roas.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/guide-settlement-roas.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "손익분기 ROAS는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "손익분기 ROAS(%) = 건당 순마진 ÷ 판매가 × 100입니다. 판매가 15,000원·원가 4,500원·수수료 10.8%·극소형(2,050원) 기준으로 순마진이 6,463원이면 15,000 ÷ 6,463 × 100 = 232%입니다. 광고 ROAS가 232% 아래로 내려가면 한 개 팔 때마다 손해가 쌓입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡 광고 ROAS가 300%면 괜찮은 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "그 상품의 손익분기 ROAS에 달려 있습니다. 손익분기 ROAS가 232%인 상품은 300%에서 남지만, 365%나 455%인 상품은 300%에서 적자입니다. 업종 평균 ROAS가 아니라 내 상품의 순마진으로 계산한 컷라인과 비교해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산서에서 가장 먼저 확인할 곳은 어디인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매수수료와 입출고·배송비 두 줄입니다. 둘 다 부가세 별도 금액이라 실제 차감액은 1.1배이고, 판매가 15,000원 기준으로 이 두 줄에서만 건당 367원이 갈립니다. 그다음 보관료와 반품 회수·재입고비, 마지막으로 광고비 상계와 월 이용료를 봅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보관료는 언제부터 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입고일부터 30일까지 무료이고(의류·신발·잡화 일부는 45일), 31일째부터 남은 재고 전부에 부피 기준으로 매일 붙습니다. 31~60일은 1CBM당 하루 2,000원, 61~120일 2,500원, 121~180일 3,500원, 181일 이후 최대 5,000원입니다. 0.004CBM 상품 300개면 하루 2,400원, 한 달 72,000원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "물류비가 과다 청구된 것 같으면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wing 1:1 문의에 SKU, 실측 치수(세 변의 합·무게), 줄자 사진 3장, 저울 사진 1장을 붙여 사이즈·무게 재측정과 과다 청구 차액 확인을 요청합니다. 재측정이 승인되면 다음 출고부터 하위 구간 요금이 적용됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="guide-settle/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="settle-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="guides.html" style="color:#c9d3e0">실전 가이드</a> <span aria-hidden="true">›</span> <span>정산서·ROAS</span>
+      </nav>
+      <p class="hero-badge">4편 · 정산·광고</p>
+      <h1 id="settle-title">쿠팡 정산서 보는 법<span class="accent">누수 3곳 · 손익분기 ROAS</span></h1>
+      <p class="lead">원가 4,000원 상품을 14,900원에 500개 완판하고 90만 원이 남았습니다. 머릿속 계산은 300만 원이었습니다. 차액의 정체를 세 곳으로 좁혔습니다.</p>
+
+      <div class="answer-block">
+        <p><strong>쿠팡 정산서에서 새는 돈은 세 곳에 몰려 있습니다.</strong> 부가세 1.1배 누락, 80cm 사이즈 경계 초과,<br>
+        30일 초과 보관료입니다. 이 셋을 고치면 같은 판매량에서 월 39만 원이 남고,<br>
+        손익분기 ROAS는 232%로 올라가 적자 광고를 끊고, 고친 3곳이 매달 현금으로 남습니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="guide-settle/calc">🧮 내 손익분기 ROAS 계산</a>
+        <a class="btn btn-outline btn-lg" href="https://www.latpeed.com/products/vSzia" data-goatcounter-click="guide-settle/vszia" rel="noopener">3편 상품등록·리스크 (29,000원)</a>
+      </div>
+      <p class="hero-note">2026년 12월 3일 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 다섯 줄 ================= -->
+  <section class="section" id="lines" aria-labelledby="lines-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Statement lines</p>
+        <h2 id="lines-title">정산서에서 확인해야 할 다섯 줄</h2>
+        <p>매출이 아니라 ‘차감’을 봐야 합니다. 다섯 줄을 순서대로 확인하면 10분이면 끝납니다.</p>
+      </div>
+
+      <div class="aeo">
+        정산서에서 확인할 줄은 판매수수료, 입출고·배송비, 보관료, 반품 회수·재입고비, 광고비·월 이용료 다섯 가지입니다. 앞의 두 줄은 결제·출고 때마다 붙고 모두 부가세 별도라 1.1배로 차감되며, 보관료는 입고 30일 초과분, 반품비는 월 20건 초과분, 광고비는 정산에서 상계됩니다. 이 다섯 줄을 다 더한 값이 ‘내가 실제로 받는 돈’입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 정산서 다섯 줄 — 무엇을 대조하나</caption>
+          <thead>
+            <tr>
+              <th scope="col">줄</th>
+              <th scope="col">내가 대조할 값</th>
+              <th scope="col">틀렸을 때 신호</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">① 판매수수료</th>
+              <td>판매가 × 카테고리 요율 × 1.1</td>
+              <td>요율이 내 세부 카테고리와 다름</td>
+            </tr>
+            <tr>
+              <th scope="row">② 입출고·배송비</th>
+              <td>구간 단가 × 1.1 × 출고 수량</td>
+              <td>실측보다 한 구간 위로 청구됨</td>
+            </tr>
+            <tr>
+              <th scope="row">③ 보관료</th>
+              <td>남은 수량 × CBM × 일 단가 × 일수</td>
+              <td>30일 이내인데 붙음, 반출 후에도 붙음</td>
+            </tr>
+            <tr>
+              <th scope="row">④ 반품 회수·재입고비</th>
+              <td>월 20건 초과분 × 회수비 + 재입고비</td>
+              <td>무료 구간인데 청구됨</td>
+            </tr>
+            <tr>
+              <th scope="row">⑤ 광고비·월 이용료</th>
+              <td>광고 집행액, 월 매출 100만 원 초과 시 55,000원</td>
+              <td>이용료가 두 번 붙음, 광고비 중복 상계</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">정산서 화면의 항목 이름은 시점에 따라 조금씩 다를 수 있습니다. 이름이 아니라 ‘무엇에 대한 차감인지’로 찾으십시오.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 누수 3곳 ================= -->
+  <section class="section mint" id="leaks" aria-labelledby="leaks-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">3 leaks</p>
+        <h2 id="leaks-title">새는 돈 3곳 — 부가세 · 80cm · 30일</h2>
+        <p>이 셋은 매출을 올리지 않아도 실현됩니다. 이미 팔고 있는 상품에서 되찾는 돈입니다.</p>
+      </div>
+
+      <div class="aeo">
+        정산서 누수 3곳은 부가세 1.1배, 80cm 사이즈 경계, 30일 초과 보관료입니다. 부가세는 건당 367원(500개 18만 3,500원), 80cm 경계는 건당 275원(500개 13만 7,500원), 보관료는 0.004CBM 300개 기준 월 72,000원입니다. 셋을 합치면 월 39만 3,000원이고, 이 돈은 매출이 아니라 구조를 고쳐서 만드는 돈입니다.
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3>부가세 ×1.1</h3>
+          <p class="small">가장 흔하고 가장 조용한 누수</p>
+          <ul>
+            <li>수수료 1,620원 → 1,782원</li>
+            <li>물류 2,050원 → 2,255원</li>
+            <li>건당 367원 · 500개 183,500원</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3>80cm 사이즈 경계</h3>
+          <p class="small">1cm가 다음 구간 요금을 부릅니다</p>
+          <ul>
+            <li>극소형 ↔ 소형 차이 250원</li>
+            <li>부가세 포함 건당 275원</li>
+            <li>500개 137,500원 · 연 330만 원</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3>30일 초과 보관료</h3>
+          <p class="small">안 팔린 재고가 매일 청구서를 씁니다</p>
+          <ul>
+            <li>0.004CBM × 300개 = 1.2CBM</li>
+            <li>하루 2,400원</li>
+            <li>한 달 72,000원 · 120일 초과 12만 원+</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 style="margin-top:34px">1곳. 부가세 ×1.1 — 요율표는 전부 별도 금액입니다</h3>
+      <p>판매수수료율과 물류 단가는 부가세 별도로 공지됩니다. 정산서에서는 1.1배로 차감되므로, 요율만 빼고 암산하면 마진율이 2~3%p 통째로 어긋납니다. 10.8%가 11.88%가 되고 2,050원이 2,255원이 됩니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 초보 암산과 정산서 실제 (판매가 15,000원 · 수수료 10.8% · 극소형)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">초보 암산 (부가세 누락)</th>
+              <th scope="col">정산서 실제 (×1.1)</th>
+              <th scope="col">차이</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">판매수수료</th>
+              <td class="num">1,620원</td>
+              <td class="num">1,782원</td>
+              <td class="num">−162원</td>
+            </tr>
+            <tr>
+              <th scope="row">입출고·배송비</th>
+              <td class="num">2,050원</td>
+              <td class="num">2,255원</td>
+              <td class="num">−205원</td>
+            </tr>
+            <tr>
+              <th scope="row">광고 전 순마진</th>
+              <td class="num">6,830원</td>
+              <td class="num">6,463원</td>
+              <td class="num">−367원</td>
+            </tr>
+            <tr>
+              <th scope="row">손익분기 ROAS</th>
+              <td class="num">220%</td>
+              <td class="num">232%</td>
+              <td class="num">12%p</td>
+            </tr>
+            <tr>
+              <th scope="row">ROAS 220%에서 건당 손익</th>
+              <td class="num">+12원</td>
+              <td class="num">−355원</td>
+              <td class="num">−367원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">12%p 차이는 “조금 더 써도 본전”이라는 착각을 만듭니다. 그 착각이 월 500개에서 17만 7,500원 적자가 됩니다.</p>
+      </div>
+
+      <h3>2곳. 80cm — 레이저가 재는 길이는 내 줄자와 다릅니다</h3>
+      <p>사이즈 구간은 사람이 재지 않고 컨베이어 레이저가 가장 튀어나온 끝을 잽니다. 내가 79cm로 쟀어도 OPP 비닐 날개 2cm가 삐져나오면 81cm로 찍혀 소형 요금이 붙습니다. 극소형과 소형의 차이는 부가세 별도 250원, 포함 275원이고, 월 500개면 13만 7,500원입니다.</p>
+      <p>줄이는 순서는 정해져 있습니다. ① 공장 컬러 단상자를 벗기고 밀착 폴리백으로 바꾸기 ② 수납함·선반은 다리를 분리해 납작하게 눕히기 ③ 마트 진열용 걸이와 비닐 날개 제거 ④ 상품에 맞는 얇은 완충재로 교체. 목표는 경계선 3~5cm 안쪽, 극소형이라면 75~77cm입니다. 자세한 구간표는 <a href="guide-rocketgrowth-fees.html">1편 수수료·물류비</a>에 있습니다.</p>
+
+      <h3>3곳. 30일 보관료 — 초도 입고량이 곧 청구서입니다</h3>
+      <p>일반 카테고리는 입고 후 30일, 의류·신발·잡화 일부는 45일까지 무료입니다. 31일째부터는 남은 재고 전부에 부피 기준 보관료가 매일 붙습니다. 0.004CBM(가로 20cm × 세로 20cm × 높이 10cm) 상품이 300개 남아 있으면 1.2CBM, 하루 2,400원, 한 달 72,000원입니다. 120일을 넘기면 한 달 12만 원을 넘습니다.</p>
+      <p>그래서 초도 입고는 <strong>“예상 일 판매량 × 20~25일 치”</strong>가 철칙입니다. 단가를 낮추려고 3개월 치를 한 번에 넣는 순간, 남은 절반이 창고비를 먹기 시작합니다.</p>
+
+      <div class="calc">
+        <div class="calc-head">셋을 다 고치면 같은 상품이 이렇게 바뀝니다<span>월 500개 기준 · 판매가 15,000원 · 극소형 · 30일 내 완판</span></div>
+        <dl>
+          <div class="row"><dt>부가세 반영 (BEP ROAS 220% → 232%)</dt><dd>183,500원</dd></div>
+          <div class="row"><dt>84cm 소형 → 76cm 극소형 (건당 275원)</dt><dd>137,500원</dd></div>
+          <div class="row"><dt>30일 내 완판 (보관료 0원)</dt><dd>72,000원</dd></div>
+          <div class="row total"><dt>한 달에 통장에 남는 돈</dt><dd>393,000원</dd></div>
+        </dl>
+      </div>
+      <p class="table-note">매출을 올려서 만드는 돈이 아니라, 이미 팔고 있는 상품에서 새는 돈을 막아서 만드는 돈입니다. 매출이 0원이어도 실현됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. BEP ROAS ================= -->
+  <section class="section" id="bep" aria-labelledby="bep-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Break-even ROAS</p>
+        <h2 id="bep-title">손익분기 ROAS — 광고 컷라인을 숫자로</h2>
+        <p>“ROAS 300%면 괜찮다”는 말은 내 상품에서는 틀릴 수 있습니다. 컷라인은 상품마다 다릅니다.</p>
+      </div>
+
+      <div class="aeo">
+        손익분기 ROAS(%) = 건당 순마진 ÷ 판매가 × 100입니다. 순마진 6,463원·판매가 15,000원이면 232%이고, 광고 ROAS가 232% 아래로 내려가면 한 개 팔 때마다 손해가 쌓입니다. 같은 식을 순마진율로 쓰면 100 ÷ 순마진율이 되어, 마진율 22%면 455%, 27.4%면 365%가 컷라인입니다. 목표 ROAS는 컷라인에 목표 이익률을 더해 정합니다.
+      </div>
+
+      <div class="grid grid-2" style="align-items:start">
+        <div>
+          <h3>공식은 세 줄입니다</h3>
+          <pre style="background:#0d1420;color:#e8f5ec;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.6"><code>순마진 = 판매가 − (수수료×1.1) − (물류비×1.1) − 원가
+손익분기 ROAS(%) = 순마진 ÷ 판매가 × 100
+목표 ROAS(%) = 손익분기 ROAS + 목표 이익률</code></pre>
+          <p><a class="btn btn-primary" href="calc.html" data-goatcounter-click="guide-settle/calc">🧮 내 상품 숫자로 계산하기</a></p>
+        </div>
+        <div>
+          <h3>순마진율별 컷라인</h3>
+          <div class="table-wrap">
+            <table style="min-width:auto">
+              <caption>표 3. 순마진율과 손익분기 ROAS</caption>
+              <thead>
+                <tr><th scope="col">순마진율</th><th scope="col">손익분기 ROAS</th><th scope="col">뜻</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">43.1%</th><td class="num">232%</td><td>매출 100만 원에 광고 43만 원까지</td></tr>
+                <tr><th scope="row">34.4%</th><td class="num">291%</td><td>여유 있음</td></tr>
+                <tr><th scope="row">27.4%</th><td class="num">365%</td><td>광고 켤 여력 충분</td></tr>
+                <tr><th scope="row">22.0%</th><td class="num">455%</td><td>목표선</td></tr>
+                <tr><th scope="row">13.6%</th><td class="num">735%</td><td>사실상 광고 불가</td></tr>
+                <tr><th scope="row">11.8%</th><td class="num">848%</td><td>광고 켜면 즉시 적자</td></tr>
+                <tr><th scope="row">4.0%</th><td class="num">2,500%</td><td>계산상 광고 여력 0</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">100 ÷ 순마진율로 계산했습니다. 반올림 때문에 1%p 안팎 차이가 날 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:28px">같은 ROAS 220%, 상품에 따라 흑자와 적자가 갈립니다</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 광고 ROAS 220%일 때 건당 손익 (판매가 15,000원 기준)</caption>
+          <thead>
+            <tr>
+              <th scope="col">상품의 순마진</th>
+              <th scope="col">손익분기 ROAS</th>
+              <th scope="col">건당 광고비</th>
+              <th scope="col">건당 손익</th>
+              <th scope="col">월 500개</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">6,463원 (43.1%)</th>
+              <td class="num">232%</td>
+              <td class="num">6,818원</td>
+              <td class="num">−355원</td>
+              <td class="num">−177,500원</td>
+            </tr>
+            <tr>
+              <th scope="row">7,200원 (48.0%)</th>
+              <td class="num">208%</td>
+              <td class="num">6,818원</td>
+              <td class="num">+382원</td>
+              <td class="num">+191,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">5,000원 (33.3%)</th>
+              <td class="num">300%</td>
+              <td class="num">6,818원</td>
+              <td class="num">−1,818원</td>
+              <td class="num">−909,000원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">건당 광고비 = 판매가 ÷ (ROAS ÷ 100) = 15,000 ÷ 2.2 = 6,818원. 같은 광고비라도 순마진이 1,000원 다르면 부호가 바뀝니다.</p>
+      </div>
+
+      <p>광고를 끌지, 줄일지, 키울지는 감이 아니라 이 표로 정합니다. 컷라인보다 낮으면 광고를 끄거나 ROAS를 올릴 때까지 판매량이 늘수록 손실도 늘어납니다. 컷라인보다 충분히 높으면 목표 ROAS를 정해 그 아래로 내려갈 때만 예산을 줄입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 5분 되찾기 ================= -->
+  <section class="section dark" id="recover" aria-labelledby="recover-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Recover</p>
+        <h2 id="recover-title">정산서가 안 맞으면 5분 만에 되찾는 법</h2>
+        <p>가장 자주 나오는 것이 ‘극소형으로 보냈는데 소형으로 찍힌 건’입니다.</p>
+      </div>
+
+      <div class="aeo">
+        물류비가 과다 청구됐다고 의심되면 Wing 1:1 문의에 SKU, 실측 치수(세 변의 합·무게), 줄자 사진 3장, 저울 사진 1장을 붙여 “상품 사이즈·무게 재측정 및 과다 청구된 물류비 차액 확인 요청”을 접수합니다. 재측정이 승인되면 다음 출고부터 하위 구간 요금이 적용됩니다. 월 수십만 원이 여기서 나오는 경우가 있으므로 금액이 클수록 먼저 접수하십시오.
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>차액을 먼저 계산한다</h3>
+          <p>내 구간 단가와 청구된 구간 단가의 차이 × 1.1 × 출고 수량. 금액이 확인되면 접수 우선순위가 정해집니다.</p>
+          <span class="meta">5분</span>
+        </li>
+        <li>
+          <h3>증거를 모은다</h3>
+          <p>줄자로 세 변을 잰 사진 3장, 저울에 올린 사진 1장, 포장 완료 상태 1장. 날짜가 보이면 더 좋습니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>1:1 문의로 접수한다</h3>
+          <p>SKU·상품명·해당 정산 기간·실측값·청구 구간·차액을 한 번에 적습니다. 여러 번 나눠 보내면 처리도 늦어집니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>재측정 결과를 확인한다</h3>
+          <p>승인되면 다음 출고부터 하위 구간 요금이 적용됩니다. 이미 청구된 분은 정산 조정으로 반영되는지 함께 확인하십시오.</p>
+          <span class="meta">3~7일</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 5. 월 10분 결산 ================= -->
+  <section class="section" id="routine" aria-labelledby="routine-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Monthly routine</p>
+        <h2 id="routine-title">매달 10분 결산 루틴</h2>
+        <p>정산서를 ‘읽는’ 것이 아니라 ‘대조하는’ 습관이 마진을 지킵니다.</p>
+      </div>
+
+      <div class="aeo">
+        월 결산은 10분이면 됩니다. ① SKU별 판매수량과 정산액을 뽑고 ② 판매수수료를 판매가로 나눠 실차감률을 역산하고 ③ SKU별 순마진과 손익분기 ROAS를 다시 계산하고 ④ 광고 ROAS가 컷라인 아래인 SKU를 표시하고 ⑤ 보관 30일 초과 재고와 반품 20건 초과 여부를 확인합니다. 이 다섯 단계를 같은 순서로 매달 반복합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. 월 결산 5단계와 확인 항목</caption>
+          <thead>
+            <tr>
+              <th scope="col">단계</th>
+              <th scope="col">하는 일</th>
+              <th scope="col">판정</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1</th>
+              <td>SKU별 판매수량·정산액 정리</td>
+              <td>지난달과 비교해 10% 이상 빠진 SKU 표시</td>
+            </tr>
+            <tr>
+              <th scope="row">2</th>
+              <td>실차감률 역산 (수수료 ÷ 판매가)</td>
+              <td>내가 넣은 요율 × 1.1과 다르면 요율 변경 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">3</th>
+              <td>SKU별 순마진·손익분기 ROAS 재계산</td>
+              <td>컷라인 아래 SKU는 광고 중지 또는 판가 조정</td>
+            </tr>
+            <tr>
+              <th scope="row">4</th>
+              <td>광고 ROAS와 컷라인 대조</td>
+              <td>3개월 연속 컷라인 아래면 상품 구조 재검토</td>
+            </tr>
+            <tr>
+              <th scope="row">5</th>
+              <td>보관 30일 초과·반품 20건 초과 확인</td>
+              <td>초과분은 판가 인하·반출·구성 변경으로 처리</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">같은 표를 매달 채우면 ‘이번 달이 왜 나쁜지’를 감이 아니라 숫자로 설명할 수 있습니다.</p>
+      </div>
+
+      <h3>첫 달에 만들 세 개의 시트</h3>
+      <ul class="checklist">
+        <li><strong>SKU 마진 시트</strong> — 판매가, 원가, 수수료율, 물류 구간, 순마진, 손익분기 ROAS</li>
+        <li><strong>광고 컷라인 시트</strong> — SKU별 컷라인, 현재 ROAS, 판정(유지·축소·중지)</li>
+        <li><strong>재고·반품 시트</strong> — 입고일, 남은 수량, CBM, 30일 초과 여부, 반품 건수</li>
+      </ul>
+      <p>전자책에 포함된 7대 마진 계산기 엑셀 6시트를 쓰면 이 세 시트를 처음부터 만들지 않아도 됩니다. 직접 만들려면 <a href="calc.html" data-goatcounter-click="guide-settle/calc">무료 계산기</a>로 SKU 하나씩 검산하며 양식을 잡으십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">정산서·손익분기 ROAS에 대해 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 손익분기 ROAS는 어떻게 계산하나요?</h3>
+          <p>손익분기 ROAS(%) = 건당 순마진 ÷ 판매가 × 100입니다. 판매가 15,000원·원가 4,500원·수수료 10.8%·극소형(2,050원) 기준으로 순마진이 6,463원이면 15,000 ÷ 6,463 × 100 = 232%입니다. 광고 ROAS가 232% 아래로 내려가면 한 개 팔 때마다 손해가 쌓입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡 광고 ROAS가 300%면 괜찮은 건가요?</h3>
+          <p>그 상품의 손익분기 ROAS에 달려 있습니다. 손익분기 ROAS가 232%인 상품은 300%에서 남지만, 365%나 455%인 상품은 300%에서 적자입니다. 업종 평균 ROAS가 아니라 내 상품의 순마진으로 계산한 컷라인과 비교해야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 정산서에서 가장 먼저 확인할 곳은 어디인가요?</h3>
+          <p>판매수수료와 입출고·배송비 두 줄입니다. 둘 다 부가세 별도 금액이라 실제 차감액은 1.1배이고, 판매가 15,000원 기준으로 이 두 줄에서만 건당 367원이 갈립니다. 그다음 보관료와 반품 회수·재입고비, 마지막으로 광고비 상계와 월 이용료를 봅니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 보관료는 언제부터 붙나요?</h3>
+          <p>입고일부터 30일까지 무료이고(의류·신발·잡화 일부는 45일), 31일째부터 남은 재고 전부에 부피 기준으로 매일 붙습니다. 31~60일은 1CBM당 하루 2,000원, 61~120일 2,500원, 121~180일 3,500원, 181일 이후 최대 5,000원입니다. 0.004CBM 상품 300개면 하루 2,400원, 한 달 72,000원입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 물류비가 과다 청구된 것 같으면 어떻게 하나요?</h3>
+          <p>Wing 1:1 문의에 SKU, 실측 치수(세 변의 합·무게), 줄자 사진 3장, 저울 사진 1장을 붙여 사이즈·무게 재측정과 과다 청구 차액 확인을 요청합니다. 재측정이 승인되면 다음 출고부터 하위 구간 요금이 적용됩니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 가이드 ================= -->
+  <section class="section tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">정산이 맞춰졌다면</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></h3>
+          <p class="small">대조에 쓸 6단계 요율과 부가세 1.1 계산 근거.</p>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></h3>
+          <p class="small">다음 상품의 손익분기 ROAS를 발주 전에 미리 계산.</p>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></h3>
+          <p class="small">같은 광고비로 더 팔리는 페이지 구조.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="guides.html">가이드 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 3편 CTA ================= -->
+  <section class="section" id="ebook" aria-labelledby="ebook-cta-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>정산서 대조와 광고 컷라인을 매달 자동으로 돌리고 싶다면</p>
+          <p class="big">SKU 마진 시트 +<br>컷라인 판정 + 월 10분 루틴</p>
+          <p>3편 『상품등록·리스크 방어 자동화』(PDF 43쪽, 29,000원)에는 등록 전 12항목 체크리스트와 판매 중지 첫 24시간 대응, 소명서 3유형이 함께 들어 있습니다. 정산 이상이 판매 중지로 번지기 전에 막는 절차입니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_listing_ebook.webp">
+            <img src="assets/cover_listing_ebook.png" width="1200" height="1200" alt="피클 AI 상품등록·리스크 방어 자동화 실전가이드 표지 — 등록 전 12항목, 소명서 3유형, 프롬프트 10종, 43쪽" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h3 id="ebook-cta-title">3편 상품등록·리스크 방어 (29,000원)</h3>
+          <p>정산서를 맞추는 일과 판매 중지를 막는 일은 같은 표에서 시작합니다. 3편은 등록 전 12항목과 3유형 소명서로 그 표를 완성합니다.</p>
+          <ul>
+            <li>등록 전 12항목 체크리스트 (‘확인 불가’ 3개면 보류)</li>
+            <li>KC·식약처·지재권 3유형 소명서 템플릿</li>
+            <li>판매 중지 첫 24시간 3단계 대응</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/vSzia" data-goatcounter-click="guide-settle/vszia" rel="noopener">3편 29,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="guide-settle/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">이번 달 광고, 손익분기 위에서 돌고 있습니까</h2>
+      <p>숫자를 한 번 넣어 보면 광고를 끌지, 줄일지, 포장을 줄일지가 바로 정해집니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="guide-settle/calc">🧮 무료 마진·ROAS 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="guide-settle/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="guide-settle/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 계산 결과는 명시된 가정(판매가 15,000원·원가 4,500원·수수료 10.8%·극소형 2,050원)을 대입한 값이며, 실제 정산 금액과 다를 수 있습니다.</li>
+        <li>수수료율·물류 단가·보관 기간은 2026년 11월 기준이며 쿠팡 정책에 따라 변경될 수 있습니다. 정산 전 Wing 최신 요율표와 대조하십시오.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사)의 확인을 받으십시오.</li>
+        <li>이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="guide-settle/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="guide-settle/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/vSzia" data-goatcounter-click="guide-settle/vszia" rel="noopener">3편 상품등록 전자책 29,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="guide-settle/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="guide-settle/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-03. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">3편 전자책<b>29,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/vSzia" data-goatcounter-click="guide-settle/vszia" rel="noopener">받기</a>
+</div>
+
+</body>
+</html>
