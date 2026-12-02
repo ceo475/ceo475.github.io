@@ -874,6 +874,233 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   font-weight: 900;
 }
 
+/* ---------- 계산기 페이지 (calc.html) ---------- */
+.tool-hero { padding: 44px 0 40px; }
+.tool-hero .container { max-width: 1000px; }
+.tool-hero h1 { font-size: clamp(1.75rem, 4.6vw, 2.85rem); }
+.tool-hero .lead { max-width: 40em; }
+.tool-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .86rem;
+  color: #b9c6d6;
+}
+.tool-stats li { margin: 0; display: flex; align-items: center; gap: 7px; }
+.tool-stats b { color: var(--gold-400); }
+
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 920px) { .calculator { grid-template-columns: 1fr; } }
+
+.panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-soft);
+}
+.panel-title {
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--orange-600);
+  margin: 0 0 14px;
+}
+
+.field { margin-bottom: 14px; }
+.field:last-of-type { margin-bottom: 0; }
+.field label {
+  display: block;
+  font-weight: 800;
+  font-size: .9rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.field .hint {
+  display: block;
+  font-size: .76rem;
+  font-weight: 500;
+  color: var(--ink-mute);
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 400px) { .field-row { grid-template-columns: 1fr; } }
+.input-wrap { position: relative; }
+.input-wrap input,
+.field select {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid #d8e0ea;
+  border-radius: var(--radius-sm);
+  padding: 12px 46px 12px 14px;
+  font-variant-numeric: tabular-nums;
+  appearance: none;
+}
+.field select {
+  padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+    linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(50% + 1px), calc(100% - 15px) calc(50% + 1px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.input-wrap input:focus,
+.field select:focus {
+  border-color: var(--orange-500);
+  outline: 3px solid rgba(255, 107, 44, .18);
+  outline-offset: 1px;
+}
+.input-wrap .unit {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--ink-mute);
+  pointer-events: none;
+}
+.form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed #dbe3ec;
+}
+.form-foot .form-note { font-size: .76rem; color: var(--ink-mute); margin: 0; }
+button.btn { font-family: inherit; }
+
+.verdict {
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border: 1.5px solid #e2e8f0;
+  background: var(--mint-50);
+}
+.verdict.bad { background: #fff3ed; border-color: #ffc7ab; }
+.verdict.good { background: var(--mint-100); border-color: var(--mint-200); }
+.verdict .big {
+  display: block;
+  font-size: clamp(1.08rem, 2.4vw, 1.28rem);
+  font-weight: 900;
+  letter-spacing: -.03em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.verdict.bad .big { color: #a8380a; }
+.verdict.good .big { color: #14663a; }
+.verdict small {
+  display: block;
+  margin-top: 6px;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.result-panel .calc { box-shadow: none; margin-bottom: 16px; }
+.result-panel .calc .row { font-size: .92rem; }
+.result-panel .calc .row.sub dd { color: var(--ink-soft); }
+.result-panel .calc .row.total dd.neg { color: #c2410c; }
+.result-panel .calc .row.total dd.pos { color: #14663a; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 420px) { .kpi-grid { grid-template-columns: 1fr; } }
+.kpi {
+  background: var(--mint-50);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.kpi span { display: block; font-size: .76rem; font-weight: 700; color: var(--ink-mute); }
+.kpi b {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.16rem;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.kpi b.neg { color: #c2410c; }
+.kpi b.pos { color: #14663a; }
+.kpi small { display: block; margin-top: 2px; font-size: .72rem; font-weight: 600; color: var(--ink-mute); }
+
+.diet-line {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #fff8ec;
+  border: 1px solid #f2ddb8;
+  font-size: .88rem;
+  color: #6a4a12;
+  line-height: 1.6;
+}
+.diet-line b { color: #a8380a; }
+
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.copy-msg { font-size: .82rem; font-weight: 700; color: #14663a; }
+
+.stale { color: #c2410c; font-weight: 800; }
+
+.tier-table td, .tier-table th { font-size: .9rem; }
+.tier-table tr.is-current td { background: #fff6ee; font-weight: 800; }
+.tier-table tr.is-current th { color: var(--orange-600); }
+.tier-badge {
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--orange-50);
+  color: var(--orange-600);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.cta-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 920px) { .cta-3 { grid-template-columns: 1fr; } }
+.cta-3 .card { display: flex; flex-direction: column; }
+.cta-3 .card .btn { margin-top: auto; width: 100%; }
+.cta-3 .card .price-line { font-weight: 900; font-size: 1.32rem; letter-spacing: -.03em; margin: 4px 0 10px; }
+.cta-3 .card .price-line small { display: block; font-size: .8rem; font-weight: 600; color: var(--ink-mute); margin: 3px 0 0; }
+.cta-3 .card ul { font-size: .92rem; color: var(--ink-soft); margin-bottom: 14px; }
+
+.scope-list { list-style: none; padding: 0; margin: 0; }
+.scope-list li {
+  padding: 10px 0;
+  border-bottom: 1px dashed #dbe3ec;
+  font-size: .94rem;
+  color: var(--ink-soft);
+}
+.scope-list li:last-child { border-bottom: 0; }
+.scope-list b { color: var(--ink); }
+
 /* 인쇄 */
 @media print {
   .site-header, .final-cta, .mobile-bar, .hero-cta { display: none; }
