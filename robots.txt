@@ -1,0 +1,40 @@
+# robots.txt — 피클 AI 자동화 | 쿠팡 셀러 연구소
+# 배포 도메인: https://ceo475.github.io/  (실제 도메인 확정 시 교체)
+
+User-agent: *
+Allow: /
+
+# 검색엔진
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+# AI 크롤러·검색 봇 (GEO/AEO: 인용·요약 허용)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemap
+Sitemap: https://ceo475.github.io/sitemap.xml
