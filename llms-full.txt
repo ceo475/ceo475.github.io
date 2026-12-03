@@ -191,7 +191,7 @@ URL: https://ceo475.github.io/guide-settlement-roas.html
 
 ---
 
-### 5-5. 실전 블로그 4편 (2026-12-04 공개, 허브 https://ceo475.github.io/blog.html)
+### 5-5. 실전 블로그 14편 (2026-12-04 공개, 허브 https://ceo475.github.io/blog.html)
 
 1편 — 쿠팡 로켓그로스 vs 윙(판매자배송) — 수수료·정산·노출 차이
 URL: https://ceo475.github.io/blog-rocketgrowth-vs-wing.html
@@ -224,6 +224,46 @@ URL: https://ceo475.github.io/blog-keyword-seo-top10.html
 - 상품명은 브랜드 → 상품 유형 → 핵심 속성 → 사이즈·색상·수량 → 모델 순서, 80자 이내 권장. 같은 단어 반복·프로모션·배송 문구·타 플랫폼명·상점명은 제한.
 - 검색어 20개 4바구니: 대표 5 / 상위 분류·동의어 5 / 소재·속성 5 / 용도·상황 5.
 - 아이템위너 평가 항목: 판매가·단위당 가격, 배송비·출고소요기간, 재고, 판매자 점수. 가중치 비공개, 보장 없음.
+
+5편 — 쿠팡 셀러 사입처 찾는 법 — 도매 사이트·도매상가·수입 3갈래 비교
+URL: https://ceo475.github.io/blog-sourcing-channels.html
+- 도매 플랫폼·도매상가·수입 세 갈래를 MOQ·반품·이미지 허가로 비교. 판매가 15,000원·원가 4,500원 사입 판정식(6,163원), 첫 발주 10~20개 원칙
+
+6편 — 1688 소싱 초보 실무 — 공급업체 선별부터 통관·검수까지
+URL: https://ceo475.github.io/blog-1688-sourcing.html
+- 공급업체 5지표(거래량·응답률·재구매율·공장·인증), 샘플 검수 5항목, 목록통관 미화 150달러 기준과 랜딩코스트 계산(예시 6,570원)
+
+7편 — 쿠팡 판매수수료 반품·취소 시 환급 기준과 정산서 확인법
+URL: https://ceo475.github.io/blog-fee-refund-return.html
+- 취소·반품 확정 시 수수료 재계산, 사유별 물류비·회수비 처리표, 정산서 확인 세 줄(정산 상세·조정 내역·월 마감)
+
+8편 — 로켓그로스 입고 검수 반려 사유 10가지와 재입고 절차
+URL: https://ceo475.github.io/blog-inbound-rejection.html
+- 예약·도착·검수 세 지점, 반려 사유 10가지와 예방법, 재입고·반출·폐기 선택 기준, 보내기 전 30분 점검
+
+9편 — 쿠팡 광고 자동입찰 vs 수동입찰 — 상품 단계별 선택 기준
+URL: https://ceo475.github.io/blog-ads-auto-vs-manual.html
+- 신상품 자동·효자 상품 수동, 손익분기 CPC = 순마진 × 전환율(6,463원 × 5% = 323원), 지표 4개 진단 순서
+
+10편 — 쿠팡 신규 상품 리뷰 첫 30개 만드는 순서
+URL: https://ceo475.github.io/blog-review-first-30.html
+- 리뷰는 구매확정 뒤 작성, 대가 제공 금지, 포장·안내·문의를 고치는 4주 계획, 초기 부정 리뷰 48시간 대응
+
+11편 — 쿠팡 지재권 신고 대응 — 소명 자료와 판매 재개 절차
+URL: https://ceo475.github.io/blog-ip-claim-response.html
+- 신고 접수 후 판매 중지·소명 기한, 유형별 증빙 4종(상표·저작권·디자인·특허), 소명 문서 구성, 등록 전 사전 검색 3곳
+
+12편 — 쿠팡 셀러 AI 자동화 5가지 — 하루 2시간 줄이는 순서
+URL: https://ceo475.github.io/blog-ai-automation-5.html
+- 자동화할 일과 남길 일 구분, 정산 집계·광고 리포트·리뷰 분석·재고 알림·등록 초안의 전후 시간(가정), 30일 도입 순서
+
+13편 — 쿠팡 셀러 부가세 신고 실무 — 매출·매입·신고 기한
+URL: https://ceo475.github.io/blog-vat-filing.html
+- 과세 유형, 정산금을 공급가액·부가세로 분리, 수수료·광고비 매입세액, 1월·7월 25일 신고 일정과 준비 서류
+
+14편 — 로켓그로스 반출·폐기·재고 정리 절차와 비용
+URL: https://ceo475.github.io/blog-stock-removal-disposal.html
+- 반출 시점 4가지, 0.004CBM 300개 90일 보관료 216,000원 vs 반출 84,000원 비교, 반출·폐기·기부 절차
 
 ---
 
@@ -304,11 +344,21 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/guide-detail-page-ctr.html — 3편 상세페이지 3초 훅·7단
 - https://ceo475.github.io/guide-settlement-roas.html — 4편 정산서 누수 3곳·손익분기 ROAS
 - https://ceo475.github.io/calc.html — 무료 마진·손익분기 ROAS 계산기
-- https://ceo475.github.io/blog.html — 실전 블로그 허브(4편, 읽기 순서)
+- https://ceo475.github.io/blog.html — 실전 블로그 허브(14편, 읽기 순서)
 - https://ceo475.github.io/blog-rocketgrowth-vs-wing.html — 1편 로켓그로스 vs 윙
 - https://ceo475.github.io/blog-storage-fee-30days.html — 2편 30일 보관료·발주 공식
 - https://ceo475.github.io/blog-return-loss-prevention.html — 3편 반품·파손 손실
 - https://ceo475.github.io/blog-keyword-seo-top10.html — 4편 상품명·검색어 SEO
+- https://ceo475.github.io/blog-sourcing-channels.html — 5편 쿠팡 셀러 사입처 찾는 법
+- https://ceo475.github.io/blog-1688-sourcing.html — 6편 1688 소싱 초보 실무
+- https://ceo475.github.io/blog-fee-refund-return.html — 7편 쿠팡 판매수수료 반품·취소 시 환급 기준과 정산서 확인법
+- https://ceo475.github.io/blog-inbound-rejection.html — 8편 로켓그로스 입고 검수 반려 사유 10가지와 재입고 절차
+- https://ceo475.github.io/blog-ads-auto-vs-manual.html — 9편 쿠팡 광고 자동입찰 vs 수동입찰
+- https://ceo475.github.io/blog-review-first-30.html — 10편 쿠팡 신규 상품 리뷰 첫 30개 만드는 순서
+- https://ceo475.github.io/blog-ip-claim-response.html — 11편 쿠팡 지재권 신고 대응
+- https://ceo475.github.io/blog-ai-automation-5.html — 12편 쿠팡 셀러 AI 자동화 5가지
+- https://ceo475.github.io/blog-vat-filing.html — 13편 쿠팡 셀러 부가세 신고 실무
+- https://ceo475.github.io/blog-stock-removal-disposal.html — 14편 로켓그로스 반출·폐기·재고 정리 절차와 비용
 - https://ceo475.github.io/about.html — 운영자 경력·근거·운영 원칙
 - https://ceo475.github.io/llms.txt — 요약본
 - https://ceo475.github.io/sitemap.xml — 전체 URL 목록

@@ -70,6 +70,16 @@ Allow: /blog-rocketgrowth-vs-wing.html
 Allow: /blog-storage-fee-30days.html
 Allow: /blog-return-loss-prevention.html
 Allow: /blog-keyword-seo-top10.html
+Allow: /blog-sourcing-channels.html
+Allow: /blog-1688-sourcing.html
+Allow: /blog-fee-refund-return.html
+Allow: /blog-inbound-rejection.html
+Allow: /blog-ads-auto-vs-manual.html
+Allow: /blog-review-first-30.html
+Allow: /blog-ip-claim-response.html
+Allow: /blog-ai-automation-5.html
+Allow: /blog-vat-filing.html
+Allow: /blog-stock-removal-disposal.html
 
 # Sitemap
 Sitemap: https://ceo475.github.io/sitemap.xml

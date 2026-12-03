@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 셀러 부가세 신고 실무 — 매출·매입·신고 기한</title>
+<meta name="description" content="쿠팡 셀러 부가세 신고는 정산금을 매출로, 수수료·광고비·매입을 매입세액으로 정리하는 일입니다. 과세 유형, 신고 기한, 준비 서류, 자주 하는 실수를 순서대로 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-vat-filing.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 셀러 부가세 신고 실무 — 매출·매입·신고 기한">
+<meta property="og:description" content="정산금은 매출, 수수료와 광고비는 매입. 신고 기한과 준비 서류, 매입세액 공제에서 자주 틀리는 네 가지.">
+<meta property="og:url" content="https://ceo475.github.io/blog-vat-filing.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 셀러 부가세 신고 실무 — 매출·매입·신고 기한">
+<meta name="twitter:description" content="정산금은 매출, 수수료와 광고비는 매입. 신고 기한과 준비 서류, 매입세액 공제에서 자주 틀리는 네 가지.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-vat-filing.html#post",
+      "headline": "쿠팡 셀러 부가세 신고 실무 — 매출·매입·신고 기한",
+      "description": "쿠팡 셀러 부가세 신고는 정산금을 매출로, 수수료·광고비·매입을 매입세액으로 정리하는 일입니다. 과세 유형, 신고 기한, 준비 서류, 자주 하는 실수를 순서대로 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "articleSection": "수수료·세무",
+      "keywords": [
+        "쿠팡 셀러 부가세",
+        "쿠팡 부가세 신고",
+        "쿠팡 정산금 매출",
+        "매입세액공제",
+        "부가세 신고 기한",
+        "쿠팡 세금"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-vat-filing.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 셀러 부가세"
+        },
+        {
+          "@type": "Thing",
+          "name": "매출·매입"
+        },
+        {
+          "@type": "Thing",
+          "name": "매입세액공제"
+        },
+        {
+          "@type": "Thing",
+          "name": "부가세 신고"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-vat-filing.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "부가세 신고",
+          "item": "https://ceo475.github.io/blog-vat-filing.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-vat-filing.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡 정산금은 어떻게 매출로 잡나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정산서의 판매 금액을 공급가액과 부가세로 나눠 매출로 잡습니다. 수수료와 물류비는 차감된 매입으로 별도 정리합니다. 통장에 들어온 실입금액을 그대로 매출로 잡으면 부가세가 과다 계산될 수 있으므로, 정산서 세 줄을 구분해 표로 만드십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "판매수수료도 매입세액 공제가 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사업과 관련된 수수료로 증빙이 있으면 매입세액 공제 대상이 될 수 있습니다. 쿠팡이 발급하는 세금계산서와 정산서의 수수료 합계를 대조해 확인하고, 구체적인 처리 방법은 세무사에게 확인하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자인데 신고는 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "간이과세자는 원칙적으로 연 1회(1월 25일까지) 신고하고, 업종별 부가가치율을 적용해 납부세액을 계산합니다. 매출 규모가 기준을 넘으면 일반과세로 전환될 수 있으므로, 홈택스의 사업자 정보와 국세청 안내를 확인하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반품이 많으면 부가세가 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "반품이 확정된 금액은 매출에서 빠지므로 과세표준이 줄어듭니다. 다만 반품 시점과 신고 기간이 다르면 다음 신고에 반영될 수 있습니다. 정산서의 조정 내역을 기간별로 확인해 신고서와 맞추십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b13-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>부가세 신고</span>
+      </nav>
+      <p class="hero-badge">블로그 13편 · 세무</p>
+      <h1 id="b13-title">쿠팡 셀러 부가세 신고<span class="accent">매출·매입·기한</span></h1>
+      <p class="lead">부가세는 ‘번 돈’이 아니라 ‘거래의 부가가치’에 붙습니다. 쿠팡 정산서와 매입 증빙을 어떻게 맞추느냐가 신고의 절반입니다.</p>
+
+      <div class="answer-block">
+        <p><strong>쿠팡 정산금은 공급가액과 부가세를 나눠 매출로 잡고, 수수료는 매입으로 봅니다.</strong><br>
+        판매수수료·광고비·매입은 증빙이 있으면 매입세액으로 공제받을 수 있습니다.<br>
+        일반과세자는 1월·7월 25일까지 신고하고, 신고 전 3개월 자료를 모읍니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog13/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog13/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-04 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 과세 유형을 먼저 확인합니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Tax type</p>
+        <h2 id="s1-title">과세 유형을 먼저 확인합니다</h2>
+        <p>일반과세와 간이과세는 신고 횟수와 세금계산서 발급 의무가 다릅니다.</p>
+      </div>
+
+      <div class="aeo">
+        부가세 신고는 사업자의 과세 유형에 따라 달라집니다. 일반과세자는 매출과 매입을 모두 신고하고 세금계산서를 발급·수취하며, 간이과세자는 일정 규모 이하에서 납부세액을 단순 계산합니다. 과세 유형은 연 매출과 업종에 따라 결정되고 제도가 바뀌는 경우가 있으므로, 국세청 홈택스의 사업자 정보와 세무사 안내로 본인의 유형을 먼저 확인해야 합니다. 유형을 모르면 신고 일정과 준비 서류가 모두 어긋납니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 일반과세와 간이과세 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">일반과세</th>
+              <th scope="col">간이과세</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">신고 횟수</th>
+              <td>연 2회(1월·7월)</td>
+              <td>연 1회(1월)</td>
+            </tr>
+            <tr>
+              <th scope="row">세금계산서</th>
+              <td>발급·수취 의무</td>
+              <td>원칙적으로 발급 의무 없음</td>
+            </tr>
+            <tr>
+              <th scope="row">매입세액</th>
+              <td>증빙 있으면 공제</td>
+              <td>제한적</td>
+            </tr>
+            <tr>
+              <th scope="row">세율</th>
+              <td>10%</td>
+              <td>업종별 부가가치율 적용</td>
+            </tr>
+            <tr>
+              <th scope="row">전환</th>
+              <td>매출 기준 초과 시 간이→일반</td>
+              <td>국세청 안내 확인</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">과세 유형과 기준 금액은 제도 개정으로 달라질 수 있습니다. 신고 전 홈택스의 사업자 정보와 국세청 안내를 확인하십시오.</p>
+      </div>
+
+      <p>유형을 확인했다면, 다음은 자료입니다. 쿠팡은 판매자에게 정산 내역을 제공하므로, 월별로 정산금·수수료·광고비를 같은 표에 모으면 신고서 작성이 훨씬 빨라집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 정산금은 공급가액과 부가세로 나눕니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Revenue</p>
+        <h2 id="s2-title">정산금은 공급가액과 부가세로 나눕니다</h2>
+        <p>통장에 들어온 금액을 그대로 매출로 잡으면 부가세를 한 번 더 내게 됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡 정산금은 상품 판매 대금에서 수수료와 물류비가 차감된 금액입니다. 부가세 신고에서는 판매 금액을 공급가액과 부가세로 나누고, 차감된 수수료·물류비는 별도의 매입으로 정리합니다. 통장 입금액 전체를 매출로 잡으면 부가세가 과다 계산되고, 반대로 판매 금액을 누락하면 과소 신고가 됩니다. 정산서의 판매 금액, 공제 항목, 실입금액 세 줄을 구분해 표로 만드는 것이 출발점입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 정산서 세 줄을 신고서로 옮기는 방법</caption>
+          <thead>
+            <tr>
+              <th scope="col">정산서 항목</th>
+              <th scope="col">신고서에서</th>
+              <th scope="col">처리</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">판매 금액</th>
+              <td>매출(공급가액+부가세)</td>
+              <td>과세 매출로 기재</td>
+            </tr>
+            <tr>
+              <th scope="row">판매수수료</th>
+              <td>매입세액</td>
+              <td>세금계산서·증빙 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">물류비·보관료</th>
+              <td>매입세액</td>
+              <td>증빙 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">광고비</th>
+              <td>매입세액</td>
+              <td>세금계산서·카드전표</td>
+            </tr>
+            <tr>
+              <th scope="row">실입금액</th>
+              <td>참고</td>
+              <td>매출로 직접 잡지 않음</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">정산서 양식과 항목명은 시점에 따라 다를 수 있습니다. Wing 정산 화면의 항목과 세금계산서 발급 내역을 대조하십시오.</p>
+      </div>
+
+      <p>특히 반품과 할인이 있는 달은 판매 금액과 실입금액 차이가 커집니다. 반품이 확정된 금액은 매출에서 빠지므로, 정산서의 조정 내역까지 함께 봐야 실제 과세표준이 나옵니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 신고 기한과 준비 서류 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Deadline</p>
+        <h2 id="s3-title">신고 기한과 준비 서류</h2>
+        <p>기한은 짧고, 자료는 3개월치입니다. 미리 모으면 세무사 비용도 줄어듭니다.</p>
+      </div>
+
+      <div class="aeo">
+        일반과세자는 1월 1일부터 25일까지 전년 2기(7~12월)를, 7월 1일부터 25일까지 1기(1~6월)를 신고합니다. 간이과세자는 1월 25일까지 연 1회 신고합니다. 준비 서류는 정산서, 세금계산서 발급·수취 내역, 카드·현금영수증 매입 전표, 광고비 증빙, 반품·환불 내역입니다. 기한이 지나면 무신고 가산세가 붙으므로, 1월과 7월 첫째 주에 자료를 마감하는 습관이 필요합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 부가세 신고 일정과 준비물</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">기간</th>
+              <th scope="col">신고 기한</th>
+              <th scope="col">준비물</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1기 확정</th>
+              <td>1~6월</td>
+              <td>7월 25일</td>
+              <td>정산서·매입 증빙</td>
+            </tr>
+            <tr>
+              <th scope="row">2기 확정</th>
+              <td>7~12월</td>
+              <td>다음 해 1월 25일</td>
+              <td>정산서·매입 증빙</td>
+            </tr>
+            <tr>
+              <th scope="row">간이과세</th>
+              <td>1~12월</td>
+              <td>다음 해 1월 25일</td>
+              <td>매출·매입 요약</td>
+            </tr>
+            <tr>
+              <th scope="row">수정신고</th>
+              <td>오류 발견 시</td>
+              <td>기한 후 가능</td>
+              <td>경정 사유 자료</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">신고 기한이 공휴일이면 다음 영업일로 순연됩니다. 홈택스 안내를 기준으로 확인하십시오.</p>
+      </div>
+
+      <p>자료를 모을 때는 월별 폴더를 만드십시오. 정산서, 광고비, 매입 전표를 같은 달에 넣어 두면 신고 때 다시 찾지 않아도 됩니다. 파일 이름에 월과 항목을 붙이면 세무사에게 넘기기도 쉽습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 매입세액에서 자주 틀리는 네 가지 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common errors</p>
+        <h2 id="s4-title">매입세액에서 자주 틀리는 네 가지</h2>
+        <p>공제받을 수 있는데 놓치는 돈이 생각보다 큽니다.</p>
+      </div>
+
+      <div class="aeo">
+        매입세액 공제에서 자주 틀리는 것은 네 가지입니다. 첫째, 판매수수료를 매입으로 잡지 않아 공제를 놓치는 경우입니다. 둘째, 광고비 증빙을 모으지 않아 비용과 부가세를 함께 놓치는 경우입니다. 셋째, 사업과 무관한 지출을 매입으로 넣는 경우입니다. 넷째, 간이과세자인데 일반과세 방식으로 계산하는 경우입니다. 증빙이 있는 사업 관련 지출만 공제 대상이며, 최종 판단은 세무사에게 확인해야 합니다.
+      </div>
+
+      <p>특히 판매수수료는 금액이 커서 놓치면 차이가 큽니다. 쿠팡이 발급하는 세금계산서와 정산서의 수수료 합계가 맞는지 확인하고, 월별로 합산해 두십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">부가세 신고를 준비하는 5단계</h2>
+        <p>신고 달이 아니라 분기마다 정리하면 마지막 주에 몰리지 않습니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>과세 유형과 신고 기한을 확인한다</h3>
+          <p>홈택스 사업자 정보에서 유형을 확인하고, 해당 기간의 신고 기한을 달력에 표시합니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>월별 정산서를 내려받는다</h3>
+          <p>판매 금액·수수료·물류비·실입금액을 월별로 저장합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>매입 증빙을 모은다</h3>
+          <p>세금계산서, 카드·현금영수증, 광고비 전표를 월별 폴더에 넣습니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>매출·매입 표를 만든다</h3>
+          <p>정산서 판매 금액과 매입 합계를 한 표로 맞춥니다. 차이가 나면 사유를 적습니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>신고 후 대조한다</h3>
+          <p>신고서 숫자와 정산서 합계를 다시 비교하고, 다음 분기 폴더를 만듭니다.</p>
+          <span class="meta">30분</span>
+        </li>
+      </ol>
+
+      <p style="margin-top:18px"><a class="btn btn-primary" href="calc.html" data-goatcounter-click="blog13/calc">🧮 판매가·원가 넣고 순마진 확인하기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">부가세 신고에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>통장 입금액을 매출로 잡습니다.</strong> 정산금은 수수료·물류비가 차감된 금액입니다. 판매 금액을 기준으로 매출과 부가세를 나누십시오.</li>
+        <li><strong>판매수수료 공제를 놓칩니다.</strong> 수수료도 사업 관련 매입입니다. 세금계산서와 정산서를 대조해 공제 대상에 넣으십시오.</li>
+        <li><strong>광고비 증빙을 모으지 않습니다.</strong> 카드전표·세금계산서가 있어야 비용과 부가세를 함께 처리할 수 있습니다.</li>
+        <li><strong>기한을 놓칩니다.</strong> 무신고 가산세가 붙습니다. 1월·7월 첫째 주에 자료를 마감하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">쿠팡 셀러 부가세, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡 정산금은 어떻게 매출로 잡나요?</h3>
+          <p>정산서의 판매 금액을 공급가액과 부가세로 나눠 매출로 잡습니다. 수수료와 물류비는 차감된 매입으로 별도 정리합니다. 통장에 들어온 실입금액을 그대로 매출로 잡으면 부가세가 과다 계산될 수 있으므로, 정산서 세 줄을 구분해 표로 만드십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 판매수수료도 매입세액 공제가 되나요?</h3>
+          <p>사업과 관련된 수수료로 증빙이 있으면 매입세액 공제 대상이 될 수 있습니다. 쿠팡이 발급하는 세금계산서와 정산서의 수수료 합계를 대조해 확인하고, 구체적인 처리 방법은 세무사에게 확인하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 간이과세자인데 신고는 어떻게 하나요?</h3>
+          <p>간이과세자는 원칙적으로 연 1회(1월 25일까지) 신고하고, 업종별 부가가치율을 적용해 납부세액을 계산합니다. 매출 규모가 기준을 넘으면 일반과세로 전환될 수 있으므로, 홈택스의 사업자 정보와 국세청 안내를 확인하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 반품이 많으면 부가세가 줄어드나요?</h3>
+          <p>반품이 확정된 금액은 매출에서 빠지므로 과세표준이 줄어듭니다. 다만 반품 시점과 신고 기간이 다르면 다음 신고에 반영될 수 있습니다. 정산서의 조정 내역을 기간별로 확인해 신고서와 맞추십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>수수료·물류비·세금을 한 표로 정리한 것이 실전 바이블입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog13/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog13/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">신고를 마쳤다면, 다음은 이 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">7</span>
+          <h3><a href="blog-fee-refund-return.html">판매수수료 반품·취소 환급 기준</a></h3>
+          <p class="small">사유별 수수료·물류비·회수비 처리표와 정산서에서 확인할 세 줄, 환급이 안 보일 때 점검 순서.</p>
+        </article>
+        <article class="card">
+          <span class="num">8</span>
+          <h3><a href="blog-inbound-rejection.html">로켓그로스 입고 검수 반려</a></h3>
+          <p class="small">반려 사유 10가지와 예방법, 재입고·반출 선택 기준, 보내기 전 30분 점검.</p>
+        </article>
+        <article class="card">
+          <span class="num">10</span>
+          <h3><a href="blog-review-first-30.html">쿠팡 신규 상품 리뷰 첫 30개</a></h3>
+          <p class="small">구매확정·배송·포장을 고쳐 리뷰를 만드는 4주 계획과 정책에 맞는 요청 문구.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">세금 전 마진을 먼저 확인하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 부가세를 반영한 순마진이 나옵니다. 신고 전에 실제로 남는 금액을 확인하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog13/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog13/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog13/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (14편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-04. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>
