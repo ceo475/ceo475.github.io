@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 판매수수료 반품·취소 시 환급 기준과 정산서 확인법</title>
+<meta name="description" content="쿠팡 판매수수료는 취소·반품이 확정되면 판매가 기준으로 다시 계산됩니다. 사유별로 수수료·물류비·반품 회수비가 어떻게 처리되는지와 정산서에서 확인할 세 줄을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-fee-refund-return.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 판매수수료 반품·취소 시 환급 기준과 정산서 확인법">
+<meta property="og:description" content="취소·반품이 확정되면 수수료는 어떻게 조정될까요. 사유별 처리표와 정산서에서 확인할 세 줄, 환급이 안 보일 때 점검 순서.">
+<meta property="og:url" content="https://ceo475.github.io/blog-fee-refund-return.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 판매수수료 반품·취소 시 환급 기준과 정산서 확인법">
+<meta name="twitter:description" content="취소·반품이 확정되면 수수료는 어떻게 조정될까요. 사유별 처리표와 정산서에서 확인할 세 줄, 환급이 안 보일 때 점검 순서.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-fee-refund-return.html#post",
+      "headline": "쿠팡 판매수수료 반품·취소 시 환급 기준과 정산서 확인법",
+      "description": "쿠팡 판매수수료는 취소·반품이 확정되면 판매가 기준으로 다시 계산됩니다. 사유별로 수수료·물류비·반품 회수비가 어떻게 처리되는지와 정산서에서 확인할 세 줄을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "articleSection": "수수료·정산",
+      "keywords": [
+        "쿠팡 판매수수료 환급",
+        "쿠팡 반품 수수료",
+        "쿠팡 취소 수수료",
+        "쿠팡 정산 조정",
+        "부분반품 수수료",
+        "쿠팡 정산서"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-fee-refund-return.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 판매수수료"
+        },
+        {
+          "@type": "Thing",
+          "name": "취소·반품 정산"
+        },
+        {
+          "@type": "Thing",
+          "name": "반품 회수비"
+        },
+        {
+          "@type": "Thing",
+          "name": "정산서 조정"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-fee-refund-return.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "수수료 환급",
+          "item": "https://ceo475.github.io/blog-fee-refund-return.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-fee-refund-return.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "반품하면 판매수수료가 전액 환급되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전액 취소·전액 반품이면 판매 금액이 사라지므로 수수료도 전액 조정됩니다. 부분반품이면 반품된 수량의 판매 금액만큼만 조정되고, 남은 수량의 수수료는 그대로 남습니다. 실제 조정액은 정산서의 실결제 금액과 반품 확정 수량을 기준으로 확인하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "로켓그로스 물류비도 반품 시 돌려받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이미 출고된 주문의 물류비는 원칙적으로 유지됩니다. 센터 귀책이나 상품 하자로 반품이 처리된 경우에는 사유 코드에 따라 조정 대상이 될 수 있습니다. 반품 사유와 귀책 주체를 확인해 정산 상세의 조정 내역과 대조하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "환급이 다음 달로 넘어가는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매가 일어난 정산 주기와 반품이 확정된 주기(회수 완료 시점)가 다르면 조정이 다음 정산서에 반영됩니다. 주정산 70%와 월 합산 30%가 나뉘어 있어 같은 반품이 두 장에 나뉘어 보이기도 합니다. 주문번호로 묶어 확인하면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반품 회수비는 언제부터 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "반품 회수비는 월 20건까지 무료로 안내되어 있고, 21건째부터 2,200~9,500원 수준이 붙으며 재입고비가 별도로 더해질 수 있습니다. 무료 한도와 단가는 프로모션으로 운영되므로 Wing 요금 안내를 확인하십시오. 반품률 관리 방법은 <a href=\"blog-return-loss-prevention.html\">3편 반품·파손 손실</a>에 정리해 두었습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b7-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>수수료 환급</span>
+      </nav>
+      <p class="hero-badge">블로그 7편 · 수수료·정산</p>
+      <h1 id="b7-title">판매수수료 반품·취소<span class="accent">환급 기준과 정산서</span></h1>
+      <p class="lead">반품이 들어오면 상품만 돌아오는 것이 아닙니다. 수수료, 물류비, 반품 회수비가 각각 다른 규칙으로 움직입니다. 이 셋을 구분해야 정산서에서 빠진 돈을 찾을 수 있습니다.</p>
+
+      <div class="answer-block">
+        <p><strong>쿠팡 판매수수료는 취소·반품이 확정되면 판매가 기준으로 다시 계산됩니다.</strong><br>
+        물류비와 반품 회수비는 반품 사유와 시점에 따라 환급 여부가 달라집니다.<br>
+        정산서에서는 정산 상세, 조정 내역, 월 마감 세 줄을 순서대로 봅니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog7/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog7/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-04 업데이트 · 읽는 시간 약 10분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 수수료는 ‘판매 확정’이 아니라 ‘최종 정산 금액’에 붙습니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How refund works</p>
+        <h2 id="s1-title">수수료는 ‘판매 확정’이 아니라 ‘최종 정산 금액’에 붙습니다</h2>
+        <p>주문이 취소되면 판매가 자체가 없어지므로, 그 위에 붙은 수수료도 다시 계산됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡 판매수수료는 최종 판매 금액을 기준으로 계산되고 부가세 별도입니다. 주문이 취소되거나 반품이 확정되면 판매 금액이 줄어들거나 사라지므로, 이미 계산된 수수료는 정산 과정에서 조정됩니다. 전액 취소면 수수료 전액이, 부분 반품이면 반품된 금액만큼 수수료가 다시 계산됩니다. 이 조정은 다음 정산 주기에 ‘조정’ 또는 ‘차감·환급’ 항목으로 나타나므로, 판매가 일어난 주와 반품이 확정된 주가 다르면 정산서에서 숫자가 어긋나 보일 수 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 취소·반품 시 수수료와 비용 처리 (2026년 11월 기준, 일반 원칙)</caption>
+          <thead>
+            <tr>
+              <th scope="col">상황</th>
+              <th scope="col">판매수수료</th>
+              <th scope="col">로켓그로스 물류비</th>
+              <th scope="col">반품 회수비</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">배송 전 취소</th>
+              <td>전액 조정</td>
+              <td>출고 전이면 미청구</td>
+              <td>없음</td>
+            </tr>
+            <tr>
+              <th scope="row">배송 후 단순변심 반품</th>
+              <td>반품 금액만큼 조정</td>
+              <td>이미 청구된 물류비는 유지</td>
+              <td>월 20건 초과 시 회수비</td>
+            </tr>
+            <tr>
+              <th scope="row">불량·오배송 반품</th>
+              <td>반품 금액만큼 조정</td>
+              <td>센터 귀책이면 조정 대상</td>
+              <td>사유에 따라 다름</td>
+            </tr>
+            <tr>
+              <th scope="row">부분 반품</th>
+              <td>반품된 금액만큼 조정</td>
+              <td>변경 없음</td>
+              <td>건별 산정</td>
+            </tr>
+            <tr>
+              <th scope="row">교환</th>
+              <td>신규 주문으로 처리</td>
+              <td>재출고 물류비 발생</td>
+              <td>회수비 발생 가능</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">위 표는 일반적인 처리 원칙을 정리한 것이며, 실제 조정은 주문 사유 코드와 쿠팡 정책에 따라 달라집니다. 정산 전 Wing 정산 상세와 반품 사유를 대조하십시오.</p>
+      </div>
+
+      <p>여기서 중요한 것은 ‘수수료 환급’과 ‘물류비 환급’을 같은 것으로 보지 않는 것입니다. 수수료는 판매 금액에 붙은 것이므로 판매가 줄면 함께 줄지만, 물류비는 이미 발생한 운송·보관 서비스의 대가라서 반품이라고 해서 자동으로 돌아오지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 사유별로 돈이 움직이는 방향이 다릅니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">By case</p>
+        <h2 id="s2-title">사유별로 돈이 움직이는 방향이 다릅니다</h2>
+        <p>같은 반품이라도 단순변심인지, 불량인지, 부분반품인지에 따라 남는 금액이 달라집니다.</p>
+      </div>
+
+      <div class="aeo">
+        단순변심 반품은 고객이 상품을 받은 뒤 마음이 바뀐 경우로, 반품 회수비와 재입고비가 판매자 부담이 되는 구간이 있습니다. 불량·오배송은 판매자 귀책이므로 교환·환불과 함께 물류비 조정을 요구할 수 있습니다. 부분반품은 반품된 수량의 판매가만큼만 수수료가 조정되고, 나머지 수량의 수수료는 그대로 남습니다. 취소는 배송 전인지 후인지에 따라 출고 물류비 발생 여부가 갈립니다. 그래서 반품 사유 코드를 나눠 집계해야 진짜 손실이 보입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 반품 사유별 실질 손실 비교 (판매가 20,000원·수수료 10.8% 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">사유</th>
+              <th scope="col">수수료 조정</th>
+              <th scope="col">남는 비용(예시)</th>
+              <th scope="col">건당 실질 손실</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">배송 전 취소</th>
+              <td>2,376원 전액</td>
+              <td>0원</td>
+              <td>0원</td>
+            </tr>
+            <tr>
+              <th scope="row">단순변심(1건)</th>
+              <td>2,376원 조정</td>
+              <td>회수비 2,200~9,500원</td>
+              <td>2,200~9,500원</td>
+            </tr>
+            <tr>
+              <th scope="row">불량(판매자 귀책)</th>
+              <td>2,376원 조정</td>
+              <td>회수·재출고 협의</td>
+              <td>사유 코드 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">부분반품(2개 중 1개)</th>
+              <td>1,188원 조정</td>
+              <td>회수비 건별</td>
+              <td>회수비 + 남은 물류비</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">수수료는 20,000원 × 10.8% × 1.1 = 2,376원 기준입니다. 회수비는 월 20건까지 무료이고 초과분부터 2,200~9,500원이 붙는 구조로 안내되어 있습니다.</p>
+      </div>
+
+      <p>이 표를 쓰는 방법은 간단합니다. 한 달 반품을 사유별로 나눠 세고, 단순변심 건수에 회수비를 곱해 봅니다. 그 금액이 월 광고비보다 크면, 상세페이지 표기나 포장을 고치는 일이 광고를 늘리는 일보다 먼저입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 정산서에서 확인할 세 줄 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Reading the statement</p>
+        <h2 id="s3-title">정산서에서 확인할 세 줄</h2>
+        <p>환급이 안 보이는 대부분의 이유는 정산 주기 시차와 부분반품입니다.</p>
+      </div>
+
+      <div class="aeo">
+        정산서에서 확인할 것은 세 줄입니다. 첫째, 정산 상세의 판매 금액과 수수료가 주문 단위로 맞는지 봅니다. 둘째, 조정 내역에서 취소·반품으로 생긴 차감과 환급이 같은 주문끼리 짝을 이루는지 확인합니다. 셋째, 월 마감 정산에서 주정산 70%와 나머지 30%가 합쳐질 때 조정이 중복 반영되지 않았는지 봅니다. 판매가 일어난 주와 반품이 확정된 주가 다르면 정산서 두 장에 나뉘어 나타나므로, 주문번호로 묶어서 확인해야 합니다.
+      </div>
+
+      <ul class="checklist">
+        <li><strong>정산 상세</strong> — 주문번호별 판매가·수수료·물류비. 수수료율이 카테고리와 맞는지 확인합니다.</li>
+        <li><strong>조정 내역</strong> — 취소·반품으로 생긴 차감과 환급. 같은 주문번호끼리 짝을 맞춥니다.</li>
+        <li><strong>월 마감</strong> — 주정산 30% 합산 시 조정이 중복되지 않았는지 확인합니다.</li>
+      </ul>
+
+      <p>세 줄이 맞지 않으면 주문번호와 사유 코드를 적어 문의하십시오. 금액만 적으면 “정상 처리”라는 답을 받기 쉽습니다. 주문번호, 반품 확정일, 기대 수수료, 실제 차감액 네 가지를 함께 적는 것이 확인을 빠르게 합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 환급이 안 보일 때 보는 네 가지 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">When it is missing</p>
+        <h2 id="s4-title">환급이 안 보일 때 보는 네 가지</h2>
+        <p>대부분은 사라진 것이 아니라 다음 정산 주기로 넘어간 것입니다.</p>
+      </div>
+
+      <div class="aeo">
+        수수료 환급이 보이지 않을 때는 네 가지를 확인합니다. 반품이 아직 ‘회수 완료’가 아니라 ‘회수 중’ 상태인지, 판매가 일어난 정산 주기와 반품 확정 주기가 달라 다음 정산서로 넘어갔는지, 부분반품이라 반품된 수량만 조정됐는지, 프로모션 할인가로 판매돼 수수료 기준 금액이 표시 판매가와 다른지입니다. 이 네 가지를 확인한 뒤에도 맞지 않으면 주문번호와 함께 문의합니다.
+      </div>
+
+      <p>특히 프로모션 할인은 놓치기 쉽습니다. 쿠팡 할인쿠폰이 적용된 주문은 실제 결제 금액을 기준으로 수수료가 계산되므로, 정가로 계산한 기대값보다 환급액이 작게 보입니다. 정산서의 ‘실결제 금액’ 열을 기준으로 다시 계산하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">반품 수수료를 확인하는 5단계</h2>
+        <p>한 달에 한 번, 반품이 많은 상품 세 개만 골라 확인해도 새는 돈이 보입니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>반품을 사유별로 나눠 센다</h3>
+          <p>단순변심·불량·오배송·부분반품으로 나눕니다. 사유 코드가 손실 구조를 가릅니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>주문번호로 정산 상세를 연다</h3>
+          <p>Wing 정산 상세에서 주문번호별 판매가·수수료·물류비를 확인합니다.</p>
+          <span class="meta">15분</span>
+        </li>
+        <li>
+          <h3>조정 내역과 짝을 맞춘다</h3>
+          <p>취소·반품으로 생긴 차감과 환급이 같은 주문끼리 맞는지 봅니다.</p>
+          <span class="meta">15분</span>
+        </li>
+        <li>
+          <h3>기대 수수료를 다시 계산한다</h3>
+          <p>실결제 금액 × 수수료율 × 1.1로 기대값을 만들고 실제 차감액과 비교합니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>차이가 크면 주문번호와 함께 문의한다</h3>
+          <p>주문번호·반품 확정일·기대 금액·실제 금액을 적어 문의합니다.</p>
+          <span class="meta">문의</span>
+        </li>
+      </ol>
+
+      <p style="margin-top:18px"><a class="btn btn-primary" href="calc.html" data-goatcounter-click="blog7/calc">🧮 판매가·원가 넣고 순마진 확인하기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">수수료 환급에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>물류비까지 환급된다고 생각합니다.</strong> 수수료는 판매 금액에 붙은 것이고, 물류비는 이미 발생한 서비스 비용입니다. 반품이라고 자동으로 돌아오지 않습니다.</li>
+        <li><strong>정가로 환급액을 계산합니다.</strong> 프로모션 할인 주문은 실결제 금액 기준으로 수수료가 계산됩니다. 정산서의 실결제 금액으로 다시 계산하십시오.</li>
+        <li><strong>반품 확정 전에 문의합니다.</strong> 회수 중 상태에서는 조정이 아직 생성되지 않습니다. 회수 완료 후 다음 정산 주기에 확인하십시오.</li>
+        <li><strong>부분반품을 전액 환급으로 기대합니다.</strong> 반품된 수량만큼만 수수료가 조정됩니다. 남은 수량의 수수료와 물류비는 그대로입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">판매수수료 환급, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 반품하면 판매수수료가 전액 환급되나요?</h3>
+          <p>전액 취소·전액 반품이면 판매 금액이 사라지므로 수수료도 전액 조정됩니다. 부분반품이면 반품된 수량의 판매 금액만큼만 조정되고, 남은 수량의 수수료는 그대로 남습니다. 실제 조정액은 정산서의 실결제 금액과 반품 확정 수량을 기준으로 확인하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 로켓그로스 물류비도 반품 시 돌려받나요?</h3>
+          <p>이미 출고된 주문의 물류비는 원칙적으로 유지됩니다. 센터 귀책이나 상품 하자로 반품이 처리된 경우에는 사유 코드에 따라 조정 대상이 될 수 있습니다. 반품 사유와 귀책 주체를 확인해 정산 상세의 조정 내역과 대조하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 환급이 다음 달로 넘어가는 이유는 무엇인가요?</h3>
+          <p>판매가 일어난 정산 주기와 반품이 확정된 주기(회수 완료 시점)가 다르면 조정이 다음 정산서에 반영됩니다. 주정산 70%와 월 합산 30%가 나뉘어 있어 같은 반품이 두 장에 나뉘어 보이기도 합니다. 주문번호로 묶어 확인하면 됩니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 반품 회수비는 언제부터 붙나요?</h3>
+          <p>반품 회수비는 월 20건까지 무료로 안내되어 있고, 21건째부터 2,200~9,500원 수준이 붙으며 재입고비가 별도로 더해질 수 있습니다. 무료 한도와 단가는 프로모션으로 운영되므로 Wing 요금 안내를 확인하십시오. 반품률 관리 방법은 <a href="blog-return-loss-prevention.html">3편 반품·파손 손실</a>에 정리해 두었습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>수수료·물류비·반품비를 한 장으로 정리한 것이 실전 바이블입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog7/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog7/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">정산서를 봤다면, 다음은 이 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">9</span>
+          <h3><a href="blog-ads-auto-vs-manual.html">쿠팡 광고 자동입찰 vs 수동입찰</a></h3>
+          <p class="small">상품 단계별 선택 기준과 손익분기 CPC 계산, 광고 지표 4개 진단 순서.</p>
+        </article>
+        <article class="card">
+          <span class="num">8</span>
+          <h3><a href="blog-inbound-rejection.html">로켓그로스 입고 검수 반려</a></h3>
+          <p class="small">반려 사유 10가지와 예방법, 재입고·반출 선택 기준, 보내기 전 30분 점검.</p>
+        </article>
+        <article class="card">
+          <span class="num">13</span>
+          <h3><a href="blog-vat-filing.html">쿠팡 셀러 부가세 신고 실무</a></h3>
+          <p class="small">정산금을 매출로, 수수료·광고비를 매입으로 정리하는 순서와 신고 기한.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">내 상품의 실제 차감액을 계산해 보십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 부가세를 반영한 순마진이 나옵니다. 반품 1건이 몇 원을 지우는지 숫자로 확인하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog7/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog7/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog7/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (14편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-04. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>
