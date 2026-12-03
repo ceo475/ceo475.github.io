@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1688 소싱 초보 실무 — 공급업체 선별부터 통관·검수까지</title>
+<meta name="description" content="1688 소싱은 공급업체 선별, 샘플 검수, 배송대행·통관, 원가 계산 네 단계입니다. 목록통관 150달러 기준과 관세·부가세를 넣은 랜딩코스트 계산식, 검수 5항목을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-1688-sourcing.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="1688 소싱 초보 실무 — 공급업체 선별부터 통관·검수까지">
+<meta property="og:description" content="거래량·응답률로 공급업체를 거르고, 샘플 검수와 목록통관 150달러 기준까지. 1688 초보가 첫 주문 전에 확인할 순서.">
+<meta property="og:url" content="https://ceo475.github.io/blog-1688-sourcing.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1688 소싱 초보 실무 — 공급업체 선별부터 통관·검수까지">
+<meta name="twitter:description" content="거래량·응답률로 공급업체를 거르고, 샘플 검수와 목록통관 150달러 기준까지. 1688 초보가 첫 주문 전에 확인할 순서.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-1688-sourcing.html#post",
+      "headline": "1688 소싱 초보 실무 — 공급업체 선별부터 통관·검수까지",
+      "description": "1688 소싱은 공급업체 선별, 샘플 검수, 배송대행·통관, 원가 계산 네 단계입니다. 목록통관 150달러 기준과 관세·부가세를 넣은 랜딩코스트 계산식, 검수 5항목을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "articleSection": "소싱·사입",
+      "keywords": [
+        "1688 소싱",
+        "1688 구매대행",
+        "중국 사입",
+        "목록통관 150달러",
+        "배송대행 수수료",
+        "랜딩코스트"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-1688-sourcing.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "1688 소싱"
+        },
+        {
+          "@type": "Thing",
+          "name": "중국 공급업체"
+        },
+        {
+          "@type": "Thing",
+          "name": "목록통관"
+        },
+        {
+          "@type": "Thing",
+          "name": "랜딩코스트"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-1688-sourcing.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "1688 소싱",
+          "item": "https://ceo475.github.io/blog-1688-sourcing.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-1688-sourcing.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1688은 한국에서 바로 주문할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1688은 중국 내수 도매 플랫폼이라 한국 배송을 직접 지원하지 않는 경우가 많습니다. 배송대행 업체를 통해 중국 내 주소로 받은 뒤 한국으로 보내는 방식이 일반적입니다. 배송대행 수수료와 국제 배송비를 포함해 원가를 계산해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "목록통관 150달러는 상품 가격만 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "목록통관 기준은 물품 가격을 기준으로 보며, 배송비 포함 여부와 환율 적용은 통관 시점 기준으로 달라질 수 있습니다. 정확한 판정은 배송대행 업체나 관세청 안내로 확인하십시오. 기준을 넘으면 일반통관으로 관세와 부가세가 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "샘플과 본 상품이 다르면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "샘플 검수 사진과 채팅 기록을 근거로 교환·환불을 요구합니다. 1688 분쟁 절차는 주문 후 일정 기간 안에 신청해야 하므로, 입고 즉시 검수하고 문제를 기록해 두어야 합니다. 다음 주문은 다른 업체로 돌리는 편이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수입 상품도 쿠팡 로켓그로스로 보낼 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국내 통관과 인증이 끝난 상품이면 입고할 수 있습니다. 다만 KC 인증 대상이거나 표시 의무가 있는 상품은 인증 번호와 표기 사항을 상세페이지에 반영해야 합니다. 입고 가능 품목과 인증은 <a href=\"blog-inbound-rejection.html\">8편 입고 검수 반려</a>에서 확인하십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b6-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>1688 소싱</span>
+      </nav>
+      <p class="hero-badge">블로그 6편 · 해외 소싱</p>
+      <h1 id="b6-title">1688 소싱<span class="accent">공급업체·통관·검수 실무</span></h1>
+      <p class="lead">1688은 상품이 아니라 공급업체를 고르는 곳입니다. 같은 사진의 상품이 수십 개 올라와 있고, 단가 차이보다 응답과 검수에서 손실이 갈립니다.</p>
+
+      <div class="answer-block">
+        <p><strong>1688은 상품보다 공급업체를 고르는 곳입니다. 거래량과 응답률부터 봅니다.</strong><br>
+        목록통관은 미화 150달러 이하이고, 초과하면 관세와 부가세가 붙습니다.<br>
+        표시 단가에 배송대행·관세·검수를 더하면 실제 원가는 20~40% 높아집니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog6/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog6/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-04 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 공급업체는 다섯 지표로 거릅니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Supplier screening</p>
+        <h2 id="s1-title">공급업체는 다섯 지표로 거릅니다</h2>
+        <p>1688 검색 결과 상단에 있다고 좋은 공급업체가 아닙니다. 거래 이력과 응답 속도를 봐야 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        1688에서 공급업체를 고를 때는 누적 거래량, 응답률과 평균 응답 시간, 재구매율, 공장 보유 여부, 인증서 보유 여부를 확인합니다. 누적 거래량이 많아도 응답이 하루 이상 걸리는 곳은 샘플 단계에서 문제가 생깁니다. 재구매율은 같은 바이어가 다시 주문한 비율로, 상품과 포장의 일관성을 보여 줍니다. 공장 보유 여부와 인증서는 상세 페이지 표기만 믿지 말고 채팅으로 사본을 요청해 확인하십시오.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 1688 공급업체 선별 5개 지표</caption>
+          <thead>
+            <tr>
+              <th scope="col">지표</th>
+              <th scope="col">어디서 보나</th>
+              <th scope="col">판정 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">누적 거래량</th>
+              <td>상품·업체 페이지</td>
+              <td>최근 6개월 거래 이력이 있는 곳</td>
+            </tr>
+            <tr>
+              <th scope="row">응답률·응답 시간</th>
+              <td>채팅 창 상단</td>
+              <td>응답률 90% 이상, 12시간 내 답변</td>
+            </tr>
+            <tr>
+              <th scope="row">재구매율</th>
+              <td>업체 페이지</td>
+              <td>20% 이상</td>
+            </tr>
+            <tr>
+              <th scope="row">공장 보유</th>
+              <td>업체 소개·채팅</td>
+              <td>공장 사진·주소 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">인증서</th>
+              <td>상세 페이지·채팅</td>
+              <td>KC 등 국내 인증 필요 여부 별도 확인</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">1688 화면의 지표는 업체가 직접 관리하므로 과장될 수 있습니다. 샘플 주문과 채팅 응답으로 다시 확인하십시오.</p>
+      </div>
+
+      <p>채팅에서 물어야 할 것은 네 가지입니다. 최소주문수량, 맞춤 포장(로고·라벨) 가능 여부, 불량 시 교환 기준, 그리고 한국까지의 배송 방식입니다. 이 네 가지 답이 문장으로 남아 있으면 나중에 분쟁이 생겼을 때 근거가 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 샘플 한 개로 다섯 가지를 검수합니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Sample inspection</p>
+        <h2 id="s2-title">샘플 한 개로 다섯 가지를 검수합니다</h2>
+        <p>샘플 비용은 아깝지 않습니다. 100개를 받은 뒤 발견하는 색상·사이즈 오차가 훨씬 비쌉니다.</p>
+      </div>
+
+      <div class="aeo">
+        샘플 검수는 색상, 사이즈 실측, 마감과 봉제, 냄새와 소재, 포장 상태 다섯 항목으로 합니다. 색상은 실내 조명과 자연광에서 각각 보고, 사이즈는 줄자로 표기 치수와 실측을 비교합니다. 마감은 이음새와 모서리, 지퍼·단추 같은 부자재를 확인하고, 냄새는 개봉 직후와 하루 뒤를 비교합니다. 포장은 낙하·압박을 견디는지 보고, 상품 라벨에 표기 의무 사항이 빠지지 않았는지 확인하십시오.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 샘플 검수 5항목과 판정 기준</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">확인 방법</th>
+              <th scope="col">불합격 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">색상</th>
+              <td>자연광·실내 조명 비교</td>
+              <td>상세 사진과 눈에 띄는 차이</td>
+            </tr>
+            <tr>
+              <th scope="row">사이즈</th>
+              <td>줄자 실측</td>
+              <td>표기 대비 ±2cm 이상</td>
+            </tr>
+            <tr>
+              <th scope="row">마감</th>
+              <td>이음새·부자재 확인</td>
+              <td>봉제 풀림, 날카로운 모서리</td>
+            </tr>
+            <tr>
+              <th scope="row">냄새·소재</th>
+              <td>개봉 직후·1일 후 확인</td>
+              <td>화학 냄새가 남는 경우</td>
+            </tr>
+            <tr>
+              <th scope="row">포장·라벨</th>
+              <td>낙하·압박 테스트</td>
+              <td>표기 의무 사항 누락</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">샘플 검수 결과는 사진과 함께 기록해 두십시오. 본 주문에서 같은 문제가 나오면 교환·환불 요구의 근거가 됩니다.</p>
+      </div>
+
+      <p>검수에서 불합격이 나오면 바로 본 주문을 넣지 마십시오. 사진을 보내 수정 가능 여부와 추가 비용을 확인하고, 가능하면 두 번째 샘플로 같은 항목을 다시 봅니다. 이 한 번의 왕복이 첫 100개 손실을 막습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 통관 방식에 따라 원가가 달라집니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Customs & forwarding</p>
+        <h2 id="s3-title">통관 방식에 따라 원가가 달라집니다</h2>
+        <p>목록통관과 일반통관은 단순한 절차 차이가 아니라 세금 차이입니다.</p>
+      </div>
+
+      <div class="aeo">
+        목록통관은 물품 가격이 미화 150달러 이하(미국발 200달러)일 때 관세와 부가세 없이 통관되는 제도이고, 이를 넘으면 일반통관으로 관세와 부가세를 냅니다. 관세율은 품목별로 0~13% 수준이고 부가세는 10%입니다. 배송대행을 쓰면 국제 배송비와 수수료가 별도로 붙습니다. 그래서 1688 표시 단가에 배송대행비·관세·부가세·검수비를 더한 랜딩코스트로 판정해야 합니다.
+      </div>
+
+      <pre style="background:#0d1420;color:#e8f5ec;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.6"><code>랜딩코스트 = 상품 단가 + 국제 배송비(제품 중량 기준) + 배송대행 수수료
+             + 관세(품목별 0~13%) + 부가세 10% + 국내 배송비 + 검수·재포장비
+예시: 4,000원 + 1,200원 + 500원 + 0원(목록통관) + 570원 + 300원 = 6,570원</code></pre>
+
+      <p>목록통관 기준을 넘겨 일반통관으로 가면 같은 상품도 원가가 10% 이상 올라갑니다. 첫 주문은 기준 이하로 나누어 보내고, 회전이 확인된 뒤에 한 번에 보내는 방식이 현금과 위험을 함께 줄입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 수입에서 먼저 막아야 할 네 가지 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Risk</p>
+        <h2 id="s4-title">수입에서 먼저 막아야 할 네 가지</h2>
+        <p>단가가 낮아도 인증·상표·사이즈·최소수량에서 막히면 판매를 시작할 수 없습니다.</p>
+      </div>
+
+      <div class="aeo">
+        수입 소싱의 위험은 네 가지입니다. 첫째, 어린이제품·전기용품·생활화학제품처럼 KC 인증이 필요한 품목인데 인증 없이 들여오는 경우입니다. 둘째, 유명 브랜드 로고나 캐릭터가 들어간 상품을 정품 증빙 없이 판매하는 지재권 위험입니다. 셋째, 상세 페이지 사이즈와 실물이 달라 반품이 늘어나는 경우입니다. 넷째, 최소주문수량을 채우려고 필요 이상으로 주문해 재고와 현금이 묶이는 경우입니다. 네 가지 모두 주문 전에 확인할 수 있습니다.
+      </div>
+
+      <p>인증 대상 여부는 관세청 품목분류와 KC 인증기관 안내에서 확인하고, 상표는 국내 상표 검색으로 먼저 봅니다. 사이즈는 샘플 실측표를 상세페이지에 그대로 쓰고, 최소주문수량은 첫 주문에서 50개를 넘기지 않는 편이 안전합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">1688 첫 주문을 넣는 5단계</h2>
+        <p>계정을 만든 날 바로 주문하지 마십시오. 선별과 검수에 2주를 쓰면 첫 100개 손실을 막을 수 있습니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>상품군과 목표 원가를 정한다</h3>
+          <p>판매가와 목표 원가율 50%를 먼저 정합니다. 목표 원가가 정해져야 공급업체를 거를 수 있습니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>공급업체 5곳을 추린다</h3>
+          <p>같은 상품을 파는 업체 5곳의 거래량·응답률·재구매율을 표에 적습니다. 응답이 느린 곳은 뺍니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>샘플 2곳에 주문한다</h3>
+          <p>한 곳만 보면 비교가 안 됩니다. 두 곳에서 받아 색상·사이즈·마감·냄새·포장을 같은 항목으로 봅니다.</p>
+          <span class="meta">1~2주</span>
+        </li>
+        <li>
+          <h3>랜딩코스트를 계산한다</h3>
+          <p>단가에 국제 배송·수수료·관세·부가세·검수비를 더해 실제 원가를 뽑습니다. 목표 원가를 넘으면 다시 협상합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>50개 이하로 첫 주문한다</h3>
+          <p>목록통관 기준과 현금을 함께 보고 수량을 정합니다. 판매 후 반품률과 문의를 확인해 다음 수량을 정합니다.</p>
+          <span class="meta">2~4주</span>
+        </li>
+      </ol>
+
+      <p style="margin-top:18px"><a class="btn btn-primary" href="calc.html" data-goatcounter-click="blog6/calc">🧮 판매가·원가 넣고 순마진 확인하기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">1688 초보가 자주 하는 4가지 실수</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>표시 단가로 원가를 계산합니다.</strong> 국제 배송·수수료·관세·부가세를 빼면 실제 원가가 20~40% 낮게 보입니다. 랜딩코스트로 계산하십시오.</li>
+        <li><strong>응답이 느린 업체와 거래합니다.</strong> 샘플 단계에서 답이 하루 이상 걸리면 본 주문 문제도 해결되지 않습니다. 응답률 90% 이상을 기준으로 거르십시오.</li>
+        <li><strong>KC 인증 대상을 확인하지 않습니다.</strong> 어린이제품·전기용품은 인증 없이 판매할 수 없습니다. 품목분류와 인증 대상 여부를 주문 전에 확인하십시오.</li>
+        <li><strong>첫 주문을 크게 넣습니다.</strong> 회전을 모르는 상태의 대량 주문은 재고와 현금을 함께 묶습니다. 50개 이하로 시작하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">1688 소싱, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 1688은 한국에서 바로 주문할 수 있나요?</h3>
+          <p>1688은 중국 내수 도매 플랫폼이라 한국 배송을 직접 지원하지 않는 경우가 많습니다. 배송대행 업체를 통해 중국 내 주소로 받은 뒤 한국으로 보내는 방식이 일반적입니다. 배송대행 수수료와 국제 배송비를 포함해 원가를 계산해야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 목록통관 150달러는 상품 가격만 보나요?</h3>
+          <p>목록통관 기준은 물품 가격을 기준으로 보며, 배송비 포함 여부와 환율 적용은 통관 시점 기준으로 달라질 수 있습니다. 정확한 판정은 배송대행 업체나 관세청 안내로 확인하십시오. 기준을 넘으면 일반통관으로 관세와 부가세가 붙습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 샘플과 본 상품이 다르면 어떻게 하나요?</h3>
+          <p>샘플 검수 사진과 채팅 기록을 근거로 교환·환불을 요구합니다. 1688 분쟁 절차는 주문 후 일정 기간 안에 신청해야 하므로, 입고 즉시 검수하고 문제를 기록해 두어야 합니다. 다음 주문은 다른 업체로 돌리는 편이 안전합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 수입 상품도 쿠팡 로켓그로스로 보낼 수 있나요?</h3>
+          <p>국내 통관과 인증이 끝난 상품이면 입고할 수 있습니다. 다만 KC 인증 대상이거나 표시 의무가 있는 상품은 인증 번호와 표기 사항을 상세페이지에 반영해야 합니다. 입고 가능 품목과 인증은 <a href="blog-inbound-rejection.html">8편 입고 검수 반려</a>에서 확인하십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>수입 원가 계산을 38개 공식으로 묶은 것이 실전 바이블입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog6/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog6/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">수입 원가를 잡았다면, 다음은 이 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">5</span>
+          <h3><a href="blog-sourcing-channels.html">쿠팡 셀러 사입처 찾는 법</a></h3>
+          <p class="small">도매 플랫폼·도매상가·수입 세 갈래를 같은 조건표로 비교하고 사입 판정식으로 마진을 검산합니다.</p>
+        </article>
+        <article class="card">
+          <span class="num">9</span>
+          <h3><a href="blog-ads-auto-vs-manual.html">쿠팡 광고 자동입찰 vs 수동입찰</a></h3>
+          <p class="small">상품 단계별 선택 기준과 손익분기 CPC 계산, 광고 지표 4개 진단 순서.</p>
+        </article>
+        <article class="card">
+          <span class="num">8</span>
+          <h3><a href="blog-inbound-rejection.html">로켓그로스 입고 검수 반려</a></h3>
+          <p class="small">반려 사유 10가지와 예방법, 재입고·반출 선택 기준, 보내기 전 30분 점검.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">랜딩코스트부터 숫자로 확인하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 순마진과 손익분기 ROAS가 나옵니다. 수입 원가를 넣어 보면 광고비를 얼마까지 쓸 수 있는지 바로 보입니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog6/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog6/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog6/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (14편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-04. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>
