@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월 100개 팔릴 상품 검증 — 소싱 전 5개 지표</title>
+<meta name="description" content="월 100개는 하루 3.3개이고, 전환율 1%면 하루 330번의 노출이 필요합니다. 검색량·상위 리뷰 중앙값·판매자 수·원가율·반품 유형 다섯 지표로 발주 전에 거르는 기준과 3상품 판정 예시를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-product-validation.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="월 100개 팔릴 상품 검증 — 소싱 전 5개 지표">
+<meta property="og:description" content="발주 전에 다섯 지표로 거릅니다. 월 100개 목표를 노출·리뷰·경쟁·원가율·반품으로 환산한 판정표.">
+<meta property="og:url" content="https://ceo475.github.io/blog-product-validation.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="월 100개 팔릴 상품 검증 — 소싱 전 5개 지표">
+<meta name="twitter:description" content="발주 전에 다섯 지표로 거릅니다. 월 100개 목표를 노출·리뷰·경쟁·원가율·반품으로 환산한 판정표.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-product-validation.html#post",
+      "headline": "월 100개 팔릴 상품 검증 — 소싱 전 5개 지표",
+      "description": "월 100개는 하루 3.3개이고, 전환율 1%면 하루 330번의 노출이 필요합니다. 검색량·상위 리뷰 중앙값·판매자 수·원가율·반품 유형 다섯 지표로 발주 전에 거르는 기준과 3상품 판정 예시를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "articleSection": "소싱·사입",
+      "keywords": [
+        "쿠팡 상품 소싱 기준",
+        "월 100개 판매",
+        "상품 검증",
+        "소싱 전 검증",
+        "쿠팡 판매량 예측",
+        "아이템 선정"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-product-validation.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "상품 검증"
+        },
+        {
+          "@type": "Thing",
+          "name": "월 판매량 추정"
+        },
+        {
+          "@type": "Thing",
+          "name": "경쟁 강도"
+        },
+        {
+          "@type": "Thing",
+          "name": "원가율"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-product-validation.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "상품 검증 5지표",
+          "item": "https://ceo475.github.io/blog-product-validation.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-product-validation.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡에서 월 판매량을 알 수 있는 방법이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쿠팡은 상품별 판매량을 공개하지 않습니다. 대신 리뷰 증가 속도, 배송 완료 후기 수, 상위 상품의 재고 변화, 검색 결과 수를 조합해 추정합니다. 정확한 값보다 같은 카테고리 안에서 상대 비교를 하는 것이 목적이므로, 후보 세 개를 같은 날 같은 방식으로 기록하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "리뷰가 적은 상품은 무조건 좋은가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 리뷰가 적은 이유가 판매가 안 돼서일 수도 있습니다. 검색량이 충분한데 리뷰가 적은 상품이 기회이고, 검색량 자체가 없어서 리뷰가 없는 상품은 들어갈 시장이 없습니다. 검색량과 리뷰 수를 함께 봐야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원가율은 몇 %가 적당한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매수수료 10.8%, 물류비, 광고비, 반품 손실을 넣으면 원가율 50%에서 순마진이 20% 안팎으로 내려갑니다. 첫 상품은 원가율 50% 이하를 기준으로 잡고, 광고를 붙일 계획이면 45% 이하가 안전합니다. 카테고리 수수료가 높으면 기준을 더 낮춰야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "검증에 시간이 얼마나 걸리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "세 후보를 같은 표에 적는 데 반나절이면 충분합니다. 그 뒤 30개 테스트에 4주가 걸립니다. 검증을 건너뛰고 100개를 발주하면 같은 4주에 세 배의 현금이 묶이고, 접을 때 반출·폐기 비용까지 붙습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b17-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>상품 검증 5지표</span>
+      </nav>
+      <p class="hero-badge">블로그 17편 · 상품 검증</p>
+      <h1 id="b17-title">월 100개 팔릴 상품 검증<span class="accent">소싱 전 5개 지표</span></h1>
+      <p class="lead">팔릴 것 같은 상품과 팔리는 상품은 다릅니다. 발주 전에 숫자 다섯 개로 거르면 재고로 남는 확률이 줄어듭니다.</p>
+
+      <div class="answer-block">
+        <p><strong>월 100개는 하루 3.3개이고 전환 1%면 하루 330번 노출이 필요합니다.</strong><br>
+        검색량·리뷰 중앙값·판매자 수·원가율·반품 유형 다섯 지표로 먼저 거릅니다.<br>
+        다섯 지표 중 둘이 기준을 넘지 못하면 발주를 미루는 편이 현금을 지킵니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog17/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog17/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-04 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 월 100개를 노출과 클릭으로 바꿔 놓습니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">From units to traffic</p>
+        <h2 id="s1-title">월 100개를 노출과 클릭으로 바꿔 놓습니다</h2>
+        <p>목표를 개수로만 두면 검색량이 충분한지 판단할 수 없습니다.</p>
+      </div>
+
+      <div class="aeo">
+        월 100개는 하루 3.3개입니다. 상세페이지 전환율이 1%라면 하루 330번의 상품 페이지 방문이 필요하고, 클릭률이 5%라면 하루 6,600번의 노출이 필요합니다. 검색량이 하루 1,000회인 키워드에서 상위 노출을 받아도 클릭이 100회 안팎이면 목표에 못 미칩니다. 그래서 상품을 고를 때는 ‘팔릴 것 같은가’가 아니라 ‘이 목표를 채울 검색량이 있는가’를 먼저 계산합니다. 숫자가 모자라면 상품이 나빠서가 아니라 목표가 무리한 것입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 월 100개 목표를 채우는 데 필요한 노출·클릭 (전환율별 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">전환율</th>
+              <th scope="col">필요 방문/일</th>
+              <th scope="col">클릭률 5% 기준 노출/일</th>
+              <th scope="col">판단</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0.5%</th>
+              <td>660회</td>
+              <td>13,200회</td>
+              <td>검색량이 매우 커야 가능</td>
+            </tr>
+            <tr>
+              <th scope="row">1.0%</th>
+              <td>330회</td>
+              <td>6,600회</td>
+              <td>주력 키워드 2~3개 필요</td>
+            </tr>
+            <tr>
+              <th scope="row">2.0%</th>
+              <td>165회</td>
+              <td>3,300회</td>
+              <td>현실적인 목표</td>
+            </tr>
+            <tr>
+              <th scope="row">3.0%</th>
+              <td>110회</td>
+              <td>2,200회</td>
+              <td>가격·리뷰 경쟁력이 있어야</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">전환율과 클릭률은 카테고리·가격대·리뷰 수에 따라 크게 달라집니다. 위 숫자는 목표를 역산하는 계산 예시이며, 내 상품의 실제 값은 4주 판매 후에 확인하십시오.</p>
+      </div>
+
+      <p>이 표를 쓰면 상품을 버리는 기준이 생깁니다. 전환율 1%에서 월 100개를 목표로 하는데 주력 키워드 검색량이 하루 2,000회라면, 상위 노출을 받아도 목표의 절반밖에 못 채웁니다. 그 상품은 ‘나쁜 상품’이 아니라 ‘월 100개 상품이 아닌’ 것입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 발주 전에 보는 다섯 지표 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Five signals</p>
+        <h2 id="s2-title">발주 전에 보는 다섯 지표</h2>
+        <p>모두 쿠팡 화면에서 무료로 확인할 수 있습니다. 도구가 없어도 됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        첫째, 주력 키워드의 검색량과 상위 상품 수입니다. 둘째, 상위 10개 상품의 리뷰 수 중앙값입니다. 중앙값이 낮을수록 새 상품이 들어갈 자리가 있습니다. 셋째, 같은 상품을 파는 판매자 수와 아이템위너가 바뀌는 빈도입니다. 넷째, 판매가 분포와 내 원가율입니다. 원가율이 50%를 넘으면 광고를 넣을 여지가 없습니다. 다섯째, 상위 상품의 부정 리뷰에서 반복되는 불만 유형입니다. 이 다섯 가지를 표에 적으면 발주 여부가 숫자로 정해집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 상품 검증 5지표와 판정 기준 (자체 기준 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">지표</th>
+              <th scope="col">확인 방법</th>
+              <th scope="col">통과 기준</th>
+              <th scope="col">탈락 신호</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">검색량</th>
+              <td>주력 키워드 검색 결과 수·연관 키워드</td>
+              <td>월 100개 목표의 3배 이상 노출</td>
+              <td>하루 노출 2,000회 미만</td>
+            </tr>
+            <tr>
+              <th scope="row">리뷰 중앙값</th>
+              <td>상위 10개 상품 리뷰 수 정렬</td>
+              <td>중앙값 300개 이하</td>
+              <td>상위 전부 1,000개 이상</td>
+            </tr>
+            <tr>
+              <th scope="row">판매자 수</th>
+              <td>같은 상품 검색 후 판매자 세기</td>
+              <td>20명 미만</td>
+              <td>50명 이상 최저가 경쟁</td>
+            </tr>
+            <tr>
+              <th scope="row">원가율</th>
+              <td>사입단가 ÷ 판매가</td>
+              <td>50% 이하</td>
+              <td>60% 이상</td>
+            </tr>
+            <tr>
+              <th scope="row">반품·불만</th>
+              <td>상위 상품 부정 리뷰 20개 읽기</td>
+              <td>고칠 수 있는 불만</td>
+              <td>사이즈·파손 반복</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">기준값은 초보 셀러가 첫 상품을 고를 때 쓰는 자체 판정선입니다. 카테고리와 가격대에 따라 조정하되, 다섯 지표를 모두 적어 두고 비교하십시오.</p>
+      </div>
+
+      <p>리뷰 중앙값은 평균보다 유용합니다. 상위 1위가 리뷰 5,000개여도 2~10위가 100~300개라면 새 상품이 들어갈 자리가 있습니다. 반대로 상위 10개가 모두 1,000개를 넘으면 광고를 쓰지 않고서는 노출을 받기 어렵습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 세 후보를 같은 표에 놓고 판정합니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Three candidates</p>
+        <h2 id="s3-title">세 후보를 같은 표에 놓고 판정합니다</h2>
+        <p>한 상품만 보면 판단이 흔들립니다. 세 개를 나란히 놓으면 탈락 이유가 보입니다.</p>
+      </div>
+
+      <div class="aeo">
+        후보 세 개를 같은 표에 적고 지표별로 통과·보류·탈락을 표시합니다. 예를 들어 A 상품은 검색량과 원가율은 통과하지만 리뷰 중앙값이 1,200개로 탈락합니다. B 상품은 리뷰 중앙값 180개로 여지가 있지만 원가율이 62%라 광고를 넣을 수 없습니다. C 상품은 다섯 지표를 모두 통과하지만 반품 사유가 사이즈 교환에 몰려 있어 옵션 표기를 먼저 고쳐야 합니다. 이렇게 적으면 ‘왜 이 상품을 골랐는지’를 나중에 설명할 수 있고, 실패했을 때 어느 지표가 틀렸는지도 알 수 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 후보 3상품 판정 예시</caption>
+          <thead>
+            <tr>
+              <th scope="col">지표</th>
+              <th scope="col">A 상품</th>
+              <th scope="col">B 상품</th>
+              <th scope="col">C 상품</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">검색량</th>
+              <td>통과</td>
+              <td>통과</td>
+              <td>통과</td>
+            </tr>
+            <tr>
+              <th scope="row">리뷰 중앙값</th>
+              <td>탈락(1,200개)</td>
+              <td>통과(180개)</td>
+              <td>통과(210개)</td>
+            </tr>
+            <tr>
+              <th scope="row">판매자 수</th>
+              <td>통과(12명)</td>
+              <td>통과(8명)</td>
+              <td>보류(24명)</td>
+            </tr>
+            <tr>
+              <th scope="row">원가율</th>
+              <td>통과(44%)</td>
+              <td>탈락(62%)</td>
+              <td>통과(47%)</td>
+            </tr>
+            <tr>
+              <th scope="row">반품·불만</th>
+              <td>보류</td>
+              <td>통과</td>
+              <td>보류(사이즈)</td>
+            </tr>
+            <tr>
+              <th scope="row">판정</th>
+              <td>탈락</td>
+              <td>탈락</td>
+              <td>조건부 발주</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">조건부 발주는 옵션 표기나 사이즈 안내를 먼저 고친 뒤 30개로 테스트한다는 뜻입니다. 다섯 지표를 모두 통과하는 상품은 드물기 때문에, 고칠 수 있는 항목과 고칠 수 없는 항목을 나눠 봅니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 통과한 상품은 30개로만 테스트합니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Small test</p>
+        <h2 id="s4-title">통과한 상품은 30개로만 테스트합니다</h2>
+        <p>검증은 발주를 줄이는 절차이고, 진짜 판정은 4주 판매가 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        다섯 지표를 통과해도 첫 발주는 30개를 넘기지 않습니다. 30개로 4주 판매해 클릭률, 전환율, 반품률을 실제 값으로 확인합니다. 4주 안에 10개 이상 팔리면 재발주하고, 5개 미만이면 상세페이지나 가격을 한 번 바꿔 2주 더 봅니다. 그 뒤에도 5개 미만이면 상품을 접습니다. 이때 잃는 것은 30개의 원가와 4주 시간이고, 100개를 샀다면 같은 실패에 세 배가 넘는 현금이 묶입니다. 테스트 수량을 정해 두면 감정 없이 접을 수 있습니다.
+      </div>
+
+      <p>테스트 기간에는 광고를 크게 쓰지 않습니다. 유기 노출만으로 팔리는지 먼저 보고, 4주 뒤에도 노출이 모자라면 광고를 소액으로 붙입니다. 광고로 만든 판매는 상품의 힘이 아니라 돈의 힘이므로, 검증 단계에서는 광고 전환을 따로 적어 두어야 합니다.</p>
+
+      <p>검증을 통과한 상품의 노출을 늘리는 방법은 <a href="blog-keyword-seo-top10.html">4편 키워드 SEO</a>에서, 사입 수량과 재고 회전은 <a href="blog-storage-fee-30days.html">2편 보관료 30일</a>에서 이어집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">발주 전 검증 5단계</h2>
+        <p>도구 없이 쿠팡 화면과 메모만으로 하루 안에 끝낼 수 있습니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>주력 키워드 세 개를 정한다</h3>
+          <p>손님이 실제로 치는 말로 키워드를 세 개 적습니다. 상품명에 쓴 말이 아니라 검색창에 나오는 말입니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>상위 10개 상품의 리뷰 수를 적는다</h3>
+          <p>리뷰 수를 정렬해 중앙값을 구합니다. 평균이 아니라 중앙값을 봅니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>같은 상품 판매자 수를 센다</h3>
+          <p>검색 결과에서 같은 상품을 파는 판매자를 세고, 최저가와 내 견적가를 비교합니다.</p>
+          <span class="meta">15분</span>
+        </li>
+        <li>
+          <h3>원가율과 반품 사유를 확인한다</h3>
+          <p>사입단가를 판매가로 나누고, 상위 상품 부정 리뷰 20개에서 반복되는 불만을 적습니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>세 후보를 표에 넣고 판정한다</h3>
+          <p>통과·보류·탈락을 표시하고, 통과한 상품만 30개로 테스트합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+      </ol>
+
+      <p style="margin-top:18px"><a class="btn btn-primary" href="calc.html" data-goatcounter-click="blog17/calc">🧮 판매가·원가 넣고 순마진 확인하기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">상품 검증에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>검색량 없이 감으로 고릅니다.</strong> 노출이 모자라면 상품이 좋아도 팔리지 않습니다. 목표 판매량을 노출로 환산해 먼저 확인하십시오.</li>
+        <li><strong>리뷰 평균만 봅니다.</strong> 1위 상품 하나가 평균을 끌어올립니다. 상위 10개의 중앙값을 봐야 들어갈 자리가 보입니다.</li>
+        <li><strong>원가율 60% 상품을 광고로 밀어붙입니다.</strong> 남는 금액이 광고비보다 작으면 팔수록 손해입니다. 원가율 50% 이하를 먼저 거르십시오.</li>
+        <li><strong>첫 발주를 100개로 잡습니다.</strong> 검증은 30개면 충분합니다. 4주 판매로 실제 전환율을 확인한 뒤 늘리십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">상품 검증, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡에서 월 판매량을 알 수 있는 방법이 있나요?</h3>
+          <p>쿠팡은 상품별 판매량을 공개하지 않습니다. 대신 리뷰 증가 속도, 배송 완료 후기 수, 상위 상품의 재고 변화, 검색 결과 수를 조합해 추정합니다. 정확한 값보다 같은 카테고리 안에서 상대 비교를 하는 것이 목적이므로, 후보 세 개를 같은 날 같은 방식으로 기록하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 리뷰가 적은 상품은 무조건 좋은가요?</h3>
+          <p>아닙니다. 리뷰가 적은 이유가 판매가 안 돼서일 수도 있습니다. 검색량이 충분한데 리뷰가 적은 상품이 기회이고, 검색량 자체가 없어서 리뷰가 없는 상품은 들어갈 시장이 없습니다. 검색량과 리뷰 수를 함께 봐야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 원가율은 몇 %가 적당한가요?</h3>
+          <p>판매수수료 10.8%, 물류비, 광고비, 반품 손실을 넣으면 원가율 50%에서 순마진이 20% 안팎으로 내려갑니다. 첫 상품은 원가율 50% 이하를 기준으로 잡고, 광고를 붙일 계획이면 45% 이하가 안전합니다. 카테고리 수수료가 높으면 기준을 더 낮춰야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 검증에 시간이 얼마나 걸리나요?</h3>
+          <p>세 후보를 같은 표에 적는 데 반나절이면 충분합니다. 그 뒤 30개 테스트에 4주가 걸립니다. 검증을 건너뛰고 100개를 발주하면 같은 4주에 세 배의 현금이 묶이고, 접을 때 반출·폐기 비용까지 붙습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>다섯 지표를 판정식으로 묶은 것이 바이블의 상품 선별 장입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog17/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog17/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">상품을 골랐다면, 다음은 이 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">18</span>
+          <h3><a href="blog-dongdaemun-tour.html">동대문·남대문 도매상가 실사 동선</a></h3>
+          <p class="small">준비물 7종, 3시간 동선, 현장 원가표와 귀가 후 판정 기준.</p>
+        </article>
+        <article class="card">
+          <span class="num">19</span>
+          <h3><a href="blog-small-moq-sourcing.html">소량 사입 — MOQ 낮은 도매처 찾기</a></h3>
+          <p class="small">네 갈래 루트와 30개 테스트 계산, 4주 판정 기준.</p>
+        </article>
+        <article class="card">
+          <span class="num">16</span>
+          <h3><a href="blog-consignment-vs-buyout.html">쿠팡 위탁판매 vs 사입 마진 비교</a></h3>
+          <p class="small">같은 판매가 19,900원으로 위탁 4,536원·사입 6,481원. 월 300개 차이와 전환 판정식.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">후보 상품의 마진부터 숫자로 확인하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 순마진과 손익분기 ROAS가 나옵니다. 원가율 50% 기준을 넘는 후보를 먼저 걸러내십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog17/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog17/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog17/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (26편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-04. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

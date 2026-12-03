@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랜딩코스트 계산 — 관세·배송·검수비까지 원가에 넣기</title>
+<meta name="description" content="표시 단가 4,050원 상품도 통관·국제배송·검수비를 넣으면 개당 5,983원이 됩니다. 1,000개 수입 예시로 관세 8%·부가세 10%·대행료를 모두 더한 랜딩코스트 계산과 목록통관 기준을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-landed-cost.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="랜딩코스트 계산 — 관세·배송·검수비까지 원가에 넣기">
+<meta property="og:description" content="개당 표시 단가와 실제 원가는 48% 차이납니다. 1,000개 예시로 본 랜딩코스트 7항목.">
+<meta property="og:url" content="https://ceo475.github.io/blog-landed-cost.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="랜딩코스트 계산 — 관세·배송·검수비까지 원가에 넣기">
+<meta name="twitter:description" content="개당 표시 단가와 실제 원가는 48% 차이납니다. 1,000개 예시로 본 랜딩코스트 7항목.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-landed-cost.html#post",
+      "headline": "랜딩코스트 계산 — 관세·배송·검수비까지 원가에 넣기",
+      "description": "표시 단가 4,050원 상품도 통관·국제배송·검수비를 넣으면 개당 5,983원이 됩니다. 1,000개 수입 예시로 관세 8%·부가세 10%·대행료를 모두 더한 랜딩코스트 계산과 목록통관 기준을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "articleSection": "소싱·사입",
+      "keywords": [
+        "랜딩코스트 계산",
+        "수입 원가",
+        "관세 부가세 계산",
+        "목록통관",
+        "수입 배송대행",
+        "사입 원가"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-landed-cost.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "랜딩코스트"
+        },
+        {
+          "@type": "Thing",
+          "name": "관세"
+        },
+        {
+          "@type": "Thing",
+          "name": "부가세"
+        },
+        {
+          "@type": "Thing",
+          "name": "수입 통관"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-landed-cost.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "랜딩코스트 계산",
+          "item": "https://ceo475.github.io/blog-landed-cost.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-landed-cost.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "랜딩코스트에 무엇을 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "물품가, 국제운임, 관세, 수입 부가세, 배송대행 수수료, 검수·재포장비, 국내 입고비 일곱 가지를 넣습니다. 여기에 환율 변동과 불량 폐기 비용까지 별도로 계산하면 실제 원가에 가까워집니다. 이 값을 수량으로 나눈 개당 금액이 판매가 판단의 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "목록통관 기준 금액은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "목록통관은 미화 150달러 이하(미국발 200달러 이하) 물품에 적용되는 것으로 안내되고 있습니다. 이를 넘으면 일반통관으로 관세와 부가세가 붙습니다. 금액 기준과 품목 제한은 달라질 수 있으므로 주문 전에 관세청 안내와 배송대행사 기준을 확인하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "관세율은 어떻게 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "품목의 HS코드를 먼저 정하고 관세청 관세율표나 대행사 안내에서 세율을 확인합니다. 같은 상품이라도 소재·용도에 따라 분류가 달라질 수 있어, 반복 수입할 품목은 관세사 확인을 받는 편이 안전합니다. 관세율은 0~13% 수준에서 품목별로 다릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수입 부가세는 돌려받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사업자이고 과세 대상이면 매입세액 공제로 돌려받을 수 있지만, 공제 전까지는 현금이 나간 상태입니다. 일반과세자는 부가세 신고 때 매입세액으로 반영하고, 간이과세자는 공제 방식이 다릅니다. 세무 처리는 세무사 확인을 받으십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b21-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>랜딩코스트 계산</span>
+      </nav>
+      <p class="hero-badge">블로그 21편 · 랜딩코스트</p>
+      <h1 id="b21-title">랜딩코스트 계산<span class="accent">관세·배송·검수비까지 원가에</span></h1>
+      <p class="lead">수입 상품의 원가는 견적서의 단가가 아닙니다. 통관하고 검수해 창고에 들어온 순간의 금액이 원가입니다.</p>
+
+      <div class="answer-block">
+        <p><strong>표시 단가 4,050원 상품도 통관·배송·검수를 넣으면 개당 5,983원이 됩니다.</strong><br>
+        랜딩코스트는 물품가·국제운임·관세·부가세·대행료·검수비를 모두 더한 값입니다.<br>
+        목록통관 150달러(미국발 200달러)를 넘으면 관세와 부가세가 붙습니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog21/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog21/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-04 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 원가는 일곱 줄을 더한 값입니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Seven lines</p>
+        <h2 id="s1-title">원가는 일곱 줄을 더한 값입니다</h2>
+        <p>견적서에는 물품가만 적혀 있습니다. 나머지 여섯 줄이 마진을 바꿉니다.</p>
+      </div>
+
+      <div class="aeo">
+        랜딩코스트는 물품가, 국제운임, 관세, 수입 부가세, 배송대행 수수료, 검수·재포장비, 국내 입고비 일곱 줄을 더한 값입니다. 관세는 과세가격에 관세율을 곱하고, 과세가격은 보통 물품가와 국제운임을 합한 CIF 기준입니다. 수입 부가세는 과세가격에 관세를 더한 금액의 10%입니다. 여기에 대행사 수수료와 검수비, 국내 배송비가 붙습니다. 이 일곱 줄을 넣으면 표시 단가보다 30~50% 높은 원가가 나오는 경우가 많습니다. 판매가를 정하기 전에 반드시 개당 랜딩코스트로 환산하십시오.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 1,000개 수입 예시의 랜딩코스트 계산 (환율 1,350원 가정)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">계산</th>
+              <th scope="col">금액</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">물품가</th>
+              <td>$3,000 × 1,350원</td>
+              <td>4,050,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">국제운임</th>
+              <td>$450 × 1,350원</td>
+              <td>607,500원</td>
+            </tr>
+            <tr>
+              <th scope="row">관세(8%)</th>
+              <td>(물품가+운임) × 8%</td>
+              <td>372,600원</td>
+            </tr>
+            <tr>
+              <th scope="row">수입 부가세(10%)</th>
+              <td>(과세가격+관세) × 10%</td>
+              <td>503,010원</td>
+            </tr>
+            <tr>
+              <th scope="row">배송대행 수수료</th>
+              <td>건당 고정</td>
+              <td>150,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">검수·재포장</th>
+              <td>개당 200원</td>
+              <td>200,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">국내 입고비</th>
+              <td>팔레트 1건</td>
+              <td>100,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">합계·개당</th>
+              <td>5,983,110원 ÷ 1,000개</td>
+              <td>5,983원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">환율·관세율·대행 수수료는 예시 값입니다. 실제 금액은 신고 가격, 품목 분류(HS코드), 환율, 대행사 요율에 따라 달라지므로 통관 전에 관세사나 대행사에 확인하십시오.</p>
+      </div>
+
+      <p>표시 단가 4,050원이 5,983원이 되었습니다. 48%가 올랐습니다. 이 상품을 15,000원에 팔면 판매수수료 1,782원과 물류비 2,255원을 빼고 4,980원이 남습니다. 표시 단가로 계산했을 때보다 1,933원 적습니다. 수입 상품의 마진은 이 차이에서 갈립니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 목록통관과 일반통관을 먼저 가릅니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Customs</p>
+        <h2 id="s2-title">목록통관과 일반통관을 먼저 가릅니다</h2>
+        <p>같은 물건도 금액과 품목에 따라 통관 절차와 비용이 달라집니다.</p>
+      </div>
+
+      <div class="aeo">
+        목록통관은 미화 150달러 이하(미국발 200달러 이하) 물품에 적용되고, 관세와 부가세가 부과되지 않는 경우가 많습니다. 이를 넘으면 일반통관으로 전환되어 관세와 수입 부가세가 붙습니다. 관세율은 품목별로 0~13% 수준이고, 부가세는 10%입니다. 같은 상품이라도 HS코드 분류에 따라 관세율이 달라지므로, 반복 수입할 품목은 분류를 먼저 확인하는 편이 안전합니다. 어린이제품·전기용품처럼 인증 대상이면 통관과 별도로 KC 인증이 필요합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 목록통관과 일반통관 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">기준</th>
+              <th scope="col">비용</th>
+              <th scope="col">주의</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">목록통관</th>
+              <td>미화 150달러 이하(미국발 200달러)</td>
+              <td>관세·부가세 없음</td>
+              <td>품목·수량에 따라 제한</td>
+            </tr>
+            <tr>
+              <th scope="row">일반통관</th>
+              <td>기준 초과</td>
+              <td>관세 0~13% + 부가세 10%</td>
+              <td>HS코드 분류 필요</td>
+            </tr>
+            <tr>
+              <th scope="row">인증 대상</th>
+              <td>어린이제품·전기용품 등</td>
+              <td>KC 인증 비용 별도</td>
+              <td>통관과 별개 절차</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">금액 기준과 면세 범위는 제도 변경과 품목 조건에 따라 달라집니다. 주문 전에 관세청 안내와 배송대행사 최신 기준을 확인하십시오.</p>
+      </div>
+
+      <p>1,000개를 한 번에 들여오면 목록통관 기준을 넘어 일반통관으로 갑니다. 반대로 10개씩 여러 번 나눠 받으면 건별 금액이 기준 아래로 내려갈 수 있지만, 같은 물품을 나눠 반복 수입하는 경우 합산 과세 대상이 될 수 있습니다. 나누기 전에 대행사에 확인하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 견적서에 없는 비용 네 가지 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Hidden costs</p>
+        <h2 id="s3-title">견적서에 없는 비용 네 가지</h2>
+        <p>검수·재포장·불량 폐기·환율은 견적서에 없지만 원가에는 들어갑니다.</p>
+      </div>
+
+      <div class="aeo">
+        수입 원가에서 자주 빠지는 비용은 네 가지입니다. 첫째, 검수와 재포장비입니다. 개당 100~300원이라도 1,000개면 10만~30만 원입니다. 둘째, 불량 폐기 비용입니다. 3% 불량이면 30개 원가와 폐기 처리가 사라집니다. 셋째, 환율 변동입니다. 달러 결제일과 입금일 사이에 환율이 오르면 원가가 올라갑니다. 넷째, 자금이 묶이는 기간입니다. 주문부터 입고까지 30~45일 동안 원가가 묶이므로 그 기간의 기회비용을 계산에 넣어야 합니다. 이 네 가지를 넣으면 표시 단가 대비 50%를 넘는 경우도 있습니다.
+      </div>
+
+      <p>불량 폐기 비용은 특히 놓치기 쉽습니다. 1,000개 중 3%가 불량이면 30개이고, 개당 5,983원이면 17만 9천 원입니다. 여기에 폐기 처리비가 붙습니다. 검수 단계에서 불량을 걸러 공급사에 교환을 요구하지 않으면 이 비용이 그대로 마진에서 빠집니다.</p>
+
+      <p>환율은 결제 시점을 나눠 관리합니다. 한 번에 1,000개를 결제하면 환율 변동을 모두 맞지만, 500개씩 두 번 결제하면 평균 환율로 분산됩니다. 다만 운임과 통관 비용이 두 번 들 수 있으므로, 총비용을 비교한 뒤 결정하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 랜딩코스트로 판매가와 손익분기를 정합니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Set the price</p>
+        <h2 id="s4-title">랜딩코스트로 판매가와 손익분기를 정합니다</h2>
+        <p>원가율 50%를 넘으면 광고를 넣을 여지가 없습니다. 판매가를 먼저 정하지 마십시오.</p>
+      </div>
+
+      <div class="aeo">
+        개당 랜딩코스트 5,983원이면 판매가를 정하는 기준이 생깁니다. 원가율 50% 이하를 목표로 하면 판매가는 11,966원 이상이어야 하고, 원가율 40%면 14,958원 이상입니다. 여기에 판매수수료 11.88%와 물류비 2,255원을 넣으면 손익분기 판매가가 나옵니다. 예를 들어 판매가 15,000원이면 수수료 1,782원, 물류비 2,255원, 원가 5,983원을 빼 4,980원이 남습니다. 광고비와 반품 손실을 넣어도 남는지 계산기로 확인한 뒤 발주하십시오.
+      </div>
+
+      <pre style="background:#0d1420;color:#e8f5ec;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.6"><code>랜딩코스트 = 물품가 + 국제운임 + 관세 + 수입 부가세 + 대행료 + 검수·재포장 + 국내 입고
+개당 랜딩코스트 = 합계 ÷ 수량
+판매가 하한 = 개당 랜딩코스트 ÷ 목표 원가율
+예시: 5,983 ÷ 0.5 = 11,966원 이상
+순마진 = 판매가 − 수수료(×1.1) − 물류비 − 랜딩코스트 − 포장비</code></pre>
+
+      <p>이 식을 채우면 ‘싸게 샀다’는 말이 사라집니다. 표시 단가가 낮아도 랜딩코스트가 높으면 판매가를 올려야 하고, 판매가를 올릴 수 없으면 다른 상품을 찾아야 합니다. 발주 전에 이 계산을 끝내는 것이 수입 소싱의 기본 순서입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">랜딩코스트 계산 5단계</h2>
+        <p>견적을 받은 날 바로 계산합니다. 통관 후에 알면 늦습니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>물품가와 국제운임을 확정한다</h3>
+          <p>견적서의 단가와 운임을 같은 통화로 적고, 결제 예정 환율을 메모합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>HS코드와 관세율을 확인한다</h3>
+          <p>품목 분류에 따라 관세율이 달라집니다. 대행사나 관세사에 코드와 세율을 확인합니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>관세와 부가세를 계산한다</h3>
+          <p>과세가격(물품가+운임)에 관세율을 곱하고, 관세를 더한 금액의 10%를 부가세로 잡습니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>대행료·검수비·입고비를 더한다</h3>
+          <p>대행 수수료, 개당 검수·재포장비, 국내 입고비를 더해 총액을 구합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>개당으로 나눠 판매가 하한을 정한다</h3>
+          <p>총액을 수량으로 나누고 목표 원가율로 나눠 판매가 하한을 구합니다. 계산기로 순마진을 확인합니다.</p>
+          <span class="meta">15분</span>
+        </li>
+      </ol>
+
+      <p style="margin-top:18px"><a class="btn btn-primary" href="calc.html" data-goatcounter-click="blog21/calc">🧮 판매가·원가 넣고 순마진 확인하기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">랜딩코스트에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>표시 단가를 원가로 착각합니다.</strong> 관세·부가세·운임·검수비를 넣으면 30~50% 올라갑니다. 개당으로 환산해 비교하십시오.</li>
+        <li><strong>부가세를 원가에서 뺍니다.</strong> 수입 부가세는 매입세액 공제 대상이지만, 공제 전까지는 현금이 나간 비용입니다. 자금 계획에 넣으십시오.</li>
+        <li><strong>환율 변동을 무시합니다.</strong> 결제일과 입금일 사이 환율이 오르면 원가가 올라갑니다. 결제 시점을 나누거나 여유를 두십시오.</li>
+        <li><strong>불량 폐기 비용을 빼먹습니다.</strong> 3% 불량이면 1,000개 중 30개 원가가 사라집니다. 검수와 교환 조건을 먼저 정하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">랜딩코스트, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 랜딩코스트에 무엇을 넣어야 하나요?</h3>
+          <p>물품가, 국제운임, 관세, 수입 부가세, 배송대행 수수료, 검수·재포장비, 국내 입고비 일곱 가지를 넣습니다. 여기에 환율 변동과 불량 폐기 비용까지 별도로 계산하면 실제 원가에 가까워집니다. 이 값을 수량으로 나눈 개당 금액이 판매가 판단의 기준입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 목록통관 기준 금액은 얼마인가요?</h3>
+          <p>목록통관은 미화 150달러 이하(미국발 200달러 이하) 물품에 적용되는 것으로 안내되고 있습니다. 이를 넘으면 일반통관으로 관세와 부가세가 붙습니다. 금액 기준과 품목 제한은 달라질 수 있으므로 주문 전에 관세청 안내와 배송대행사 기준을 확인하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 관세율은 어떻게 확인하나요?</h3>
+          <p>품목의 HS코드를 먼저 정하고 관세청 관세율표나 대행사 안내에서 세율을 확인합니다. 같은 상품이라도 소재·용도에 따라 분류가 달라질 수 있어, 반복 수입할 품목은 관세사 확인을 받는 편이 안전합니다. 관세율은 0~13% 수준에서 품목별로 다릅니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 수입 부가세는 돌려받을 수 있나요?</h3>
+          <p>사업자이고 과세 대상이면 매입세액 공제로 돌려받을 수 있지만, 공제 전까지는 현금이 나간 상태입니다. 일반과세자는 부가세 신고 때 매입세액으로 반영하고, 간이과세자는 공제 방식이 다릅니다. 세무 처리는 세무사 확인을 받으십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>일곱 줄 계산을 시트로 만든 것이 바이블의 7대 마진 계산기입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog21/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog21/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">원가를 확정했다면, 다음은 이 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">22</span>
+          <h3><a href="blog-season-sourcing-calendar.html">시즌 소싱 캘린더 12개월 역산표</a></h3>
+          <p class="small">피크 60일 전 발주 공식, 월별 행사표, 시즌 재고 세 갈래 처리.</p>
+        </article>
+        <article class="card">
+          <span class="num">23</span>
+          <h3><a href="blog-domestic-wholesale-sites.html">국내 도매 사이트 5곳 비교</a></h3>
+          <p class="small">도매꾹·도매매·오너클랜·온채널·도매토피아 성격과 확인 항목 5.</p>
+        </article>
+        <article class="card">
+          <span class="num">20</span>
+          <h3><a href="blog-sample-inspection.html">샘플 검수 체크리스트 7항목</a></h3>
+          <p class="small">샘플 3개 비교, 로트 500개 표본 30개, 불량 3개 기준과 기록 양식.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">랜딩코스트를 넣고 순마진을 계산하십시오</h2>
+      <p>개당 랜딩코스트를 원가 칸에 넣으면 수수료·물류비를 뺀 순마진과 손익분기 ROAS가 나옵니다. 표시 단가로 계산한 값과 비교해 보십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog21/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog21/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog21/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (26편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-04. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

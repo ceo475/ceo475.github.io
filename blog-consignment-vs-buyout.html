@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 위탁판매 vs 사입 — 같은 상품으로 마진 비교</title>
+<meta name="description" content="같은 판매가 19,900원 상품을 위탁과 사입으로 끝까지 계산했습니다. 위탁은 건당 4,536원, 사입은 6,481원이 남지만 100개 선투자와 반품 손실이 붙습니다. 월 300개 기준 손익분기와 전환 판정 기준을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-consignment-vs-buyout.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 위탁판매 vs 사입 — 같은 상품으로 마진 비교">
+<meta property="og:description" content="건당 마진은 사입이 1,945원 높지만 재고 위험은 위탁이 0원입니다. 같은 상품 두 방식 계산과 전환 시점.">
+<meta property="og:url" content="https://ceo475.github.io/blog-consignment-vs-buyout.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 위탁판매 vs 사입 — 같은 상품으로 마진 비교">
+<meta name="twitter:description" content="건당 마진은 사입이 1,945원 높지만 재고 위험은 위탁이 0원입니다. 같은 상품 두 방식 계산과 전환 시점.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-consignment-vs-buyout.html#post",
+      "headline": "쿠팡 위탁판매 vs 사입 — 같은 상품으로 마진 비교",
+      "description": "같은 판매가 19,900원 상품을 위탁과 사입으로 끝까지 계산했습니다. 위탁은 건당 4,536원, 사입은 6,481원이 남지만 100개 선투자와 반품 손실이 붙습니다. 월 300개 기준 손익분기와 전환 판정 기준을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "articleSection": "소싱·사입",
+      "keywords": [
+        "쿠팡 위탁판매 사입 차이",
+        "위탁판매 마진",
+        "사입 마진 계산",
+        "무재고 판매",
+        "사입 전환",
+        "쿠팡 소싱"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-consignment-vs-buyout.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 위탁판매"
+        },
+        {
+          "@type": "Thing",
+          "name": "사입 판매"
+        },
+        {
+          "@type": "Thing",
+          "name": "재고 위험"
+        },
+        {
+          "@type": "Thing",
+          "name": "마진 비교"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-consignment-vs-buyout.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "위탁 vs 사입",
+          "item": "https://ceo475.github.io/blog-consignment-vs-buyout.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-consignment-vs-buyout.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "위탁판매와 사입은 판매수수료가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 판매수수료는 판매 방식이 아니라 최하위 세부 카테고리 기준 4~10.9%로 정해지고 부가세 별도입니다. 차이는 상품 원가와 물류·보관·반품 비용에서 생깁니다. 그래서 수수료율이 아니라 건당 남는 금액과 그 금액을 얻기 위해 묶이는 현금으로 비교해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "위탁으로 팔면 로켓그로스를 쓸 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "위탁은 도매처가 출고하는 구조라 로켓그로스 입고 대상이 아닙니다. 로켓그로스는 판매자가 재고를 물류센터로 보내는 방식이므로 사입 재고가 있어야 합니다. 위탁으로 판매하다 회전이 확인된 상품만 사입해 로켓그로스로 옮기는 순서가 일반적입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사입 첫 발주는 몇 개가 적당한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일평균 판매량에 30일을 곱한 값의 1.2배로 잡습니다. 일 3개면 108개이고, 100개를 넘으면 두 번에 나눠 받습니다. 판매 이력이 없으면 위탁으로 4주 데이터를 먼저 만들고, 그 뒤에 같은 식으로 계산하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "위탁 공급가가 사입 단가보다 크게 높으면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "차이가 20% 이상이고 반품률이 5% 이하라면 사입 전환을 검토할 수 있습니다. 다만 차익이 커도 재고 회전이 30일을 넘기면 보관료가 그 차이를 먹습니다. 전환 전에 30일 소진 조건을 반드시 확인하십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b16-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>위탁 vs 사입</span>
+      </nav>
+      <p class="hero-badge">블로그 16편 · 위탁 vs 사입</p>
+      <h1 id="b16-title">쿠팡 위탁판매 vs 사입<span class="accent">같은 상품으로 마진 비교</span></h1>
+      <p class="lead">위탁은 재고를 안고 사입은 마진을 안습니다. 어느 쪽이 남는지는 판매가가 아니라 회전과 반품률이 정합니다.</p>
+
+      <div class="answer-block">
+        <p><strong>판매가 19,900원이면 위탁은 4,536원, 사입은 6,481원이 건당 남습니다.</strong><br>
+        차이는 1,945원이고 월 300개면 58만 3,500원까지 벌어집니다.<br>
+        다만 사입은 100개 선투자와 반품 손실을 먼저 안아야 그 차이가 남습니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog16/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog16/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-04 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 차이는 마진이 아니라 누가 재고를 지고 누가 보내는가입니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Who carries what</p>
+        <h2 id="s1-title">차이는 마진이 아니라 누가 재고를 지고 누가 보내는가입니다</h2>
+        <p>두 방식 모두 판매수수료는 같습니다. 갈리는 것은 자금, 재고 위험, 배송 주체, 반품 처리입니다.</p>
+      </div>
+
+      <div class="aeo">
+        위탁판매는 도매처가 재고를 보유하고 주문이 들어오면 고객에게 직접 보내는 방식입니다. 판매자는 상품을 갖지 않으므로 초기 자금이 거의 들지 않고 품절 위험도 도매처가 집니다. 사입은 판매자가 재고를 사서 보관하고 출고하므로 단가가 낮아지지만, 선투자금과 보관·검수·반품 처리 부담이 함께 옵니다. 판매수수료율은 두 방식 모두 최하위 세부 카테고리 기준 4~10.9%로 같고 부가세 별도입니다. 그래서 비교의 기준은 수수료가 아니라 건당 남는 금액과 그 금액을 얻기 위해 묶이는 현금입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 위탁판매와 사입의 조건 비교 (2026년 11월 기준, 일반적인 거래 조건)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">위탁판매</th>
+              <th scope="col">사입</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">재고 보유</th>
+              <td>도매처</td>
+              <td>판매자</td>
+            </tr>
+            <tr>
+              <th scope="row">초기 자금</th>
+              <td>거의 없음</td>
+              <td>100개 기준 85만 원(예시)</td>
+            </tr>
+            <tr>
+              <th scope="row">배송 주체</th>
+              <td>도매처</td>
+              <td>판매자 또는 로켓그로스</td>
+            </tr>
+            <tr>
+              <th scope="row">단가</th>
+              <td>높음(공급가)</td>
+              <td>낮음(사입가)</td>
+            </tr>
+            <tr>
+              <th scope="row">반품 처리</th>
+              <td>도매처와 분담</td>
+              <td>판매자 부담</td>
+            </tr>
+            <tr>
+              <th scope="row">품절 위험</th>
+              <td>도매처 재고에 따라 변동</td>
+              <td>내 재고로 통제</td>
+            </tr>
+            <tr>
+              <th scope="row">이미지·상세</th>
+              <td>제공 이미지 사용 조건 확인</td>
+              <td>직접 촬영·제작 권장</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">위탁 공급가와 사입 단가는 같은 상품이라도 거래 조건에 따라 달라집니다. 비교할 때는 같은 규격·같은 포장 기준으로 견적을 받아야 합니다.</p>
+      </div>
+
+      <p>표에서 초보가 놓치는 줄은 ‘품절 위험’입니다. 위탁은 재고가 없어 편하지만, 도매처 재고가 끊기면 주문을 받고도 취소가 나갑니다. 그 취소는 판매자 지표에 남습니다. 사입은 내가 재고를 쥐고 있으니 품절은 없지만, 안 팔리면 보관료와 현금이 함께 묶입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 같은 상품을 두 방식으로 끝까지 계산합니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Same price, two ways</p>
+        <h2 id="s2-title">같은 상품을 두 방식으로 끝까지 계산합니다</h2>
+        <p>판매가 19,900원, 위탁 공급가 13,000원, 사입 단가 8,500원인 상품으로 계산합니다.</p>
+      </div>
+
+      <div class="aeo">
+        판매가 19,900원에 판매수수료 10.8%를 부가세 포함으로 적용하면 2,364원입니다. 위탁은 여기서 공급가 13,000원을 빼 4,536원이 남습니다. 사입은 단가 8,500원, 극소형 물류비 2,255원, 검수·포장비 300원을 빼 6,481원이 남습니다. 건당 차이는 1,945원이고 월 300개면 58만 3,500원입니다. 다만 사입은 첫 발주 100개에 85만 원이 묶이고, 반품률 3%에서 건당 손실 3,500원이 붙으면 월 31,500원이 빠집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 판매가 19,900원 상품의 위탁·사입 손익 (부가세 포함 수수료 11.88% 적용)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">위탁판매</th>
+              <th scope="col">사입(로켓그로스)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">판매가</th>
+              <td>19,900원</td>
+              <td>19,900원</td>
+            </tr>
+            <tr>
+              <th scope="row">판매수수료(11.88%)</th>
+              <td>2,364원</td>
+              <td>2,364원</td>
+            </tr>
+            <tr>
+              <th scope="row">상품 원가</th>
+              <td>13,000원</td>
+              <td>8,500원</td>
+            </tr>
+            <tr>
+              <th scope="row">물류·검수비</th>
+              <td>0원(도매처 부담)</td>
+              <td>2,555원</td>
+            </tr>
+            <tr>
+              <th scope="row">건당 순마진</th>
+              <td>4,536원</td>
+              <td>6,481원</td>
+            </tr>
+            <tr>
+              <th scope="row">월 300개 순마진</th>
+              <td>1,360,800원</td>
+              <td>1,944,300원</td>
+            </tr>
+            <tr>
+              <th scope="row">묶이는 현금</th>
+              <td>0원</td>
+              <td>85만 원(100개)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">물류·검수비는 극소형 2,050원에 부가세를 더한 2,255원과 포장·검수 300원을 합한 값입니다. 실제 단가는 상품 크기와 계약 조건에 따라 달라지므로 Wing 최신 요율표로 확인하십시오.</p>
+      </div>
+
+      <p>이 계산에서 사입이 유리해 보이는 이유는 반품과 재고 비용을 아직 넣지 않았기 때문입니다. 반품률 3%에서 건당 손실 3,500원이면 월 300개 기준 31,500원이 빠지고, 100개가 30일을 넘겨 팔리면 보관료가 붙습니다. 그 두 줄을 넣어도 차이가 남는지가 사입 전환의 판정 기준입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 위탁이 맞는 상품과 사입이 맞는 상품 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Which fits</p>
+        <h2 id="s3-title">위탁이 맞는 상품과 사입이 맞는 상품</h2>
+        <p>상품의 성격이 방식을 정합니다. 판매가와 마진만 보고 고르면 재고가 남습니다.</p>
+      </div>
+
+      <div class="aeo">
+        위탁은 수요를 아직 모르는 신상품, 시즌이 짧은 상품, 색상·사이즈가 많은 상품에 맞습니다. 재고를 갖지 않으므로 실패해도 손실이 작고, 반응이 확인된 색상만 남길 수 있습니다. 사입은 회전이 검증된 상품, 규격이 단순한 상품, 반품률이 낮은 상품에 맞습니다. 단가 차이 20% 이상이면 물류비와 보관료를 넣어도 사입이 유리한 경우가 많습니다. 판단 순서는 위탁으로 4주 판매, 주문 100건 돌파, 반품률 5% 이하 확인, 그다음 사입 전환입니다.
+      </div>
+
+      <p>특히 색상과 사이즈가 많은 상품은 사입으로 시작하면 안 팔리는 조합이 재고로 남습니다. 위탁으로 색상별 판매량을 먼저 보고, 상위 두 개 색상만 사입하는 방식이 현금을 지킵니다. 반대로 규격이 하나이고 월 200개 이상 꾸준히 나가는 상품은 위탁 단가로 버티는 것이 손해입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 사입으로 넘어가는 판정식 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Switch rule</p>
+        <h2 id="s4-title">사입으로 넘어가는 판정식</h2>
+        <p>네 조건이 동시에 맞을 때만 넘어갑니다. 하나라도 빠지면 위탁을 유지합니다.</p>
+      </div>
+
+      <div class="aeo">
+        사입 전환은 네 가지를 모두 확인한 뒤에 합니다. 첫째, 위탁으로 월 100건 이상이 4주 이상 유지되는지입니다. 둘째, 반품률이 5% 이하인지입니다. 셋째, 재고가 30일 안에 소진되는 회전인지입니다. 넷째, 사입 단가가 위탁 공급가보다 20% 이상 낮은지입니다. 네 조건이 맞으면 첫 발주는 30일 판매량의 1.2배로 잡고, 60%가 팔리는 시점에 재발주합니다. 조건이 하나라도 빠지면 위탁을 유지하면서 판매 데이터를 더 모으는 편이 안전합니다.
+      </div>
+
+      <pre style="background:#0d1420;color:#e8f5ec;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.6"><code>사입 전환 판정
+1) 위탁 월 판매 100건 이상 (4주 유지)
+2) 반품률 5% 이하
+3) 30일 내 재고 소진(일평균 판매 × 30 ≥ 첫 발주량)
+4) 사입 단가 ≤ 위탁 공급가 × 0.8
+→ 네 조건 충족 시 첫 발주 = 일평균 판매 × 30 × 1.2</code></pre>
+
+      <p>판정식을 적어 두면 감으로 결정하지 않게 됩니다. 4주마다 같은 표를 다시 채우고, 조건이 깨지면 사입 수량을 줄입니다. 사입은 한 번 늘리면 되돌리는 데 보관료와 반출비가 들기 때문에, 늘리는 결정보다 줄이는 결정을 더 자주 해야 합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">위탁에서 사입으로 옮기는 5단계</h2>
+        <p>처음부터 사입하지 않습니다. 위탁으로 데이터를 만들고, 조건이 맞을 때만 옮깁니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>위탁으로 같은 상품을 4주 판매한다</h3>
+          <p>색상·사이즈별로 판매량과 반품 사유를 기록합니다. 이 데이터가 사입 수량의 유일한 근거입니다.</p>
+          <span class="meta">4주</span>
+        </li>
+        <li>
+          <h3>건당 순마진을 두 방식으로 계산한다</h3>
+          <p>판매가에서 수수료·공급가·물류비를 빼 두 값을 나란히 적습니다. 차이가 20% 미만이면 사입의 재고 위험을 감수할 이유가 약합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>반품률과 회전을 확인한다</h3>
+          <p>반품률 5% 이하, 재고 30일 소진 두 조건을 확인합니다. 넘으면 사입 수량을 줄입니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>첫 발주를 30일 판매량의 1.2배로 잡는다</h3>
+          <p>일평균 판매 × 30 × 1.2로 계산합니다. 100개가 넘으면 두 번에 나눠 발주합니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>60% 소진 시점에 재발주한다</h3>
+          <p>판매 속도와 반품률을 다시 보고 재발주 수량을 정합니다. 첫 달에 늘리지 않습니다.</p>
+          <span class="meta">30일</span>
+        </li>
+      </ol>
+
+      <p style="margin-top:18px"><a class="btn btn-primary" href="calc.html" data-goatcounter-click="blog16/calc">🧮 판매가·원가 넣고 순마진 확인하기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">위탁·사입을 고를 때 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>마진만 비교하고 묶이는 현금을 빼먹습니다.</strong> 사입 마진이 1,945원 높아도 85만 원이 30일 묶이면 그 사이 다른 기회를 놓칩니다. 자금 회수 기간을 함께 보십시오.</li>
+        <li><strong>반품률을 계산에 넣지 않습니다.</strong> 반품률 3%만 되어도 건당 손실 3,500원이 붙어 월 3만 원대가 사라집니다. 반품률을 넣은 뒤 비교하십시오.</li>
+        <li><strong>위탁 품절을 확인하지 않습니다.</strong> 도매처 재고가 끊기면 주문 후 취소가 나가고 판매자 지표에 남습니다. 재고 동기화 주기를 확인하십시오.</li>
+        <li><strong>사입 수량을 한 번에 크게 잡습니다.</strong> 회전을 모르는 상태에서 100개를 넘겨 사면 보관료가 붙습니다. 30일 판매량의 1.2배로 시작하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">위탁판매·사입, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 위탁판매와 사입은 판매수수료가 다른가요?</h3>
+          <p>아닙니다. 판매수수료는 판매 방식이 아니라 최하위 세부 카테고리 기준 4~10.9%로 정해지고 부가세 별도입니다. 차이는 상품 원가와 물류·보관·반품 비용에서 생깁니다. 그래서 수수료율이 아니라 건당 남는 금액과 그 금액을 얻기 위해 묶이는 현금으로 비교해야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 위탁으로 팔면 로켓그로스를 쓸 수 없나요?</h3>
+          <p>위탁은 도매처가 출고하는 구조라 로켓그로스 입고 대상이 아닙니다. 로켓그로스는 판매자가 재고를 물류센터로 보내는 방식이므로 사입 재고가 있어야 합니다. 위탁으로 판매하다 회전이 확인된 상품만 사입해 로켓그로스로 옮기는 순서가 일반적입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 사입 첫 발주는 몇 개가 적당한가요?</h3>
+          <p>일평균 판매량에 30일을 곱한 값의 1.2배로 잡습니다. 일 3개면 108개이고, 100개를 넘으면 두 번에 나눠 받습니다. 판매 이력이 없으면 위탁으로 4주 데이터를 먼저 만들고, 그 뒤에 같은 식으로 계산하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 위탁 공급가가 사입 단가보다 크게 높으면 어떻게 하나요?</h3>
+          <p>차이가 20% 이상이고 반품률이 5% 이하라면 사입 전환을 검토할 수 있습니다. 다만 차익이 커도 재고 회전이 30일을 넘기면 보관료가 그 차이를 먹습니다. 전환 전에 30일 소진 조건을 반드시 확인하십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>위탁과 사입의 두 계산을 한 표로 비교하는 것이 바이블의 사입 판정 절차입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog16/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog16/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">방식을 정했다면, 다음은 이 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">15</span>
+          <h3><a href="blog-wholesale-price-negotiation.html">도매 단가 협상 — 10% 깎는 5가지 조건</a></h3>
+          <p class="small">도매처의 비용 다섯 항목을 줄여 주는 카드와 견적 요청 문장. 원가 4,500원·300개 기준 절감액 계산.</p>
+        </article>
+        <article class="card">
+          <span class="num">17</span>
+          <h3><a href="blog-product-validation.html">월 100개 팔릴 상품 검증 5지표</a></h3>
+          <p class="small">목표 판매량을 노출로 환산하고, 리뷰 중앙값·판매자 수·원가율·반품으로 거르는 판정표.</p>
+        </article>
+        <article class="card">
+          <span class="num">21</span>
+          <h3><a href="blog-landed-cost.html">랜딩코스트 계산 — 관세·배송·검수비</a></h3>
+          <p class="small">1,000개 예시로 본 개당 5,983원. 일곱 줄 계산식과 목록통관 기준.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">내 상품의 두 마진을 나란히 계산하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 순마진과 손익분기 ROAS가 나옵니다. 위탁 공급가와 사입 단가를 각각 넣어 차이를 확인하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog16/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog16/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog16/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (26편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-04. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

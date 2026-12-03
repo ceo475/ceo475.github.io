@@ -191,7 +191,7 @@ URL: https://ceo475.github.io/guide-settlement-roas.html
 
 ---
 
-### 5-5. 실전 블로그 14편 (2026-12-04 공개, 허브 https://ceo475.github.io/blog.html)
+### 5-5. 실전 블로그 26편 (2026-12-04 공개, 허브 https://ceo475.github.io/blog.html)
 
 1편 — 쿠팡 로켓그로스 vs 윙(판매자배송) — 수수료·정산·노출 차이
 URL: https://ceo475.github.io/blog-rocketgrowth-vs-wing.html
@@ -264,6 +264,78 @@ URL: https://ceo475.github.io/blog-vat-filing.html
 14편 — 로켓그로스 반출·폐기·재고 정리 절차와 비용
 URL: https://ceo475.github.io/blog-stock-removal-disposal.html
 - 반출 시점 4가지, 0.004CBM 300개 90일 보관료 216,000원 vs 반출 84,000원 비교, 반출·폐기·기부 절차
+
+15편 — 도매 단가 협상 — 첫 거래에서 10% 깎는 5가지 조건
+URL: https://ceo475.github.io/blog-wholesale-price-negotiation.html
+- 도매처 부담 6항목(출고·택배·외상·반품·재고·관리)별 절감 폭 1~4%, 다섯 카드(수량·결제·반품·픽업·기간) 조합으로 10%
+- 원가 4,500원 10% 인하 시 개당 4,050원, 월 300개 135,000원 절감.
+- 견적 요청에 수량·납기·결제·반품·픽업과 희망 단가 근거를 한 번에 적는다.
+
+16편 — 쿠팡 위탁판매 vs 사입 — 같은 상품으로 마진 비교
+URL: https://ceo475.github.io/blog-consignment-vs-buyout.html
+- 판매가 19,900원, 수수료 11.88%(2,364원): 위탁(공급가 13,000원) 4,536원, 사입(단가 8,500원+물류·검수 2,555원) 6,481원. 차 1,945원, 월 300개 583,500원.
+- 사입은 첫 발주 100개 85만 원이 묶이고 반품률 3%에서 월 31,500원 손실.
+- 전환 4조건: 월 100건 이상·반품률 5% 이하·30일 소진·단가 20% 이상 저렴.
+
+17편 — 월 100개 팔릴 상품 검증 — 소싱 전 5개 지표
+URL: https://ceo475.github.io/blog-product-validation.html
+- 월 100개 = 하루 3.3개, 전환 1%면 하루 330방문·클릭률 5%면 노출 6,600회.
+- 5지표: 검색량·리뷰 중앙값 300개 이하·판매자 20명 미만·원가율 50% 이하·반품 유형.
+- 후보 3개를 표에 넣고 통과한 상품만 30개로 4주 테스트.
+
+18편 — 동대문·남대문 도매상가 실사 동선과 준비물
+URL: https://ceo475.github.io/blog-dongdaemun-tour.html
+- 준비물 7종(사업자등록증·명함·줄자·원가표·현금·샘플 가방·보조배터리).
+- 저녁 8시 도착, 3시간에 상품군 2개·상가 5곳·견적 3건.
+- 현장 원가표 순마진 6,000원 기준, 귀가 후 24시간 안에 판정.
+
+19편 — 소량 사입 — MOQ 낮은 도매처 찾는 법
+URL: https://ceo475.github.io/blog-small-moq-sourcing.html
+- 30개(할증 10%) 148,500원 vs 100개 450,000원: 30개만 팔 때 남는 재고 원가 0원 vs 315,000원.
+- 네 갈래: 도매 플랫폼 소분·낱개 위탁·오픈마켓 소량·도매상가 소분.
+- 30개 4주 테스트: 10개 이상 재발주·5~9개 수정 후 2주·5개 미만 중지.
+
+20편 — 샘플 검수 체크리스트 — 색상·사이즈·불량 판정
+URL: https://ceo475.github.io/blog-sample-inspection.html
+- 샘플 3개를 나란히 놓고 색상·실측(±1cm)·봉제·마감·냄새 비교.
+- 검수 7항목: 색상·실측·봉제·부자재·냄새·포장·표기.
+- 로트 500개면 표본 30개, 불량 3개 초과 시 전수 검사 또는 로트 보류.
+
+21편 — 랜딩코스트 계산 — 관세·배송·검수비까지 원가에 넣기
+URL: https://ceo475.github.io/blog-landed-cost.html
+- 1,000개 예시: 물품가 4,050,000 + 운임 607,500 + 관세 372,600 + 부가세 503,010 + 대행·검수·입고 450,000 = 5,983,110원, 개당 5,983원(표시 단가 대비 48% 상승).
+- 목록통관 150달러(미국발 200달러), 초과 시 관세 0~13% + 부가세 10%.
+- 판매가 하한 = 개당 랜딩코스트 ÷ 목표 원가율(5,983 ÷ 0.5 = 11,966원).
+
+22편 — 시즌 소싱 캘린더 — 12개월 발주 역산표
+URL: https://ceo475.github.io/blog-season-sourcing-calendar.html
+- 피크 60일 전 발주, 30일 전 입고, 10일 전 노출 점검. 국내 3~7일·수입 30~45일.
+- 12개월 행사표(설·졸업·신학기·어린이날·여름·추석·크리스마스)와 발주 시점.
+- 시즌 재고는 이월·할인·반출 세 갈래, 60일 넘기면 보관료가 원가를 먹음.
+
+23편 — 국내 도매 사이트 5곳 비교 — 수수료·배송·반품 조건
+URL: https://ceo475.github.io/blog-domestic-wholesale-sites.html
+- 도매꾹(사입)·도매매(위탁)·오너클랜(위탁 DB)·온채널(제조사 연결)·도매토피아(사입·수입).
+- 확인 5항목: 가입 자격·최소 수량·배송비·반품 규정·이미지 허가.
+- 같은 상품을 상품명이 아니라 규격·소재·구성으로 찾아 비교.
+
+24편 — 쿠팡 카테고리 선택 — 수수료·경쟁·인증을 함께 보는 법
+URL: https://ceo475.github.io/blog-category-selection.html
+- 판매가 20,000원: 수수료 4% 880원, 10.9% 2,398원, 차 1,518원(월 300개 455,400원).
+- 점수표 4항목(수수료·경쟁·인증·판매가), 인증 대상이면 판매 전 확인.
+- 카테고리 변경은 2주 간격으로 한 상품씩.
+
+25편 — 리퍼·재고 상품 소싱 — 검수 기준과 표기 의무
+URL: https://ceo475.github.io/blog-refurbished-stock.html
+- 등급 A(정가 70~85%)·B(50~70%)·C(30~50%), 공급사 기준을 문서로 확인.
+- 검수 7항목: 외관·작동·배터리·구성품·초기화·세척·보증.
+- 표기 5가지: 리퍼 사실·등급·구성품·보증·교환 조건. 반품률 10% 넣어 마진 계산.
+
+26편 — 수입 대행사 활용법 — 통관·KC 인증·비용 구조
+URL: https://ceo475.github.io/blog-import-agency.html
+- 대행 범위: 창고 수령·운송·통관·국내 배송·검수. 인증·표기·판매·반품은 판매자.
+- 비용 7항목: 물품가·운임·관세·부가세·대행료·검수·국내 배송.
+- KC 인증은 안전인증·안전확인·공급자적합성으로 나뉘고, 발주 전 구분과 기간 확인.
 
 ---
 
@@ -344,7 +416,7 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/guide-detail-page-ctr.html — 3편 상세페이지 3초 훅·7단
 - https://ceo475.github.io/guide-settlement-roas.html — 4편 정산서 누수 3곳·손익분기 ROAS
 - https://ceo475.github.io/calc.html — 무료 마진·손익분기 ROAS 계산기
-- https://ceo475.github.io/blog.html — 실전 블로그 허브(14편, 읽기 순서)
+- https://ceo475.github.io/blog.html — 실전 블로그 허브(26편, 읽기 순서)
 - https://ceo475.github.io/blog-rocketgrowth-vs-wing.html — 1편 로켓그로스 vs 윙
 - https://ceo475.github.io/blog-storage-fee-30days.html — 2편 30일 보관료·발주 공식
 - https://ceo475.github.io/blog-return-loss-prevention.html — 3편 반품·파손 손실
@@ -359,6 +431,18 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/blog-ai-automation-5.html — 12편 쿠팡 셀러 AI 자동화 5가지
 - https://ceo475.github.io/blog-vat-filing.html — 13편 쿠팡 셀러 부가세 신고 실무
 - https://ceo475.github.io/blog-stock-removal-disposal.html — 14편 로켓그로스 반출·폐기·재고 정리 절차와 비용
+- https://ceo475.github.io/blog-wholesale-price-negotiation.html — 15편 도매 단가 협상 5가지 조건
+- https://ceo475.github.io/blog-consignment-vs-buyout.html — 16편 위탁 vs 사입 마진 비교
+- https://ceo475.github.io/blog-product-validation.html — 17편 월 100개 상품 검증 5지표
+- https://ceo475.github.io/blog-dongdaemun-tour.html — 18편 도매상가 실사 동선
+- https://ceo475.github.io/blog-small-moq-sourcing.html — 19편 소량 사입·MOQ
+- https://ceo475.github.io/blog-sample-inspection.html — 20편 샘플 검수 체크리스트
+- https://ceo475.github.io/blog-landed-cost.html — 21편 랜딩코스트 계산
+- https://ceo475.github.io/blog-season-sourcing-calendar.html — 22편 시즌 소싱 캘린더
+- https://ceo475.github.io/blog-domestic-wholesale-sites.html — 23편 국내 도매 사이트 5곳
+- https://ceo475.github.io/blog-category-selection.html — 24편 카테고리 선택
+- https://ceo475.github.io/blog-refurbished-stock.html — 25편 리퍼·재고 상품 소싱
+- https://ceo475.github.io/blog-import-agency.html — 26편 수입 대행 활용법
 - https://ceo475.github.io/about.html — 운영자 경력·근거·운영 원칙
 - https://ceo475.github.io/llms.txt — 요약본
 - https://ceo475.github.io/sitemap.xml — 전체 URL 목록

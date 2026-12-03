@@ -80,6 +80,18 @@ Allow: /blog-ip-claim-response.html
 Allow: /blog-ai-automation-5.html
 Allow: /blog-vat-filing.html
 Allow: /blog-stock-removal-disposal.html
+Allow: /blog-wholesale-price-negotiation.html
+Allow: /blog-consignment-vs-buyout.html
+Allow: /blog-product-validation.html
+Allow: /blog-dongdaemun-tour.html
+Allow: /blog-small-moq-sourcing.html
+Allow: /blog-sample-inspection.html
+Allow: /blog-landed-cost.html
+Allow: /blog-season-sourcing-calendar.html
+Allow: /blog-domestic-wholesale-sites.html
+Allow: /blog-category-selection.html
+Allow: /blog-refurbished-stock.html
+Allow: /blog-import-agency.html
 
 # Sitemap
 Sitemap: https://ceo475.github.io/sitemap.xml
