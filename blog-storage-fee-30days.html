@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로켓그로스 보관료 30일 무료 — 장기보관료 피하는 발주·회전율 공식</title>
+<meta name="description" content="로켓그로스 보관료는 입고 후 30일(의류·신발 45일)까지 무료이고 31일째부터 부피(CBM)×일수로 붙습니다. 0.004CBM 300개 기준 90일 누적 162,000원 계산과 초도 발주량·재입고 트리거 공식을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-storage-fee-30days.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="로켓그로스 보관료 30일 무료 — 장기보관료 피하는 발주·회전율 공식">
+<meta property="og:description" content="30일이 지나면 남은 재고 전부에 매일 붙습니다. 0.004CBM 300개로 90일 누적 162,000원을 계산하고 발주 공식을 뽑았습니다.">
+<meta property="og:url" content="https://ceo475.github.io/blog-storage-fee-30days.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로켓그로스 보관료 30일 무료 — 장기보관료 피하는 발주·회전율 공식">
+<meta name="twitter:description" content="30일이 지나면 남은 재고 전부에 매일 붙습니다. 0.004CBM 300개로 90일 누적 162,000원을 계산하고 발주 공식을 뽑았습니다.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-storage-fee-30days.html#post",
+      "headline": "로켓그로스 보관료 30일 무료 — 장기보관료 피하는 발주·회전율 공식",
+      "description": "로켓그로스 보관료는 입고 후 30일(의류·신발 45일)까지 무료이고 31일째부터 부피(CBM)×일수로 붙습니다. 0.004CBM 300개 기준 90일 누적 162,000원 계산과 초도 발주량·재입고 트리거 공식을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "articleSection": "보관료·재고 회전",
+      "keywords": [
+        "로켓그로스 보관료",
+        "쿠팡 장기보관료",
+        "로켓그로스 30일 무료",
+        "쿠팡 재고 회전율",
+        "초도 발주량",
+        "CBM 보관비"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-storage-fee-30days.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "로켓그로스 보관료"
+        },
+        {
+          "@type": "Thing",
+          "name": "재고 회전율"
+        },
+        {
+          "@type": "Thing",
+          "name": "초도 발주량"
+        },
+        {
+          "@type": "Thing",
+          "name": "장기 재고 처리"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-storage-fee-30days.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "보관료 30일",
+          "item": "https://ceo475.github.io/blog-storage-fee-30days.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-storage-fee-30days.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "로켓그로스 보관료는 언제부터 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입고 후 30일까지 무료이고 31일째부터 남은 재고 전부에 부피(CBM)와 보관 일수를 곱해 매일 붙습니다. 의류·신발·액세서리 일부는 45일까지 무료입니다. 무료 기간은 프로모션으로 운영되므로 입고 시점에 Wing 안내를 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보관료는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상품 1개의 부피(CBM)에 재고 수량을 곱해 총 부피를 구하고, 구간별 1CBM당 하루 단가를 곱합니다. 0.004CBM 상품 300개면 1.2CBM이고, 31~60일 구간 단가 2,000원이면 하루 2,400원, 한 달 72,000원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "초도 입고는 몇 개가 적당한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일평균 판매량 × (무료 보관일수 − 입고·검수 리드타임) × 안전계수(0.8~1.0)로 잡습니다. 일 10개, 리드타임 4일, 안전계수 1.0이면 260개이고, 이 수량은 26일 안에 소진되어 보관료가 0원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "안 팔리는 재고는 할인과 반출 중 무엇이 낫나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "남은 수량과 부피, 회수 가능한 원가로 판단합니다. 300개를 90일 더 보관하면 보관료가 16만 원대 붙고 원가 135만 원이 계속 묶입니다. 반출은 월 20개까지 무료이고 초과분은 개당 300원 수준이므로, 재판매 계획이 있으면 반출이 더 싼 경우가 많습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="p2-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>보관료 30일</span>
+      </nav>
+      <p class="hero-badge">블로그 2편 · 보관료·재고</p>
+      <h1 id="p2-title">로켓그로스 보관료<span class="accent">30일 이후 폭탄 피하는 발주 공식</span></h1>
+      <p class="lead">무료 보관은 30일입니다. 31일째부터는 팔리지 않은 재고 전부에 매일 요금이 붙습니다. 0.004CBM 상품 300개로 90일 누적 162,000원을 계산하고, 초도 발주량과 재입고 트리거를 숫자로 뽑았습니다.</p>
+
+      <div class="answer-block">
+        <p><strong>로켓그로스 보관료는</strong> 입고 후 30일까지 무료이고, 31일째부터 부피(CBM)×일수로 붙습니다.<br>
+        0.004CBM 300개(1.2CBM)면 31~60일 하루 2,400원, 90일 누적 162,000원입니다.<br>
+        초도 입고는 일평균 판매량 × (30일 − 입고 리드타임)으로 잡아야 0원입니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog-storage/calc">🧮 내 상품 마진 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog-storage/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026년 12월 4일 업데이트 · 읽는 시간 약 12분 · 보관료 단가는 계산 기준값 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 구조 ================= -->
+  <section class="section" id="structure" aria-labelledby="structure-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="structure-title">보관료는 ‘무게’가 아니라 ‘부피 × 남은 일수’입니다</h2>
+        <p>가볍고 큰 상품이 오래 남으면 가장 비쌉니다. 계산의 두 축은 CBM과 일수입니다.</p>
+      </div>
+
+      <div class="aeo">
+        로켓그로스 보관료는 입고 후 30일까지 무료이고(의류·신발·액세서리 일부는 45일), 31일째부터 남아 있는 재고 전부에 부과됩니다. 계산은 상품 1개의 부피(CBM) × 재고 수량 × 구간별 1CBM당 하루 단가입니다. 31~60일 2,000원, 61~120일 2,500원, 121~180일 3,500원, 181일 이후 최대 5,000원의 구간 단가를 계산 기준값으로 씁니다. 판매수수료와 달리 매출이 없어도 매일 나가는 비용입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 보관료 구간과 0.004CBM 재고 300개 기준 하루 비용 (계산 기준값)</caption>
+          <thead>
+            <tr>
+              <th scope="col">보관 기간</th>
+              <th scope="col">1CBM당 하루</th>
+              <th scope="col">1.2CBM 하루</th>
+              <th scope="col">30일 환산</th>
+              <th scope="col">이 구간에서 해야 할 일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">입고 후 1~30일</th>
+              <td class="num">무료</td>
+              <td class="num">0원</td>
+              <td class="num">0원</td>
+              <td>30일 안에 소진되는 양만 입고</td>
+            </tr>
+            <tr>
+              <th scope="row">31~60일</th>
+              <td class="num">2,000원</td>
+              <td class="num">2,400원</td>
+              <td class="num">72,000원</td>
+              <td>할인·기획전으로 소진 시작</td>
+            </tr>
+            <tr>
+              <th scope="row">61~120일</th>
+              <td class="num">2,500원</td>
+              <td class="num">3,000원</td>
+              <td class="num">90,000원</td>
+              <td>묶음 판매 또는 반출 결정</td>
+            </tr>
+            <tr>
+              <th scope="row">121~180일</th>
+              <td class="num">3,500원</td>
+              <td class="num">4,200원</td>
+              <td class="num">126,000원</td>
+              <td>반출 후 재판매·폐기 판단</td>
+            </tr>
+            <tr>
+              <th scope="row">181일 이후</th>
+              <td class="num">최대 5,000원</td>
+              <td class="num">6,000원</td>
+              <td class="num">180,000원</td>
+              <td>보관료가 상품 원가를 넘는 구간</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">보관료 단가는 이 사이트가 쓰는 계산 기준값입니다. 실제 요율은 카테고리·상품 크기·입고 시점 프로모션에 따라 달라지고, 무료 기간도 프로모션으로 운영되므로 Wing 요금 안내로 확인하십시오.</p>
+      </div>
+
+      <p><strong>부피를 줄이는 것이 단가를 낮추는 가장 빠른 길</strong>입니다. 같은 상품이라도 포장 박스를 한 단계 줄이면 CBM이 20~30% 내려가고, 보관료와 입출고비가 함께 줄어듭니다. 무게는 보관료 계산에 직접 쓰이지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 누적 계산 ================= -->
+  <section class="section mint" id="calc" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Run the numbers</p>
+        <h2 id="calc-title">0.004CBM 300개가 90일 남으면 162,000원</h2>
+        <p>한 달치가 아니라 누적으로 봐야 합니다. 구간이 올라갈수록 하루 단가도 올라갑니다.</p>
+      </div>
+
+      <div class="aeo">
+        20×20×10cm 상품 300개를 입고했다면 총 부피는 1.2CBM입니다. 31일째부터 하루 2,400원이 붙어 60일까지 72,000원, 90일까지는 61~120일 구간 단가(하루 3,000원)가 적용되어 누적 162,000원입니다. 120일이면 252,000원, 180일이면 504,000원, 270일이면 1,044,000원까지 늘어납니다. 매출이 0원인 달에도 이 금액이 정산에서 빠집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 같은 재고를 오래 두었을 때 누적 보관료 (1.2CBM · 계산 기준값)</caption>
+          <thead>
+            <tr>
+              <th scope="col">입고 후 경과</th>
+              <th scope="col">적용 구간</th>
+              <th scope="col">그 구간 비용</th>
+              <th scope="col">누적 보관료</th>
+              <th scope="col">남은 재고 원가(개당 4,500원)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">30일</th>
+              <td>무료</td>
+              <td class="num">0원</td>
+              <td class="num">0원</td>
+              <td class="num">1,350,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">60일</th>
+              <td>31~60일</td>
+              <td class="num">72,000원</td>
+              <td class="num">72,000원</td>
+              <td class="num">1,350,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">90일</th>
+              <td>61~90일</td>
+              <td class="num">90,000원</td>
+              <td class="num">162,000원</td>
+              <td class="num">1,350,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">120일</th>
+              <td>91~120일</td>
+              <td class="num">90,000원</td>
+              <td class="num">252,000원</td>
+              <td class="num">1,350,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">180일</th>
+              <td>121~180일</td>
+              <td class="num">252,000원</td>
+              <td class="num">504,000원</td>
+              <td class="num">1,350,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">270일</th>
+              <td>181일 이후</td>
+              <td class="num">540,000원</td>
+              <td class="num">1,044,000원</td>
+              <td class="num">1,350,000원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">재고가 하나도 팔리지 않았다고 가정한 표입니다. 실제로는 판매분이 빠지므로 부피와 수량이 줄지만, 계산 구조는 같습니다. 270일이면 보관료가 원가의 77%까지 올라옵니다.</p>
+      </div>
+
+      <div class="calc" style="margin-top:26px">
+        <div class="calc-head">보관료를 넣은 뒤의 건당 마진 (판매가 15,000원 · 원가 4,500원 · 극소형)<span>보관료를 300개에 나눠 건당으로 환산</span></div>
+        <dl>
+          <div class="row"><dt>광고 전 순마진 (보관료 0원, 25일 완판)</dt><dd>6,463원 (43.1%)</dd></div>
+          <div class="row"><dt>− 60일 보관료 72,000원 ÷ 300개</dt><dd>−240원</dd></div>
+          <div class="row"><dt>− 90일 보관료 162,000원 ÷ 300개</dt><dd>−540원</dd></div>
+          <div class="row total"><dt>90일 방치 시 건당 순마진</dt><dd>5,923원 (39.5%)</dd></div>
+        </dl>
+      </div>
+      <p class="table-note">보관료는 판매가의 3.6%를 가져갑니다. 순마진율 43.1%가 39.5%로 내려가고, 손익분기 ROAS는 232%에서 253%로 올라갑니다. 광고를 켜 둔 채 재고가 남으면 이 21%p가 그대로 적자 폭이 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 발주 공식 ================= -->
+  <section class="section" id="formula" aria-labelledby="formula-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Order formula</p>
+        <h2 id="formula-title">30일 안에 소진되는 양만 넣는 발주 공식</h2>
+        <p>감으로 잡은 초도 수량이 보관료의 시작입니다. 세 줄이면 계산됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        초도 입고량은 일평균 판매량 × (무료 보관일수 − 입고·검수 리드타임) × 안전계수로 계산합니다. 일 10개, 리드타임 4일, 안전계수 1.0이면 260개이고 26일 안에 소진되어 보관료가 0원입니다. 재입고 트리거는 일평균 판매량 × (리드타임 + 7일)로 잡습니다. 이 경우 110개가 남았을 때 발주하면 도착 시점에 7일치가 남습니다.
+      </div>
+
+      <pre style="background:#0d1420;color:#e8f5ec;padding:18px 20px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.7"><code>초도 입고량 = 일평균 판매량 × (무료 보관일수 − 입고·검수 리드타임) × 안전계수(0.8~1.0)
+재입고 트리거 = 일평균 판매량 × (리드타임 + 안전일수 7일)
+재고 회전일수 = 현재 재고 ÷ 일평균 판매량   (목표 25일 이하)</code></pre>
+
+      <div class="table-wrap" style="margin-top:22px">
+        <table>
+          <caption>표 3. 일평균 판매량별 초도 입고량과 재입고 트리거 (리드타임 4일 · 무료 30일)</caption>
+          <thead>
+            <tr>
+              <th scope="col">일평균 판매량</th>
+              <th scope="col">초도 입고량 (계수 1.0)</th>
+              <th scope="col">보수적 (계수 0.8)</th>
+              <th scope="col">예상 소진일</th>
+              <th scope="col">재입고 트리거</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">5개</th>
+              <td class="num">130개</td>
+              <td class="num">104개</td>
+              <td class="num">26일</td>
+              <td class="num">55개</td>
+            </tr>
+            <tr>
+              <th scope="row">10개</th>
+              <td class="num">260개</td>
+              <td class="num">208개</td>
+              <td class="num">26일</td>
+              <td class="num">110개</td>
+            </tr>
+            <tr>
+              <th scope="row">20개</th>
+              <td class="num">520개</td>
+              <td class="num">416개</td>
+              <td class="num">26일</td>
+              <td class="num">220개</td>
+            </tr>
+            <tr>
+              <th scope="row">50개</th>
+              <td class="num">1,300개</td>
+              <td class="num">1,040개</td>
+              <td class="num">26일</td>
+              <td class="num">550개</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">판매가 갑자기 늘면 소진일이 짧아져 품절 위험이 커지고, 줄면 30일을 넘겨 보관료가 붙습니다. 계수 0.8은 품절을 감수하고 보관료를 0원에 가깝게 유지하는 쪽, 1.0은 품절을 피하는 쪽입니다.</p>
+      </div>
+
+      <h3>발주 전에 확인하는 세 숫자</h3>
+      <ul class="checklist">
+        <li><strong>지난 28일 일평균 판매량</strong> — 이벤트 주간을 빼고 계산합니다. 이벤트가 끼면 실제보다 1.5~2배 부풀려집니다.</li>
+        <li><strong>입고·검수 리드타임</strong> — 발주부터 센터 판매 가능 상태까지. 검수 반려가 한 번 나면 3~5일이 더 붙습니다.</li>
+        <li><strong>현재 센터 재고와 판매 가능 수량</strong> — 판매 중지·검수 중 수량은 팔 수 없습니다. 재입고 트리거는 판매 가능 수량으로 봅니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 4. 안 팔린 재고 ================= -->
+  <section class="section dark" id="dispose" aria-labelledby="dispose-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Slow stock</p>
+        <h2 id="dispose-title">25일이 지난 SKU, 세 갈래로만 결정합니다</h2>
+        <p>할인, 묶음, 반출. 미루는 것이 가장 비쌉니다.</p>
+      </div>
+
+      <div class="aeo">
+        회전이 25일을 넘긴 재고는 할인 판매, 묶음·기획전, 반출 가운데 하나로 결정합니다. 300개를 90일 더 두면 보관료가 162,000원 붙고 원가 1,350,000원이 계속 묶입니다. 판매가를 1,000원 내려 20일 만에 소진하면 매출은 300,000원 줄지만 보관료는 0원이고 원금이 즉시 돌아옵니다. 반출은 월 20개까지 무료이고 초과분은 개당 300원 수준의 반출비가 붙습니다.
+      </div>
+
+      <div class="table-wrap" style="background:transparent;border-color:rgba(255,255,255,.14)">
+        <table style="color:#dbe4ee">
+          <caption style="color:#93a2b5">표 4. 300개·0.004CBM 재고를 처리하는 세 가지 방법</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">방법</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">드는 돈</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">원금 회수</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">맞는 상황</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">할인 판매</th>
+              <td style="border-color:rgba(255,255,255,.1)">매출 300,000원 감소 (개당 1,000원 × 300개)</td>
+              <td style="border-color:rgba(255,255,255,.1)">20일 내 전액</td>
+              <td style="border-color:rgba(255,255,255,.1)">마진이 남고 수요가 살아 있을 때</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">묶음·기획전</th>
+              <td style="border-color:rgba(255,255,255,.1)">2개 묶음 할인, 광고비 소액</td>
+              <td style="border-color:rgba(255,255,255,.1)">30~40일</td>
+              <td style="border-color:rgba(255,255,255,.1)">단품보다 묶음 수요가 클 때</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">반출</th>
+              <td style="border-color:rgba(255,255,255,.1)">반출비 280개 × 300원 = 84,000원</td>
+              <td style="border-color:rgba(255,255,255,.1)">자체 판매·폐기 판단</td>
+              <td style="border-color:rgba(255,255,255,.1)">시즌 종료·단종·상품 변경</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff">방치</th>
+              <td style="border-color:rgba(255,255,255,.1)">90일 보관료 162,000원 + 원금 묶임</td>
+              <td style="border-color:rgba(255,255,255,.1)">없음</td>
+              <td style="border-color:rgba(255,255,255,.1)">어느 경우에도 권하지 않음</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note" style="color:#93a2b5">반출비는 월 20개까지 무료, 초과분 개당 300원 수준의 계산 기준값입니다. 실제 요율과 무료 한도는 프로모션에 따라 달라질 수 있습니다.</p>
+      </div>
+
+      <p style="margin-top:22px;color:#b9c6d6;font-size:.94rem">결정 기준은 하나입니다. <strong>앞으로 30일 안에 팔릴 가능성이 있는가.</strong> 없으면 반출하고, 있으면 할인해서라도 30일 안에 소진하십시오. 보관료는 결정을 미룬 값이고, 그 값은 매일 청구됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 5. 5분 점검 ================= -->
+  <section class="section" id="routine" aria-labelledby="routine-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Weekly routine</p>
+        <h2 id="routine-title">매주 월요일 5분, 보관료 0원을 지키는 점검</h2>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>입고일 기준 21일 지난 SKU 목록을 뽑는다</h3>
+          <p>30일이 아니라 21일을 기준으로 봅니다. 할인·기획전을 준비하는 데 7~10일이 걸리기 때문입니다.</p>
+          <span class="meta">2분</span>
+        </li>
+        <li>
+          <h3>잔여 수량과 일평균 판매량으로 남은 일수를 계산한다</h3>
+          <p>잔여 300개, 일 5개면 60일입니다. 이 SKU는 이미 30일을 넘겨 팔리게 됩니다.</p>
+          <span class="meta">1분</span>
+        </li>
+        <li>
+          <h3>할인 폭과 예상 소진일을 계산한다</h3>
+          <p>1,000원 인하로 일 판매가 10개로 늘면 30일 안에 소진됩니다. 보관료 72,000원을 아끼는 계산입니다.</p>
+          <span class="meta">1분</span>
+        </li>
+        <li>
+          <h3>남은 일수가 60일을 넘으면 반출을 검토한다</h3>
+          <p>60일을 넘기면 61~120일 구간 단가가 적용됩니다. 재판매 계획이 없으면 반출이 더 쌉니다.</p>
+          <span class="meta">30초</span>
+        </li>
+        <li>
+          <h3>다음 발주량을 다시 계산한다</h3>
+          <p>지난 28일 판매량으로 초도 공식을 다시 돌립니다. 발주는 감이 아니라 이 숫자로 합니다.</p>
+          <span class="meta">30초</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">보관료에 대해 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 로켓그로스 보관료는 언제부터 붙나요?</h3>
+          <p>입고 후 30일까지 무료이고 31일째부터 남은 재고 전부에 부피(CBM)와 보관 일수를 곱해 매일 붙습니다. 의류·신발·액세서리 일부는 45일까지 무료입니다. 무료 기간은 프로모션으로 운영되므로 입고 시점에 Wing 안내를 확인해야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 보관료는 어떻게 계산하나요?</h3>
+          <p>상품 1개의 부피(CBM)에 재고 수량을 곱해 총 부피를 구하고, 구간별 1CBM당 하루 단가를 곱합니다. 0.004CBM 상품 300개면 1.2CBM이고, 31~60일 구간 단가 2,000원이면 하루 2,400원, 한 달 72,000원입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 초도 입고는 몇 개가 적당한가요?</h3>
+          <p>일평균 판매량 × (무료 보관일수 − 입고·검수 리드타임) × 안전계수(0.8~1.0)로 잡습니다. 일 10개, 리드타임 4일, 안전계수 1.0이면 260개이고, 이 수량은 26일 안에 소진되어 보관료가 0원입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 안 팔리는 재고는 할인과 반출 중 무엇이 낫나요?</h3>
+          <p>남은 수량과 부피, 회수 가능한 원가로 판단합니다. 300개를 90일 더 보관하면 보관료가 16만 원대 붙고 원가 135만 원이 계속 묶입니다. 반출은 월 20개까지 무료이고 초과분은 개당 300원 수준이므로, 재판매 계획이 있으면 반출이 더 싼 경우가 많습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>발주·회전·반품·광고를 한 장의 계산표로 묶은 것이 실전 바이블입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 재고 회전과 보관료 계산을 포함해 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h3 id="ebook-title">실전 바이블 (39,000원)</h3>
+          <p>초도 발주량을 계산했다면, 다음은 재고 회전·반품·광고비까지 같은 표에서 판정하는 일입니다.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog-storage/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog-storage/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">재고를 줄였다면, 다음은 이 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 비교</a></h3>
+          <p class="small">물류비를 직접 내는 방식과 맡기는 방식, 손익분기 택배비 2,255원.</p>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3><a href="blog-return-loss-prevention.html">반품·파손 손실 줄이기</a></h3>
+          <p class="small">반품 1건에 붙는 네 가지 비용과 반품률 3%p를 낮추는 방법.</p>
+        </article>
+        <article class="card">
+          <span class="num">4</span>
+          <h3><a href="blog-keyword-seo-top10.html">상품명·검색어 키워드 SEO</a></h3>
+          <p class="small">회전을 올리는 가장 싼 방법은 노출입니다. 상품명·검색어 구조.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">발주 전에 30일 소진 여부부터 확인하십시오</h2>
+      <p>일평균 판매량과 리드타임만 넣으면 초도 입고량이 나옵니다. 그 수량이 30일을 넘기면 보관료가 시작됩니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog-storage/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog-storage/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog-storage/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 보관료 단가와 무료 기간은 2026년 11월 기준 계산 기준값을 정리한 것이며, 쿠팡 정책·프로모션에 따라 변경될 수 있습니다. 입고 전 Wing 최신 요율 안내와 대조하십시오.</li>
+        <li>실제 보관료는 카테고리·상품 부피·입고 시점 프로모션에 따라 달라지며, 일부 카테고리는 45일까지 무료입니다.</li>
+        <li>반출비·반입비 등 세부 요율은 화면 기준이며, 무료 한도는 프로모션으로 운영됩니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (4편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-return-loss-prevention.html">반품·파손 손실 줄이기</a></li>
+          <li><a href="blog-keyword-seo-top10.html">상품명·검색어 키워드 SEO</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-04. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

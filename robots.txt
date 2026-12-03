@@ -65,6 +65,11 @@ Allow: /guide-rocketgrowth-fees.html
 Allow: /guide-sourcing-checklist.html
 Allow: /guide-detail-page-ctr.html
 Allow: /guide-settlement-roas.html
+Allow: /blog.html
+Allow: /blog-rocketgrowth-vs-wing.html
+Allow: /blog-storage-fee-30days.html
+Allow: /blog-return-loss-prevention.html
+Allow: /blog-keyword-seo-top10.html
 
 # Sitemap
 Sitemap: https://ceo475.github.io/sitemap.xml

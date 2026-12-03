@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 상품명·검색어 태그·옵션 구조로 상위 노출 잡는 법</title>
+<meta name="description" content="쿠팡 상품명 80자 설계, 검색어 최대 20개(검색어당 20자 이내) 4바구니, 옵션명 구조로 검색 조합을 늘리는 법. 아이템위너를 가르는 가격·배송·재고·판매자점수 점검표와 2주 교체 루틴까지 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-keyword-seo-top10.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 상품명·검색어 태그·옵션 구조로 상위 노출 잡는 법">
+<meta property="og:description" content="상품명은 식별, 검색어는 조합, 옵션은 필터입니다. 검색어 20개를 4바구니로 나누고 아이템위너 조건을 2주마다 점검하는 방법.">
+<meta property="og:url" content="https://ceo475.github.io/blog-keyword-seo-top10.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 상품명·검색어 태그·옵션 구조로 상위 노출 잡는 법">
+<meta name="twitter:description" content="상품명은 식별, 검색어는 조합, 옵션은 필터입니다. 검색어 20개를 4바구니로 나누고 아이템위너 조건을 2주마다 점검하는 방법.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-keyword-seo-top10.html#post",
+      "headline": "쿠팡 상품명·검색어 태그·옵션 구조로 상위 노출 잡는 법",
+      "description": "쿠팡 상품명 80자 설계, 검색어 최대 20개(검색어당 20자 이내) 4바구니, 옵션명 구조로 검색 조합을 늘리는 법. 아이템위너를 가르는 가격·배송·재고·판매자점수 점검표와 2주 교체 루틴까지 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "articleSection": "키워드·상품 SEO",
+      "keywords": [
+        "쿠팡 상품명",
+        "쿠팡 검색어 태그",
+        "쿠팡 SEO",
+        "쿠팡 상위노출",
+        "쿠팡 옵션 설정",
+        "아이템위너"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-keyword-seo-top10.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 상품명 정책"
+        },
+        {
+          "@type": "Thing",
+          "name": "쿠팡 검색어"
+        },
+        {
+          "@type": "Thing",
+          "name": "쿠팡 옵션 구조"
+        },
+        {
+          "@type": "Thing",
+          "name": "아이템위너"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-keyword-seo-top10.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "키워드 SEO",
+          "item": "https://ceo475.github.io/blog-keyword-seo-top10.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-keyword-seo-top10.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡 상품명에 키워드를 많이 넣으면 노출에 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 상품명은 상품을 식별하는 칸이고, 키워드를 담는 칸은 검색어입니다. 상품명은 같은 단어 반복과 프로모션·배송 문구가 제한되고 쿠팡이 기준에 맞게 수정할 수 있습니다. 브랜드·상품 유형·핵심 속성·수량 순서로 80자 이내에 정리하고, 나머지 키워드는 검색어로 옮기는 편이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "검색어는 몇 개까지 넣을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "검색어는 최대 20개이고 검색어 1개당 20자 이내입니다. 카테고리와 상품명에 이미 들어간 단어는 자동으로 검색 조건에 포함되므로 중복 입력하지 말고, 별칭·상위 분류·소재·용도·상황 키워드로 채우는 편이 검색 조합을 늘립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상품명을 바꾸면 노출 순위가 떨어지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상품명 변경 자체가 순위를 깎는 것은 아니지만, 판매 실적과 검색 정확도가 함께 평가되므로 검증되지 않은 키워드로 한 번에 갈아엎는 방식은 위험합니다. 2주 단위로 한 번에 한 묶음씩 바꾸고 노출·클릭·판매를 같은 조건에서 비교해야 원인을 알 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아이템위너는 가격만 낮추면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 쿠팡은 판매가격과 단위당 가격, 배송비와 출고소요기간, 재고, 판매자 점수를 종합해 대표 상품 1개를 고릅니다. 최저가여도 품절이면 밀리고, 가격이 비슷하면 출고가 빠른 쪽이 유리합니다. 가중치는 공개되지 않으므로 항목별로 점검하는 수밖에 없습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="p4-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>키워드 SEO</span>
+      </nav>
+      <p class="hero-badge">블로그 4편 · 키워드·SEO</p>
+      <h1 id="p4-title">쿠팡 키워드 SEO<span class="accent">상품명·검색어·옵션으로 노출 잡기</span></h1>
+      <p class="lead">상품명은 상품을 식별하는 칸이고, 검색어는 조합을 늘리는 칸입니다. 검색어 20개를 4바구니로 나누고, 옵션과 아이템위너 조건까지 2주 단위로 점검하는 순서를 정리했습니다.</p>
+
+      <div class="answer-block">
+        <p><strong>쿠팡 검색은 카테고리·상품명·옵션·검색어</strong> 네 재료의 단어 조합으로 이뤄집니다.<br>
+        상품명은 80자 이내로 식별 정보만, 검색어는 최대 20개(1개당 20자 이내)를 4바구니로 채웁니다.<br>
+        대표 자리는 아이템위너가 정하고, 가격·배송·재고·판매자 점수가 함께 평가됩니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog-seo/calc">🧮 가격 하한선 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog-seo/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026년 12월 4일 업데이트 · 읽는 시간 약 12분 · 정책은 2026년 11월 확인 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 검색 구조 ================= -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How search works</p>
+        <h2 id="how-title">쿠팡 검색은 네 재료의 단어 조합입니다</h2>
+        <p>상품명 하나로 순위가 정해지지 않습니다. 어디에 어떤 단어를 넣는지가 조합의 수를 바꿉니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡은 카테고리, 상품명, 구매옵션, 검색어 정보에 속한 단어를 조합해 검색 결과를 보여줍니다. 예를 들어 카테고리가 ‘패딩’, 상품명이 ‘나이키 하이넥 장식 SW1203’이면 나이키 패딩·하이넥 패딩·나이키 하이넥 패딩 같은 조합으로 잡힙니다. 여기에 검색어 ‘가을 점퍼’를 넣으면 나이키 가을·가을 패딩 같은 조합이 더해집니다. 그래서 상품명에는 식별 정보를, 검색어에는 상품명에 없는 단어를 넣어야 조합이 늘어납니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 검색 재료별 역할과 넣을 단어</caption>
+          <thead>
+            <tr>
+              <th scope="col">재료</th>
+              <th scope="col">역할</th>
+              <th scope="col">넣을 단어</th>
+              <th scope="col">넣지 말 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">카테고리</th>
+              <td>상품이 속한 분류. 검색 조건에 자동 포함</td>
+              <td>실제 상품과 가장 가까운 최하위 카테고리</td>
+              <td>수요가 커 보이는 상위 카테고리로 오등록</td>
+            </tr>
+            <tr>
+              <th scope="row">상품명</th>
+              <td>상품 식별 + 기본 키워드</td>
+              <td>브랜드·상품 유형·핵심 속성·수량</td>
+              <td>프로모션·배송 문구, 상점명, 같은 단어 반복</td>
+            </tr>
+            <tr>
+              <th scope="row">구매옵션</th>
+              <td>색상·사이즈 필터와 옵션별 상품명</td>
+              <td>색상, 사이즈, 수량, 세트 구성</td>
+              <td>실제로 없는 옵션, 의미 없는 숫자 나열</td>
+            </tr>
+            <tr>
+              <th scope="row">검색어</th>
+              <td>상품명에 없는 단어로 조합 확장</td>
+              <td>별칭·상위 분류·소재·용도·상황</td>
+              <td>상품명과 중복되는 단어, 타 브랜드명</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">검색 조합 원리는 쿠팡 판매자 도움말의 설명을 정리한 것입니다. 노출 순위는 여기에 판매 실적·고객 선호도·상품 경쟁력이 함께 반영됩니다.</p>
+      </div>
+
+      <p><strong>가장 흔한 손실은 검색어를 비워 두는 것</strong>입니다. 상품명만 다듬고 검색어를 3~4개만 넣으면, 조합이 그만큼 줄어듭니다. 쿠팡 정보센터는 검색어를 15개 이상 설정한 상품이 그렇지 않은 상품보다 검색 결과 노출이 1.8배 높았다는 자체 수치를 안내하고 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 상품명 ================= -->
+  <section class="section mint" id="name" aria-labelledby="name-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Product name</p>
+        <h2 id="name-title">상품명은 5블록, 80자 이내로 끝냅니다</h2>
+        <p>키워드를 쌓는 칸이 아닙니다. 쌓을수록 정책에 걸리고, 잘리는 앞부분만 고객이 봅니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡 상품명 표준 구조는 브랜드 → 상품 유형 → 핵심 특징·속성 → 사이즈·색상·수량 순서입니다. 쿠팡은 모바일 가독성을 위해 공백 포함 80자 이하를 권장하며, 같은 단어의 과도한 반복, 프로모션·배송 문구, 타 플랫폼명, 판매자 상점명, 금지 특수문자는 제한됩니다. 정책을 위반한 상품명은 쿠팡이 수정하거나 노출을 중지할 수 있으므로, 상품명에는 식별 정보만 남기고 나머지 키워드는 검색어로 옮기는 편이 안전합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 상품명 5블록 구조와 예시</caption>
+          <thead>
+            <tr>
+              <th scope="col">순서</th>
+              <th scope="col">블록</th>
+              <th scope="col">예시</th>
+              <th scope="col">주의</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1</th>
+              <td>브랜드</td>
+              <td>공식 브랜드명, 없으면 ‘비브랜드’</td>
+              <td>상점명·판매자명은 브랜드 자리에 못 씀</td>
+            </tr>
+            <tr>
+              <th scope="row">2</th>
+              <td>상품 유형</td>
+              <td>수납장, 텀블러, 런닝화</td>
+              <td>고객이 검색하는 일반 명칭</td>
+            </tr>
+            <tr>
+              <th scope="row">3</th>
+              <td>핵심 속성</td>
+              <td>3단, 스테인리스, 방수</td>
+              <td>실제 성능과 일치해야 함</td>
+            </tr>
+            <tr>
+              <th scope="row">4</th>
+              <td>사이즈·색상·수량</td>
+              <td>화이트, 40cm, 2개입</td>
+              <td>숫자와 단위(cm·ml·g)로 표기</td>
+            </tr>
+            <tr>
+              <th scope="row">5</th>
+              <td>모델·시리즈 (있으면)</td>
+              <td>SW1203, 프로 2세대</td>
+              <td>공식 명칭만</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">80자 권장은 쿠팡 상품명 정책의 권고 사항입니다. 입력 상한은 정책·화면에 따라 다르게 안내되므로 등록 화면의 안내를 함께 확인하십시오.</p>
+      </div>
+
+      <h3>같은 상품의 두 가지 상품명</h3>
+      <div class="grid grid-2" style="align-items:start">
+        <div class="calc">
+          <div class="calc-head">정리 전 (94자)<span>프로모션·중복·옵션 나열이 섞인 상품명</span></div>
+          <dl>
+            <div class="row"><dt>상품명</dt><dd style="white-space:normal;text-align:right">[내상점] 무료배송 수납장 3단 서랍장 수납장 화이트 40cm 50cm 특가</dd></div>
+            <div class="row"><dt>문제</dt><dd style="white-space:normal;text-align:right">상점명·프로모션 문구·단어 반복·옵션 나열</dd></div>
+            <div class="row total"><dt>조치</dt><dd style="white-space:normal;text-align:right">식별 정보만 남기고 검색어로 이동</dd></div>
+          </dl>
+        </div>
+        <div class="calc">
+          <div class="calc-head">정리 후 (24자)<span>브랜드 → 유형 → 속성 → 사이즈</span></div>
+          <dl>
+            <div class="row"><dt>상품명</dt><dd style="white-space:normal;text-align:right">비브랜드 3단 서랍 수납장 화이트 40cm</dd></div>
+            <div class="row"><dt>옮긴 단어</dt><dd style="white-space:normal;text-align:right">수납장 정리함, 플라스틱 서랍장, 원룸 수납</dd></div>
+            <div class="row total"><dt>효과</dt><dd style="white-space:normal;text-align:right">정책 위험 0, 모바일 가독성 확보</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="table-note">상품명에서 뺀 단어를 전부 검색어로 옮기면 안 됩니다. 상점명·프로모션·배송 문구는 검색어에서도 제한되므로 버리고, 상품과 직접 관련된 단어만 옮깁니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 검색어 20개 ================= -->
+  <section class="section" id="tags" aria-labelledby="tags-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Search tags</p>
+        <h2 id="tags-title">검색어 20개를 4바구니로 채웁니다</h2>
+        <p>검색어 1개당 20자 이내, 최대 20개. 상품명에 이미 있는 단어는 넣지 않습니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡 검색어는 최대 20개이고 검색어 1개당 20자 이내로 입력합니다. 카테고리와 상품명에 포함된 단어는 자동으로 검색 조건에 포함되므로 중복 입력할 필요가 없습니다. 20개는 ① 대표 키워드 5개 ② 상위 분류·동의어 5개 ③ 소재·속성 5개 ④ 용도·상황 5개로 나눠 채우면 조합이 넓어집니다. 타 브랜드명이나 상품과 무관한 단어는 검색 제한 대상이므로 넣지 않습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 검색어 20개 4바구니 배분 예시 (3단 수납장 기준)</caption>
+          <thead>
+            <tr>
+              <th scope="col">바구니</th>
+              <th scope="col">개수</th>
+              <th scope="col">예시</th>
+              <th scope="col">목적</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">① 대표 키워드</th>
+              <td class="num">5</td>
+              <td>수납장, 서랍장, 수납정리함, 다용도수납장, 3단서랍</td>
+              <td>상품 유형의 기본 검색</td>
+            </tr>
+            <tr>
+              <th scope="row">② 상위 분류·동의어</th>
+              <td class="num">5</td>
+              <td>거실수납, 원룸가구, 정리함, 플라스틱서랍장, 서랍정리</td>
+              <td>다르게 부르는 고객 잡기</td>
+            </tr>
+            <tr>
+              <th scope="row">③ 소재·속성</th>
+              <td class="num">5</td>
+              <td>ABS수납장, 화이트서랍장, 슬림수납장, 40cm수납장, 이동식서랍</td>
+              <td>속성으로 좁힌 검색</td>
+            </tr>
+            <tr>
+              <th scope="row">④ 용도·상황</th>
+              <td class="num">5</td>
+              <td>원룸수납장, 화장품수납, 사무실서랍, 주방정리, 아이방수납</td>
+              <td>구매 상황 키워드</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">예시는 구조를 보여 주기 위한 것입니다. 실제 검색어는 내 상품의 카테고리·속성과 판매 화면의 연관 검색어를 보고 채우십시오. 20자·20개 제한은 쿠팡 상품등록 안내 기준입니다.</p>
+      </div>
+
+      <h3>검색어에서 버려야 하는 네 갈래</h3>
+      <ul class="checklist">
+        <li><strong>타 브랜드명</strong> — 다른 브랜드를 붙이면 검색 제한 대상입니다. 내 상품에 없는 브랜드는 넣지 않습니다.</li>
+        <li><strong>상품과 무관한 인기 키워드</strong> — 시즌·유행어를 억지로 붙이면 검색 정확도가 떨어지고 노출이 막힐 수 있습니다.</li>
+        <li><strong>배송·프로모션 문구</strong> — 무료배송·당일출고·특가는 상품명과 검색어 모두에서 제한됩니다.</li>
+        <li><strong>상품명 중복 단어</strong> — 이미 자동 포함됩니다. 같은 단어를 순서만 바꿔 20개를 채우는 것은 조합을 늘리지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 4. 옵션·필터 ================= -->
+  <section class="section dark" id="option" aria-labelledby="option-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Options</p>
+        <h2 id="option-title">옵션은 검색 필터이자 단위당 가격입니다</h2>
+        <p>옵션명이 곧 검색어이고, 옵션 구성이 곧 단위당 가격입니다. 둘 다 노출에 영향을 줍니다.</p>
+      </div>
+
+      <div class="aeo">
+        구매옵션은 검색 재료 중 하나이면서 검색 필터로도 쓰입니다. 옵션명에 색상·사이즈·수량을 명확히 적으면 필터 노출과 옵션 오인 반품이 함께 줄어듭니다. 또 아이템위너는 판매가만이 아니라 단위당 가격을 함께 보므로, 2개입·3개입 같은 묶음 옵션은 단위당 가격이 높아지면 그 옵션만 노출이 제한될 수 있습니다. 옵션을 늘리기 전에 단위당 가격을 계산해야 합니다.
+      </div>
+
+      <div class="table-wrap" style="background:transparent;border-color:rgba(255,255,255,.14)">
+        <table style="color:#dbe4ee">
+          <caption style="color:#93a2b5">표 4. 옵션 설계 점검표</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">항목</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">좋은 예</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">피할 예</th>
+              <th scope="col" style="background:rgba(255,255,255,.08);color:#fff">이유</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">옵션명</th>
+              <td style="border-color:rgba(255,255,255,.1)">화이트 40cm 1개</td>
+              <td style="border-color:rgba(255,255,255,.1)">A형, 옵션1</td>
+              <td style="border-color:rgba(255,255,255,.1)">검색·필터에 단어가 안 잡힘</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">수량 구성</th>
+              <td style="border-color:rgba(255,255,255,.1)">1개 / 2개입 / 4개입</td>
+              <td style="border-color:rgba(255,255,255,.1)">1+1, 3+2 (규칙 없음)</td>
+              <td style="border-color:rgba(255,255,255,.1)">단위당 가격 비교가 어려움</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff;border-color:rgba(255,255,255,.1)">사이즈</th>
+              <td style="border-color:rgba(255,255,255,.1)">S(90cm) / M(100cm)</td>
+              <td style="border-color:rgba(255,255,255,.1)">프리사이즈</td>
+              <td style="border-color:rgba(255,255,255,.1)">실측을 알 수 없어 반품</td>
+            </tr>
+            <tr>
+              <th scope="row" style="color:#fff">옵션 수</th>
+              <td style="border-color:rgba(255,255,255,.1)">판매되는 조합만</td>
+              <td style="border-color:rgba(255,255,255,.1)">재고 없는 조합 대량 생성</td>
+              <td style="border-color:rgba(255,255,255,.1)">품절 옵션이 노출을 끌어내림</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note" style="color:#93a2b5">단위당 가격 기준과 옵션별 노출 제한은 쿠팡 안내를 정리한 것이며, 실제 적용은 카테고리·옵션 구성에 따라 달라질 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. 아이템위너 ================= -->
+  <section class="section" id="winner" aria-labelledby="winner-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Item winner</p>
+        <h2 id="winner-title">대표 자리는 결국 아이템위너가 정합니다</h2>
+        <p>같은 상품이 여럿이면 1개만 보입니다. 내 상품이 그 1개가 되려면 무엇을 봐야 하는지.</p>
+      </div>
+
+      <div class="aeo">
+        아이템위너는 같은 상품을 여러 판매자가 팔 때 가격과 단위당 가격, 배송비와 출고소요기간, 재고, 판매자 점수를 종합해 1개 상품만 대표로 노출하는 제도입니다. 최저가만으로 정해지지 않고, 항목별 가중치는 공개되지 않습니다. 재고가 있는 상품은 품절 상품보다 우선하고, 가격과 배송비가 비슷하면 출고소요기간이 짧은 쪽이 유리합니다. 같은 상품을 여러 배송 방식으로 등록해도 대표는 1개입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. 노출 요소별 점검 항목과 확인 위치</caption>
+          <thead>
+            <tr>
+              <th scope="col">요소</th>
+              <th scope="col">점검할 것</th>
+              <th scope="col">확인 위치</th>
+              <th scope="col">주기</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">검색 정확도</th>
+              <td>상품명·검색어·카테고리가 실제 상품과 일치하는가</td>
+              <td>Wing 상품 수정, 검색 미리보기</td>
+              <td>월 1회</td>
+            </tr>
+            <tr>
+              <th scope="row">가격·단위당 가격</th>
+              <td>마진 하한선 위에서 경쟁사 가격대에 있는가</td>
+              <td>Wing 가격관리, 아이템위너가 아닌 상품</td>
+              <td>주 1회</td>
+            </tr>
+            <tr>
+              <th scope="row">배송·출고소요기간</th>
+              <td>등록한 출고일과 실제 출고가 일치하는가</td>
+              <td>Wing 배송 설정, 출고 기록</td>
+              <td>주 1회</td>
+            </tr>
+            <tr>
+              <th scope="row">재고</th>
+              <td>품절임박·품절 상품이 없는가</td>
+              <td>Wing 재고 현황</td>
+              <td>주 2회</td>
+            </tr>
+            <tr>
+              <th scope="row">판매자 점수</th>
+              <td>정시출고·정시배송·주문이행·24시간 답변</td>
+              <td>Wing 판매자 정보 &gt; 판매자 점수</td>
+              <td>월 1회</td>
+            </tr>
+            <tr>
+              <th scope="row">판매 실적·고객 선호도</th>
+              <td>최근 28일 판매량, 상품평·반품률</td>
+              <td>Wing 판매 분석, 상품평</td>
+              <td>월 1회</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">쿠팡이 공개한 반영 요소를 정리한 표입니다. 가중치와 산식은 공개되지 않으며 특정 순위를 보장하지 않습니다. 순위를 약속하는 대행·작업은 신뢰하지 마십시오.</p>
+      </div>
+
+      <p style="margin-top:20px"><strong>가격을 내릴 때는 하한선부터 정하십시오.</strong> 판매가 15,000원·원가 4,500원·수수료 10.8%·극소형 기준 광고 전 순마진은 6,463원입니다. 1,000원을 내리면 순마진은 5,463원이 되고, 같은 이익을 내려면 판매량을 18% 더 팔아야 합니다. <a href="calc.html" data-goatcounter-click="blog-seo/calc">무료 계산기</a>로 내 가격의 하한선을 먼저 확인하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 6. 2주 루틴 ================= -->
+  <section class="section mint" id="routine" aria-labelledby="routine-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">2-week loop</p>
+        <h2 id="routine-title">2주 단위로 한 묶음씩 바꾸는 5단계</h2>
+        <p>한 번에 다 바꾸면 무엇이 효과였는지 알 수 없습니다. 비교 가능한 상태를 만드는 것이 먼저입니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>연관 검색어와 경쟁 상품 상품명을 30개 모은다</h3>
+          <p>내 상품이 3페이지 안에 뜨는 검색어의 연관 검색어, 상위 상품 10개의 상품명에서 반복되는 단어를 적습니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>카테고리가 맞는지 확인한다</h3>
+          <p>카테고리는 검색 조건에 자동 포함됩니다. 오등록은 노출과 정책 리스크를 동시에 만듭니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>상품명을 5블록 80자로 정리한다</h3>
+          <p>브랜드·유형·속성·사이즈·모델. 프로모션·배송 문구와 상점명은 뺍니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>검색어 20개를 4바구니로 채운다</h3>
+          <p>대표 5·상위 분류 5·소재·속성 5·용도·상황 5. 상품명 중복 단어는 제외합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>2주 뒤 노출·클릭·판매를 같은 조건에서 비교한다</h3>
+          <p>가격·광고를 바꾸지 않은 채 검색 유입과 판매를 봅니다. 성과가 나쁜 바구니만 다음 2주에 교체합니다.</p>
+          <span class="meta">2주</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">상품명·검색어·노출에 대해 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡 상품명에 키워드를 많이 넣으면 노출에 유리한가요?</h3>
+          <p>아닙니다. 상품명은 상품을 식별하는 칸이고, 키워드를 담는 칸은 검색어입니다. 상품명은 같은 단어 반복과 프로모션·배송 문구가 제한되고 쿠팡이 기준에 맞게 수정할 수 있습니다. 브랜드·상품 유형·핵심 속성·수량 순서로 80자 이내에 정리하고, 나머지 키워드는 검색어로 옮기는 편이 안전합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 검색어는 몇 개까지 넣을 수 있나요?</h3>
+          <p>검색어는 최대 20개이고 검색어 1개당 20자 이내입니다. 카테고리와 상품명에 이미 들어간 단어는 자동으로 검색 조건에 포함되므로 중복 입력하지 말고, 별칭·상위 분류·소재·용도·상황 키워드로 채우는 편이 검색 조합을 늘립니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 상품명을 바꾸면 노출 순위가 떨어지나요?</h3>
+          <p>상품명 변경 자체가 순위를 깎는 것은 아니지만, 판매 실적과 검색 정확도가 함께 평가되므로 검증되지 않은 키워드로 한 번에 갈아엎는 방식은 위험합니다. 2주 단위로 한 번에 한 묶음씩 바꾸고 노출·클릭·판매를 같은 조건에서 비교해야 원인을 알 수 있습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 아이템위너는 가격만 낮추면 되나요?</h3>
+          <p>아닙니다. 쿠팡은 판매가격과 단위당 가격, 배송비와 출고소요기간, 재고, 판매자 점수를 종합해 대표 상품 1개를 고릅니다. 최저가여도 품절이면 밀리고, 가격이 비슷하면 출고가 빠른 쪽이 유리합니다. 가중치는 공개되지 않으므로 항목별로 점검하는 수밖에 없습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>상품명·검색어·옵션을 프롬프트로 뽑는 절차가 3종 시리즈에 있습니다.</p>
+          <p class="big">3편 상품등록<br>프롬프트 10종 + 소명서 3종</p>
+          <p>『피클 AI 상품등록·리스크 방어 자동화』 29,000원. SEO 상품명 공식과 검색 태그 20개 4바구니, 등록 전 12항목 체크리스트가 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_listing_ebook.webp">
+            <img src="assets/cover_listing_ebook.png" width="1200" height="1200" alt="피클 AI 상품등록·리스크 방어 자동화 전자책 표지 — PDF 43쪽, 프롬프트 10종, 소명서 3종" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h3 id="ebook-title">3편 상품등록·리스크 (29,000원)</h3>
+          <p>상품명 공식과 검색 태그 20개, 등록 전 12항목 체크리스트를 그대로 쓰고 싶다면 이 편이 가장 짧습니다.</p>
+          <ul>
+            <li>PDF 43쪽 + 복붙 프롬프트 10종</li>
+            <li>KC·식약처·지재권 소명서 템플릿 3종</li>
+            <li>검색 태그 20개 4바구니 · 30초 체크리스트 4종</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/vSzia" data-goatcounter-click="blog-seo/vszia" rel="noopener">3편 29,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog-seo/hqby" rel="noopener">실전 바이블 39,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">노출을 잡았다면, 다음은 이 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 비교</a></h3>
+          <p class="small">배송 속도가 노출 경쟁의 재료가 되는 구조와 손익분기 택배비.</p>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></h3>
+          <p class="small">판매가 늘면 재고 회전도 같이 설계해야 합니다.</p>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3><a href="blog-return-loss-prevention.html">반품·파손 손실 줄이기</a></h3>
+          <p class="small">옵션명을 명확히 하면 옵션 오인 반품이 줄어듭니다.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">가격을 내리기 전에 하한선부터 확인하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈만 넣으면 부가세 ×1.1을 반영한 순마진과 손익분기 ROAS가 나옵니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog-seo/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog-seo/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog-seo/odkcy" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 상품명·검색어 정책과 노출 요소는 2026년 11월 확인 기준을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 등록 전 Wing 최신 상품명·검색어 정책과 요율표를 대조하십시오.</li>
+        <li>검색 조합 원리와 아이템위너 평가 항목은 쿠팡 판매자 안내를 정리한 것이며, 항목별 가중치·산식은 공개되지 않습니다.</li>
+        <li>이 페이지는 특정 순위나 노출을 보장하지 않으며, 순위를 약속하는 대행·작업은 권하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (4편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-return-loss-prevention.html">반품·파손 손실 줄이기</a></li>
+          <li><a href="blog-keyword-seo-top10.html">상품명·검색어 키워드 SEO</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-04. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/odkCY" data-goatcounter-click="blog/odkcy" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>
