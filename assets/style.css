@@ -732,6 +732,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .free-strip a:hover { text-decoration: underline; }
 .free-strip b { font-weight: 700; }
 @media (max-width: 560px) { .free-strip { font-size: .8rem; padding: 9px 14px; } }
+@media (max-width: 480px) {
+  .free-strip .strip-detail { display: none; }
+  .free-strip { font-size: .82rem; }
+}
 
 /* ---------- 면책 ---------- */
 .disclaimer {
