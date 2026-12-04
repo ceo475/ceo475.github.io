@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>간이과세 vs 일반과세 — 쿠팡 셀러 선택 기준과 손익분기</title>
+<meta name="description" content="간이과세와 일반과세는 세율이 아니라 계산 방식이 다릅니다. 연매출 1억·원가율 70% 예시로 부가세 부담을 계산하면 일반 273만 원, 간이 150만 원이지만 마진율이 16.5%를 넘으면 순서가 뒤집힙니다. 판단 기준 세 가지와 전환 절차를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-vat-simplified-vs-general.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="간이과세 vs 일반과세 — 쿠팡 셀러 선택 기준과 손익분기">
+<meta property="og:description" content="부가세 부담은 마진율 16.5%에서 역전됩니다. 매출 1억 예시로 간이·일반을 같은 표에 놓고, 쿠팡 정산 구조의 함정과 전환 절차.">
+<meta property="og:url" content="https://ceo475.github.io/blog-vat-simplified-vs-general.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="간이과세 vs 일반과세 — 쿠팡 셀러 선택 기준과 손익분기">
+<meta name="twitter:description" content="부가세 부담은 마진율 16.5%에서 역전됩니다. 매출 1억 예시로 간이·일반을 같은 표에 놓고, 쿠팡 정산 구조의 함정과 전환 절차.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-vat-simplified-vs-general.html#post",
+      "headline": "간이과세 vs 일반과세 — 쿠팡 셀러 선택 기준과 손익분기",
+      "description": "간이과세와 일반과세는 세율이 아니라 계산 방식이 다릅니다. 연매출 1억·원가율 70% 예시로 부가세 부담을 계산하면 일반 273만 원, 간이 150만 원이지만 마진율이 16.5%를 넘으면 순서가 뒤집힙니다. 판단 기준 세 가지와 전환 절차를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "articleSection": "수수료·정산·세무",
+      "keywords": [
+        "쿠팡 간이과세",
+        "간이과세 일반과세 차이",
+        "부가세 부가율",
+        "쿠팡 셀러 세금",
+        "과세유형 전환",
+        "부가세 신고"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-vat-simplified-vs-general.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "간이과세자"
+        },
+        {
+          "@type": "Thing",
+          "name": "일반과세자"
+        },
+        {
+          "@type": "Thing",
+          "name": "부가가치세"
+        },
+        {
+          "@type": "Thing",
+          "name": "과세유형 전환"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-vat-simplified-vs-general.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "간이과세 vs 일반과세",
+          "item": "https://ceo475.github.io/blog-vat-simplified-vs-general.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-vat-simplified-vs-general.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연매출이 1억 원이면 간이과세인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "직전 연도 매출이 1억 400만 원 미만이면 간이과세자에 해당하지만, 세금이 유리한지는 별개입니다. 마진율이 16.5%보다 낮으면 일반과세가 현금을 더 남깁니다. 기준 매출과 부가율은 세법 개정으로 바뀌므로, 해당 연도 국세청 안내와 세무사 확인을 받으십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자인데 쿠팡이 세금계산서를 요구하면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "발급 의무가 없는 규모라도 거래처 요구에 따라 발급해야 하는 경우가 있고, 발급하면 매출세액이 늘어 불리해질 수 있습니다. 계약·정산 조건을 먼저 확인하고, 발급 필요성이 크면 일반과세 전환과 함께 비교하십시오. 이 판단은 세무사 확인이 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "마진율은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매가에서 원가·판매수수료(부가세 포함)·물류비·반품 충당을 뺀 금액을 판매가로 나눈 값입니다. 판매가 15,000원 상품의 건당 순마진이 6,463원이면 마진율은 43.1%로, 간이과세가 유리한 구간에 들어갑니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "일반과세로 바꾸면 세금이 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매입세액 공제와 환급이 늘어나는 대신 신고가 복잡해지고 세금계산서 발급 의무가 생깁니다. 매입 증빙이 충분하고 마진율이 낮다면 유리하지만, 증빙이 부족하면 오히려 부담이 커집니다. 두 시나리오를 실제 수치로 계산한 뒤 결정하십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b29-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>간이과세 vs 일반과세</span>
+      </nav>
+      <p class="hero-badge">블로그 29편 · 간이과세 vs 일반과세</p>
+      <h1 id="b29-title">간이과세 vs 일반과세<span class="accent">마진율 16.5%가 갈림길</span></h1>
+      <p class="lead">‘간이과세가 세금이 적다’는 말은 마진율에 따라 틀립니다. 같은 매출 1억에서도 남는 현금이 59만 원 달라집니다.</p>
+
+      <div class="answer-block">
+        <p><strong>간이과세는 매출의 부가율로, 일반과세는 마진에 10%로 부가세를 냅니다.</strong><br>
+        마진율 16.5%가 손익분기이고, 그보다 낮으면 일반과세가 현금이 더 남습니다.<br>
+        연매출 1억·원가율 70% 예시에서는 간이과세가 59만 원 유리했습니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog29/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog29/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-05 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 두 제도의 차이는 세율이 아니라 계산 방식입니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Different math</p>
+        <h2 id="s1-title">두 제도의 차이는 세율이 아니라 계산 방식입니다</h2>
+        <p>간이는 매출에 부가율을 곱하고, 일반은 마진에 10%를 붙여 매입세액을 뺍니다.</p>
+      </div>
+
+      <div class="aeo">
+        간이과세자는 매출액에 업종별 부가가치율을 곱한 금액의 10%를 부가세로 냅니다. 도소매·통신판매 업종의 부가가치율은 15% 수준이므로, 연매출 1억 원이면 1억 × 15% × 10% = 150만 원입니다. 일반과세자는 매출세액(매출의 10%)에서 매입세액을 빼고 남은 금액을 냅니다. 매입이 많을수록 납부액이 줄고, 환급도 받을 수 있습니다. 간이과세자는 매입세액을 전액 공제받지 못하므로 사입 규모가 큰 셀러에게 불리하고, 신고 횟수는 연 1회로 줄어듭니다. 두 제도는 ‘세율’이 아니라 ‘계산 대상’이 다르기 때문에, 매출과 원가 구조를 넣어야 어느 쪽이 유리한지 알 수 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 간이과세자와 일반과세자 비교 (2026년 11월 기준 · 세법 개정 확인 필요)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">간이과세자</th>
+              <th scope="col">일반과세자</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">과세 대상</th>
+              <td>직전 연도 매출 1억 400만 원 미만</td>
+              <td>그 이상 또는 선택</td>
+            </tr>
+            <tr>
+              <th scope="row">계산 방식</th>
+              <td>매출 × 업종 부가율 × 10%</td>
+              <td>매출세액 − 매입세액</td>
+            </tr>
+            <tr>
+              <th scope="row">부가율(도소매)</th>
+              <td>15% 수준</td>
+              <td>해당 없음(실제 마진 과세)</td>
+            </tr>
+            <tr>
+              <th scope="row">매입세액 공제</th>
+              <td>제한적(일부 업종·비율)</td>
+              <td>전액 공제·환급</td>
+            </tr>
+            <tr>
+              <th scope="row">세금계산서</th>
+              <td>발급 의무 없음(일정 규모 이상 제외)</td>
+              <td>발급 의무</td>
+            </tr>
+            <tr>
+              <th scope="row">신고 횟수</th>
+              <td>연 1회(1월)</td>
+              <td>연 2회(1월·7월)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">부가율·기준 매출은 국세청 고시와 세법 개정에 따라 달라집니다. 신고 전 최신 안내와 세무사 확인을 받으십시오.</p>
+      </div>
+
+      <p>실무에서 자주 나오는 오해는 ‘간이과세가 무조건 싸다’입니다. 간이는 매출 전체에 부가율을 곱하므로, 마진이 두꺼운 상품일수록 일반과세보다 많이 낼 수 있습니다. 반대로 마진이 얇고 매입이 큰 구조에서는 일반과세의 매입세액 공제가 유리합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 손익분기 마진율은 16.5%입니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Break-even</p>
+        <h2 id="s2-title">손익분기 마진율은 16.5%입니다</h2>
+        <p>매출 1억 원을 네 가지 마진율로 넣으면 어느 쪽이 유리한지 바로 보입니다.</p>
+      </div>
+
+      <div class="aeo">
+        부가세 포함 매출 1억 원을 기준으로 계산하면 갈림길이 보입니다. 일반과세자는 매출세액 909만 원에서 매입세액을 빼고, 간이과세자는 1억 원의 15%에 10%를 곱한 150만 원을 냅니다. 마진율이 10%일 때 일반과세는 91만 원, 간이는 150만 원으로 일반과세가 59만 원 유리합니다. 마진율 16.5%에서 두 제도는 150만 원으로 같아지고, 그 위로는 간이과세가 유리해집니다. 마진율 35%면 일반 318만 원, 간이 150만 원으로 차이가 168만 원입니다. 즉 판매가 대비 마진율이 16.5%보다 낮으면 일반과세, 높으면 간이과세가 현금을 더 남깁니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 매출 1억 원·마진율별 부가세와 남는 현금 (예시 계산)</caption>
+          <thead>
+            <tr>
+              <th scope="col">마진율</th>
+              <th scope="col">일반과세 납부</th>
+              <th scope="col">간이과세 납부</th>
+              <th scope="col">유리한 쪽</th>
+              <th scope="col">차액</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">10%</th>
+              <td>91만 원</td>
+              <td>150만 원</td>
+              <td>일반과세</td>
+              <td>59만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">16.5%</th>
+              <td>150만 원</td>
+              <td>150만 원</td>
+              <td>같음</td>
+              <td>0원</td>
+            </tr>
+            <tr>
+              <th scope="row">25%</th>
+              <td>227만 원</td>
+              <td>150만 원</td>
+              <td>간이과세</td>
+              <td>77만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">35%</th>
+              <td>318만 원</td>
+              <td>150만 원</td>
+              <td>간이과세</td>
+              <td>168만 원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">매출은 부가세 포함 1억 원, 매입은 부가세 포함으로 가정했습니다. 간이과세자는 매입 부가세를 공제받지 못하는 대신 매출 부가율로 계산합니다. 실제 부담은 업종 부가율·매입 구성에 따라 달라집니다.</p>
+      </div>
+
+      <p>이 표가 유용한 이유는 ‘세율’이 아니라 ‘내 마진율’로 판단할 수 있기 때문입니다. 쿠팡 셀러의 마진율은 보통 판매가에서 원가·수수료·물류비를 뺀 값이므로, <a href="calc.html">계산기</a>로 건당 마진을 구한 뒤 판매가로 나누면 됩니다. 마진율이 12%라면 일반과세, 25%라면 간이과세 쪽에 서게 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 쿠팡 정산 구조에서 생기는 네 가지 함정 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Coupang traps</p>
+        <h2 id="s3-title">쿠팡 정산 구조에서 생기는 네 가지 함정</h2>
+        <p>계산이 맞아도 거래 구조 때문에 불리해지는 지점이 있습니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡 셀러가 과세유형을 고를 때 걸리는 함정은 네 가지입니다. 첫째, 쿠팡이 정산 과정에서 세금계산서를 요구할 수 있어 간이과세자도 발급해야 하는 경우가 생깁니다. 둘째, 판매가에 부가세가 포함되어 있어 매출을 부가세 포함으로 잡아야 계산이 맞습니다. 셋째, 매입 증빙이 없으면 일반과세의 매입세액 공제를 받을 수 없어 간이과세보다 불리해질 수 있습니다. 넷째, 재고가 많거나 설비 투자가 큰 해에는 일반과세의 환급이 유리합니다. 그래서 과세유형은 세금 계산만이 아니라 매입 증빙 수집 능력과 거래처 요구를 함께 보고 정해야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 과세유형 선택 전에 확인할 함정과 대응</caption>
+          <thead>
+            <tr>
+              <th scope="col">함정</th>
+              <th scope="col">확인할 것</th>
+              <th scope="col">대응</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">세금계산서 요구</th>
+              <td>정산·계약 조건</td>
+              <td>발급 가능 여부를 세무사와 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">부가세 포함 매출</th>
+              <td>정산서 공급가액·부가세 구분</td>
+              <td>매출을 부가세 포함으로 계산</td>
+            </tr>
+            <tr>
+              <th scope="row">매입 증빙 부족</th>
+              <td>사입처 세금계산서 발급 여부</td>
+              <td>발급처로 교체 또는 일반과세 재검토</td>
+            </tr>
+            <tr>
+              <th scope="row">재고·설비 환급</th>
+              <td>연말 재고·구매 계획</td>
+              <td>투자 연도에는 일반과세 검토</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">거래 구조와 계약 조건은 판매자마다 다릅니다. 발급 의무와 공제 범위는 세무사 확인이 필요합니다.</p>
+      </div>
+
+      <p>특히 ‘사입처가 세금계산서를 안 준다’는 문제가 큽니다. 일반과세를 선택했는데 매입 증빙이 없으면 매출세액을 그대로 내야 해서, 간이과세보다 세금이 커집니다. 과세유형을 바꾸기 전에 <a href="blog-input-vat-credit.html">32편 매입세액공제</a>의 증빙 점검표로 사입처를 먼저 정리하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 전환은 1월에 정해지고, 되돌리는 데 1년이 걸립니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Switch</p>
+        <h2 id="s4-title">전환은 1월에 정해지고, 되돌리는 데 1년이 걸립니다</h2>
+        <p>과세유형은 매년 초에 확정됩니다. 12월에 숫자를 만들어 두어야 1월에 결정할 수 있습니다.</p>
+      </div>
+
+      <div class="aeo">
+        과세유형 전환은 직전 연도 매출과 매입 구조를 기준으로 1월에 확정됩니다. 일반과세자는 간이과세로 전환을 신청할 수 있고, 간이과세자는 매출이 기준을 넘으면 자동으로 일반과세로 바뀝니다. 준비물은 직전 연도 매출·매입 합계, 사입처별 세금계산서 수취 내역, 카테고리별 마진율입니다. 판단은 12월에 끝내야 합니다. 1월 신고가 끝난 뒤에는 그해 내내 유지되므로, 잘못 고르면 1년을 기다려야 합니다. 매출이 기준선 근처라면 두 시나리오를 모두 계산해 두고, 12월 정산서까지 반영해 최종 결정하는 편이 안전합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 과세유형 판단표 — 세 질문으로 정리</caption>
+          <thead>
+            <tr>
+              <th scope="col">질문</th>
+              <th scope="col">예</th>
+              <th scope="col">아니오</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">연매출이 1억 400만 원 이상인가</th>
+              <td>일반과세(자동)</td>
+              <td>다음 질문</td>
+            </tr>
+            <tr>
+              <th scope="row">판매가 대비 마진율이 16.5% 이상인가</th>
+              <td>간이과세 유리</td>
+              <td>일반과세 유리</td>
+            </tr>
+            <tr>
+              <th scope="row">사입처에서 세금계산서를 받을 수 있는가</th>
+              <td>일반과세 계산 가능</td>
+              <td>간이과세 유지 검토</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">세 질문은 방향을 잡기 위한 기준입니다. 최종 결정은 세무사와 함께 직전 연도 실제 수치로 확인하십시오.</p>
+      </div>
+
+      <p>간이과세에서 일반과세로 넘어가는 해에는 매입세액 환급이 생길 수 있어 현금 흐름이 좋아집니다. 반대로 일반과세에서 간이과세로 내려오면 그 전에 공제받은 재고의 매입세액을 조정해야 할 수 있습니다. 전환 시점의 재고 수량과 금액을 반드시 기록해 두십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">과세유형을 정하는 5단계</h2>
+        <p>세율표를 보는 대신 내 숫자 세 개를 준비합니다. 12월에 끝내면 1월은 확인만 하면 됩니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>직전 연도 매출과 매입을 합산한다</h3>
+          <p>정산서의 공급가액과 부가세를 나눠 12개월 합계를 만듭니다. 매입은 사입·물류·광고로 구분합니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>카테고리별 마진율을 계산한다</h3>
+          <p>판매가에서 원가·수수료·물류비를 뺀 마진을 판매가로 나눕니다. 16.5%를 기준선으로 표시합니다.</p>
+          <span class="meta">40분</span>
+        </li>
+        <li>
+          <h3>사입처 세금계산서 수취율을 확인한다</h3>
+          <p>매입 금액 중 세금계산서를 받은 비율을 계산합니다. 70% 미만이면 일반과세 계산을 다시 봅니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>두 시나리오를 같은 표에 넣는다</h3>
+          <p>간이·일반의 연간 부가세와 남는 현금을 나란히 계산합니다. 재고·설비 투자 계획도 함께 넣습니다.</p>
+          <span class="meta">40분</span>
+        </li>
+        <li>
+          <h3>12월에 확정하고 1월에 신고한다</h3>
+          <p>세무사와 최종 확인 후 신고합니다. 전환 시점의 재고 수량·금액을 기록으로 남깁니다.</p>
+          <span class="meta">1월</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b29-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b29-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog29/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog29/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog29/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">과세유형에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>‘간이과세가 무조건 싸다’고 믿습니다.</strong> 간이는 매출 전체에 부가율을 곱합니다. 마진율이 16.5%를 넘으면 일반과세보다 많이 낼 수 있습니다.</li>
+        <li><strong>부가세를 제외한 매출로 계산합니다.</strong> 쿠팡 판매가는 부가세 포함입니다. 정산서의 공급가액과 부가세를 구분해 계산해야 차이가 맞습니다.</li>
+        <li><strong>매입 증빙 없이 일반과세를 선택합니다.</strong> 증빙이 없으면 매입세액 공제를 못 받아 간이과세보다 불리해집니다. 수취율을 먼저 확인하십시오.</li>
+        <li><strong>1월에야 계산을 시작합니다.</strong> 신고가 끝나면 그해 내내 유지됩니다. 12월 정산서까지 반영해 미리 결정해야 합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">간이과세·일반과세, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 연매출이 1억 원이면 간이과세인가요?</h3>
+          <p>직전 연도 매출이 1억 400만 원 미만이면 간이과세자에 해당하지만, 세금이 유리한지는 별개입니다. 마진율이 16.5%보다 낮으면 일반과세가 현금을 더 남깁니다. 기준 매출과 부가율은 세법 개정으로 바뀌므로, 해당 연도 국세청 안내와 세무사 확인을 받으십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 간이과세자인데 쿠팡이 세금계산서를 요구하면 어떻게 하나요?</h3>
+          <p>발급 의무가 없는 규모라도 거래처 요구에 따라 발급해야 하는 경우가 있고, 발급하면 매출세액이 늘어 불리해질 수 있습니다. 계약·정산 조건을 먼저 확인하고, 발급 필요성이 크면 일반과세 전환과 함께 비교하십시오. 이 판단은 세무사 확인이 필요합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 마진율은 어떻게 계산하나요?</h3>
+          <p>판매가에서 원가·판매수수료(부가세 포함)·물류비·반품 충당을 뺀 금액을 판매가로 나눈 값입니다. 판매가 15,000원 상품의 건당 순마진이 6,463원이면 마진율은 43.1%로, 간이과세가 유리한 구간에 들어갑니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 일반과세로 바꾸면 세금이 줄어드나요?</h3>
+          <p>매입세액 공제와 환급이 늘어나는 대신 신고가 복잡해지고 세금계산서 발급 의무가 생깁니다. 매입 증빙이 충분하고 마진율이 낮다면 유리하지만, 증빙이 부족하면 오히려 부담이 커집니다. 두 시나리오를 실제 수치로 계산한 뒤 결정하십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>과세유형은 감이 아니라 마진율과 매입 증빙으로 정하는 문제입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog29/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog29/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">세금 계산을 이어서 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">30</span>
+          <h3><a href="blog-income-tax-expenses.html">쿠팡 셀러 종합소득세 — 경비 인정 항목</a></h3>
+          <p class="small">빠뜨리기 쉬운 경비 7항목과 증빙별 인정 범위, 매출 3억 장부 vs 추계 비교.</p>
+        </article>
+        <article class="card">
+          <span class="num">32</span>
+          <h3><a href="blog-input-vat-credit.html">쿠팡 매입세액공제 — 증빙과 수취율 점검</a></h3>
+          <p class="small">매입 4,500만 원의 공제 409만 원, 증빙 4종, 사입처별 실질 원가, 월 1회 대조 루틴.</p>
+        </article>
+        <article class="card">
+          <span class="num">31</span>
+          <h3><a href="blog-tax-invoice-issue.html">쿠팡 정산금 세금계산서 — 발급 시기와 대조</a></h3>
+          <p class="small">계약 구조별 발급 방향, 다음 달 10일 기한, 수정 계산서 6사유, 정산서 3줄 대조.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">내 마진율이 16.5% 위인지 아래인지 먼저 확인하십시오</h2>
+      <p>판매가와 원가, 수수료율만 넣으면 건당 마진과 마진율이 나옵니다. 그 숫자 하나로 간이과세와 일반과세 중 어느 쪽이 유리한지 방향이 정해집니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog29/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog29/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog29/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (38편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-05. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

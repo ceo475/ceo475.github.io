@@ -92,6 +92,18 @@ Allow: /blog-domestic-wholesale-sites.html
 Allow: /blog-category-selection.html
 Allow: /blog-refurbished-stock.html
 Allow: /blog-import-agency.html
+Allow: /blog-sourcing-failures.html
+Allow: /blog-fee-category-reclass.html
+Allow: /blog-vat-simplified-vs-general.html
+Allow: /blog-income-tax-expenses.html
+Allow: /blog-tax-invoice-issue.html
+Allow: /blog-input-vat-credit.html
+Allow: /blog-ad-cost-tax.html
+Allow: /blog-inventory-loss-tax.html
+Allow: /blog-settlement-delay.html
+Allow: /blog-fee-increase-response.html
+Allow: /blog-shipping-fee-burden.html
+Allow: /blog-return-shipping-cost.html
 
 # Sitemap
 Sitemap: https://ceo475.github.io/sitemap.xml

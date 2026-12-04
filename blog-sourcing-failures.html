@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소싱 실패 사례 5가지 — 재고로 남은 이유와 예방 체크</title>
+<meta name="description" content="재고로 남은 상품을 되짚으면 판매가가 아니라 사기 전에 건너뛴 계산이 나옵니다. 단가만 본 1,000개 사입, 옵션 분산, 리드타임 착각, 검수 생략, 인증·지재권 미확인 다섯 사례를 남은 재고와 손실액으로 계산하고, 초도 수량 상한과 2주 판정 규칙을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-sourcing-failures.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="소싱 실패 사례 5가지 — 재고로 남은 이유와 예방 체크">
+<meta property="og:description" content="실패한 소싱 다섯 건은 모두 사기 전 계산 한 칸이 비어 있습니다. 사례별 남은 재고·손실액과 초도 수량 상한, 2주 판정 규칙.">
+<meta property="og:url" content="https://ceo475.github.io/blog-sourcing-failures.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="소싱 실패 사례 5가지 — 재고로 남은 이유와 예방 체크">
+<meta name="twitter:description" content="실패한 소싱 다섯 건은 모두 사기 전 계산 한 칸이 비어 있습니다. 사례별 남은 재고·손실액과 초도 수량 상한, 2주 판정 규칙.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-sourcing-failures.html#post",
+      "headline": "소싱 실패 사례 5가지 — 재고로 남은 이유와 예방 체크",
+      "description": "재고로 남은 상품을 되짚으면 판매가가 아니라 사기 전에 건너뛴 계산이 나옵니다. 단가만 본 1,000개 사입, 옵션 분산, 리드타임 착각, 검수 생략, 인증·지재권 미확인 다섯 사례를 남은 재고와 손실액으로 계산하고, 초도 수량 상한과 2주 판정 규칙을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "articleSection": "소싱·사입",
+      "keywords": [
+        "소싱 실패 사례",
+        "쿠팡 재고 처리",
+        "사입 실패",
+        "초도 발주 수량",
+        "소싱 체크리스트",
+        "재고로 남는 이유"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-sourcing-failures.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "소싱 실패"
+        },
+        {
+          "@type": "Thing",
+          "name": "초도 발주 수량"
+        },
+        {
+          "@type": "Thing",
+          "name": "재고 위험"
+        },
+        {
+          "@type": "Thing",
+          "name": "판매 부진 판정"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-sourcing-failures.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "소싱 실패 사례",
+          "item": "https://ceo475.github.io/blog-sourcing-failures.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-sourcing-failures.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "첫 사입은 몇 개가 적당한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "회전을 모른다면 30개가 기준입니다. 30개를 2주 안에 20개 이상 팔면 일 1.4개 회전이므로 300개까지 늘려도 43일 안에 소진됩니다. 30개 중 10개 이하라면 상품·가격·상세페이지 중 하나를 고친 뒤 다시 30개로 확인하십시오. 초도 상한은 통장 잔고의 20% 또는 50만 원 중 작은 값으로 두는 편이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이미 재고가 600개 남았습니다. 어떻게 정리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "남은 수량 × 원가로 묶인 금액을 먼저 계산하고, 90일 더 보관할 때의 보관료와 할인 판매 손실을 비교합니다. 원가 4,500원 600개면 270만 원이 묶여 있고, 0.004CBM 기준 90일 보관료가 15만 원 안팎입니다. 회전이 0에 가깝다면 20~30% 할인으로 소진하는 편이 보관료와 현금 회수 면에서 낫습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "옵션이 많으면 노출에 유리하지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "노출은 상품 단위로 평가되고, 옵션 수는 전환과 재고 관리에 영향을 줍니다. 옵션이 많으면 상세페이지 선택 부담이 커져 전환율이 떨어지고, SKU별 재고가 얇아져 품절이 잦아집니다. 초도에는 4~6개로 시작하고, 판매가 확인된 조합만 추가하는 편이 재고 회전에 유리합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "검수는 어디까지 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "샘플 3개 비교, 입고 로트 표본 30개, 판매 전 재확인 3단이면 충분합니다. 표본 30개에서 불량 3개(10%)를 넘으면 로트 전체를 다시 보고, 5%를 넘으면 도매처와 반품·교환 조건을 먼저 합의하십시오. 검수 항목과 기록 양식은 20편 샘플 검수 체크리스트를 그대로 쓰면 됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b27-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>소싱 실패 사례</span>
+      </nav>
+      <p class="hero-badge">블로그 27편 · 소싱 실패</p>
+      <h1 id="b27-title">소싱 실패 사례 5가지<span class="accent">재고로 남은 이유</span></h1>
+      <p class="lead">재고로 남은 상품은 대개 ‘안 팔린 상품’이 아니라 ‘사기 전에 계산하지 않은 상품’입니다. 다섯 사례가 같은 구멍을 가리킵니다.</p>
+
+      <div class="answer-block">
+        <p><strong>실패한 소싱 다섯 건은 모두 사기 전에 계산해야 할 한 칸이 비어 있었습니다.</strong><br>
+        초도 1,000개 사입은 판매 결정이 아니라 현금 350만 원을 묶는 결정입니다.<br>
+        2주 안에 팔리지 않으면 수량·가격·상세페이지 중 하나만 바꿔 다시 봅니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog27/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog27/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-05 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 실패한 다섯 건은 겉모습만 다르고 빈칸이 같습니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Same hole</p>
+        <h2 id="s1-title">실패한 다섯 건은 겉모습만 다르고 빈칸이 같습니다</h2>
+        <p>재고가 남은 이유를 물으면 ‘상품이 별로였다’고 답하기 쉽습니다. 정산서를 열면 다른 숫자가 나옵니다.</p>
+      </div>
+
+      <div class="aeo">
+        소싱 실패는 대개 판매 단계가 아니라 구매 단계에서 결정됩니다. 도매 단가가 가장 싸다는 이유로 1,000개를 한 번에 사면 회전 일수와 반품률을 계산하지 않은 것이고, 옵션을 24개로 나누면 SKU당 수량이 20개씩 흩어져 품절과 재고가 동시에 생깁니다. 리드타임을 빼먹은 발주는 행사가 끝난 뒤 도착하고, 검수 없이 들어온 로트는 불량 8%가 반품과 상품평으로 돌아옵니다. 인증·상표를 확인하지 않은 상품은 팔리는 순간 판매 중단과 신고로 멈춥니다. 다섯 사례의 공통점은 판매가가 아니라 ‘사기 전에 확인할 숫자’를 건너뛴 것입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 소싱 실패 5건의 구조와 남은 재고 (원가 4,500원·판매가 15,000원 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">사례</th>
+              <th scope="col">겉으로 보인 이유</th>
+              <th scope="col">실제 원인</th>
+              <th scope="col">남은 재고(예시)</th>
+              <th scope="col">묶인 원가</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">단가만 본 사입</th>
+              <td>도매가가 제일 쌌다</td>
+              <td>회전·반품 미계산</td>
+              <td>1,000개 중 620개</td>
+              <td>279만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">옵션 분산</th>
+              <td>색상·사이즈가 많으면 팔린다</td>
+              <td>SKU당 수량 부족</td>
+              <td>24개 옵션 중 17개</td>
+              <td>76만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">시즌 역산 실패</th>
+              <td>행사 때 팔리겠지</td>
+              <td>리드타임 20일 미계산</td>
+              <td>400개</td>
+              <td>180만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">검수 생략</th>
+              <td>샘플은 좋았다</td>
+              <td>로트 불량 8%</td>
+              <td>300개 중 24개 불량</td>
+              <td>10만 8천 원</td>
+            </tr>
+            <tr>
+              <th scope="row">인증·지재권 미확인</th>
+              <td>다들 판다</td>
+              <td>판매 중단·신고</td>
+              <td>500개 전량</td>
+              <td>225만 원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">남은 재고와 금액은 실제 사례를 일반화한 계산 예시입니다. 같은 실패도 품목·시즌·판매가에 따라 손실 크기가 달라집니다.</p>
+      </div>
+
+      <p>표에서 눈여겨볼 것은 손실의 순서입니다. 가장 큰 손실은 ‘안 팔린 상품’이 아니라 ‘팔 수 없게 된 상품’에서 나옵니다. 인증이나 상표 문제로 판매가 중단되면 재고 전량이 그 자리에서 묶이고, 반출·폐기 비용까지 붙습니다. 그래서 소싱 판정의 첫 질문은 ‘얼마에 팔까’가 아니라 ‘팔아도 되는 상품인가’여야 합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 사례 1·2 — 단가만 본 사입과 옵션 분산 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Case 1·2</p>
+        <h2 id="s2-title">사례 1·2 — 단가만 본 사입과 옵션 분산</h2>
+        <p>첫 사입에서 가장 비싼 결정은 단가가 아니라 한 번에 묶는 수량입니다.</p>
+      </div>
+
+      <div class="aeo">
+        원가 4,500원·판매가 15,000원 상품을 1,000개 한 번에 사입하면 현금 450만 원이 들어갑니다. 30일 동안 380개가 팔리면 회수는 245만 원이고 620개, 원가 279만 원이 창고에 남습니다. 같은 상품을 30개로 시작하면 투입은 13만 5천 원이고 30일 뒤 회전율을 실제 숫자로 알 수 있습니다. 30개 중 22개가 팔렸다면 2주에 1회전하는 상품이므로 300개까지 늘려도 무리가 없습니다. 옵션도 같은 원리입니다. 색상 6개·사이즈 4개로 나누면 24개 SKU에 재고가 흩어져, 잘 팔리는 2개는 품절되고 나머지 22개는 남습니다. 초도에는 옵션을 4~6개로 줄이고 반응이 온 뒤 늘리는 편이 안전합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 초도 1,000개 일괄 사입 vs 30개 테스트 후 증량 (원가 4,500원·건당 순마진 6,463원 기준)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">1,000개 일괄</th>
+              <th scope="col">30개 테스트 → 300개</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">첫 투입 현금</th>
+              <td>450만 원</td>
+              <td>13만 5천 원</td>
+            </tr>
+            <tr>
+              <th scope="row">30일 판매</th>
+              <td>380개</td>
+              <td>22개</td>
+            </tr>
+            <tr>
+              <th scope="row">30일 회수(마진)</th>
+              <td>245만 5,940원</td>
+              <td>14만 2,186원</td>
+            </tr>
+            <tr>
+              <th scope="row">남은 재고</th>
+              <td>620개 · 279만 원</td>
+              <td>8개 · 3만 6천 원</td>
+            </tr>
+            <tr>
+              <th scope="row">90일 보관료(예시)</th>
+              <td>약 15만 원</td>
+              <td>0원(30일 내 소진)</td>
+            </tr>
+            <tr>
+              <th scope="row">판단 근거</th>
+              <td>감</td>
+              <td>2주 1회전 실측</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">회수액은 판매수량 × 건당 순마진(6,463원)으로 계산한 예시입니다. 실제 정산액은 카테고리 요율·프로모션·반품에 따라 달라집니다.</p>
+      </div>
+
+      <p>테스트의 목적은 ‘팔린다’를 확인하는 것이 아니라 ‘얼마나 빨리 팔리는지’를 숫자로 만드는 것입니다. 30개 중 22개면 일 0.73개, 300개면 41일치입니다. 30개 중 5개라면 같은 계산으로 165일치가 되므로 증량하지 않습니다. 이 계산은 <a href="blog-small-moq-sourcing.html">19편 소량 사입</a>의 4주 판정표와 같은 방식입니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 옵션을 24개로 나눴을 때와 6개로 줄였을 때</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">옵션 24개</th>
+              <th scope="col">옵션 6개</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">SKU당 초도 수량</th>
+              <td>42개</td>
+              <td>167개</td>
+            </tr>
+            <tr>
+              <th scope="row">품절 SKU</th>
+              <td>상위 2개</td>
+              <td>상위 1개</td>
+            </tr>
+            <tr>
+              <th scope="row">재고로 남는 SKU</th>
+              <td>17개</td>
+              <td>2개</td>
+            </tr>
+            <tr>
+              <th scope="row">추가 발주 판단</th>
+              <td>SKU별로 흩어져 불가</td>
+              <td>SKU 단위로 명확</td>
+            </tr>
+            <tr>
+              <th scope="row">상세페이지 관리</th>
+              <td>24개 조합 설명</td>
+              <td>6개 조합 설명</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">옵션 수는 노출이 아니라 구매 전환과 재고 관리 비용에 영향을 줍니다. 반응이 확인된 조합부터 늘리십시오.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 사례 3·4 — 리드타임을 빼먹은 발주와 검수 없는 입고 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Case 3·4</p>
+        <h2 id="s3-title">사례 3·4 — 리드타임을 빼먹은 발주와 검수 없는 입고</h2>
+        <p>행사 60일 전에 주문하면 늦습니다. 리드타임은 ‘배송일’이 아니라 다섯 구간의 합입니다.</p>
+      </div>
+
+      <div class="aeo">
+        리드타임은 도매처 재고 확인 3일, 제작·출고 7일, 배송 3일, 로켓그로스 입고 검수 4일, 판매 준비 3일을 합쳐 약 20일입니다. 여기에 도매처 사정으로 하루 이틀이 더 붙는 것을 감안해 25일로 잡고, 행사 시작 25일 전에 판매가 가능한 상태여야 합니다. 시즌 상품은 여기서 한 번 더 역산합니다. 행사 60일 전 발주, 30일 전 입고, 14일 전 판매 시작이 안전한 순서입니다. 검수도 같은 구조입니다. 샘플 3개가 좋아도 로트 500개에서 불량 8%가 나오면 40개가 반품·교환으로 돌아오고, 그 비용은 개당 3,500원씩 붙습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 리드타임 5구간과 시즌 역산 (예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">구간</th>
+              <th scope="col">걸리는 일수</th>
+              <th scope="col">줄이는 방법</th>
+              <th scope="col">줄이지 못하면</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">도매처 재고 확인</th>
+              <td>3일</td>
+              <td>재고 보유 도매처 우선</td>
+              <td>발주 취소·대체 소싱</td>
+            </tr>
+            <tr>
+              <th scope="row">제작·출고</th>
+              <td>7일</td>
+              <td>재고 상품으로 전환</td>
+              <td>시즌 놓침</td>
+            </tr>
+            <tr>
+              <th scope="row">배송</th>
+              <td>3일</td>
+              <td>수도권 도매처</td>
+              <td>입고 지연</td>
+            </tr>
+            <tr>
+              <th scope="row">입고 검수</th>
+              <td>4일</td>
+              <td>검수 기준 사전 합의</td>
+              <td>반려 후 재입고</td>
+            </tr>
+            <tr>
+              <th scope="row">판매 준비</th>
+              <td>3일</td>
+              <td>상세페이지 사전 작성</td>
+              <td>판매 시작 지연</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">일수는 국내 도매처 기준 예시입니다. 해외 소싱은 통관·검수 구간이 추가되어 45~70일로 잡아야 합니다.</p>
+      </div>
+
+      <p>시즌 발주는 <a href="blog-season-sourcing-calendar.html">22편 시즌 소싱 캘린더</a>의 ‘피크 60일 전’ 규칙과 같은 계산입니다. 차이는 검수 구간을 넣었는지입니다. 검수를 빼고 20일로 잡으면 행사 직전에 불량이 발견되어 손쓸 시간이 없습니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. 검수를 생략했을 때 붙는 비용 (로트 500개·불량 8% 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">계산</th>
+              <th scope="col">비용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">반품·교환 처리</th>
+              <td>40개 × 3,500원</td>
+              <td>14만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">재포장·재입고</th>
+              <td>40개 × 500원</td>
+              <td>2만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">상품평 하락</th>
+              <td>평점 0.3 하락</td>
+              <td>전환율 손실(측정 필요)</td>
+            </tr>
+            <tr>
+              <th scope="row">반품 회수비</th>
+              <td>월 20건 초과분</td>
+              <td>2,200~9,500원/건</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">불량률과 단가는 예시입니다. 검수 비용은 500개 기준 2~3시간이므로, 한 번의 반품 묶음보다 싼 경우가 대부분입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 사례 5 — 인증·지재권을 확인하지 않은 상품 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Case 5</p>
+        <h2 id="s4-title">사례 5 — 인증·지재권을 확인하지 않은 상품</h2>
+        <p>팔리는 순간 멈추는 상품이 있습니다. 이때 재고는 상품이 아니라 비용이 됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        판매 전에 확인할 것은 세 가지입니다. 첫째, 어린이제품·전기용품·생활화학제품처럼 KC 인증 대상인지입니다. 대상인데 인증 없이 등록하면 판매 중단과 과태료가 붙습니다. 둘째, 상표입니다. 유명 브랜드의 로고·캐릭터·문양이 조금이라도 들어가면 지재권 신고 대상이 됩니다. 셋째, 디자인입니다. 형태가 특정 업체의 등록디자인과 같으면 판매 중지 요청을 받습니다. 확인은 상품기획서의 재질·용도로 KC 대상 여부를 보고, 상표는 특허청 키프리스에서 검색하며, 도매처에 ‘이미지 사용 허가와 인증 보유 여부’를 문서로 요청하는 순서로 합니다. 확인되지 않으면 사지 않는 것이 가장 싼 대응입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 6. 판매 전 확인 3종과 걸렸을 때 비용</caption>
+          <thead>
+            <tr>
+              <th scope="col">확인 대상</th>
+              <th scope="col">확인 방법</th>
+              <th scope="col">걸렸을 때</th>
+              <th scope="col">예방 비용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">KC 인증</th>
+              <td>재질·용도로 대상 여부 확인, 인증번호 요청</td>
+              <td>판매 중단·과태료</td>
+              <td>인증 30~80만 원(품목별)</td>
+            </tr>
+            <tr>
+              <th scope="row">상표</th>
+              <td>키프리스 검색, 도매처 허가서</td>
+              <td>게시 중단·손해배상 청구</td>
+              <td>0원(검색 10분)</td>
+            </tr>
+            <tr>
+              <th scope="row">디자인</th>
+              <td>등록디자인 검색, 유사 상품 확인</td>
+              <td>판매 중지 요청</td>
+              <td>0원(검색 10분)</td>
+            </tr>
+            <tr>
+              <th scope="row">이미지 저작권</th>
+              <td>도매처 촬영 여부 확인</td>
+              <td>상세페이지 삭제</td>
+              <td>직접 촬영 5~10만 원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">인증 비용과 과태료는 품목·위반 정도에 따라 달라집니다. 최종 판단은 인증기관·변리사 확인을 받으십시오.</p>
+      </div>
+
+      <p>이미 팔고 있다면 순서를 바꿉니다. ① 즉시 판매 중지와 재고 분리 ② 도매처에 인증서·허가서 요청 ③ 서류가 없으면 반출 또는 폐기 결정 ④ 같은 상품을 파는 다른 셀러의 표기 확인입니다. 신고가 들어온 뒤에는 대응보다 비용이 커지므로, 의심되면 먼저 내리는 편이 낫습니다. 지재권 대응 절차는 <a href="blog-ip-claim-response.html">11편 지재권 신고 대응</a>에 정리했습니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 7. 팔 수 없게 된 재고 500개의 처리 3갈래 (원가 4,500원 기준)</caption>
+          <thead>
+            <tr>
+              <th scope="col">처리</th>
+              <th scope="col">회수금</th>
+              <th scope="col">걸리는 시간</th>
+              <th scope="col">남는 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">정상가 판매(문제 해소 시)</th>
+              <td>323만 원(마진 기준)</td>
+              <td>회전에 따라</td>
+              <td>이익</td>
+            </tr>
+            <tr>
+              <th scope="row">할인 소진(30% 할인)</th>
+              <td>211만 원</td>
+              <td>2~4주</td>
+              <td>원가 일부 회수</td>
+            </tr>
+            <tr>
+              <th scope="row">반출 후 다른 채널</th>
+              <td>180만 원</td>
+              <td>2~6주</td>
+              <td>원가 대부분 회수</td>
+            </tr>
+            <tr>
+              <th scope="row">폐기</th>
+              <td>0원</td>
+              <td>즉시</td>
+              <td>폐기 비용 추가</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">회수금은 판매가·할인율·수수료를 적용한 예시입니다. 인증 문제 상품은 다른 채널에서도 팔 수 없으므로 반출·폐기만 남습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">같은 실패를 반복하지 않는 5단계</h2>
+        <p>사기 전에 정할 것이 네 가지, 판 뒤에 볼 것이 하나입니다. 순서를 바꾸면 계산이 무너집니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>이번 달 묶어도 되는 현금을 먼저 정한다</h3>
+          <p>통장 잔고의 20% 또는 50만 원 중 작은 값을 초도 상한으로 정합니다. 상품이 좋아 보여도 이 선을 넘기지 않습니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>30개로 회전을 실측한다</h3>
+          <p>옵션은 4~6개로 줄이고 30개를 풀어 2주 판매량을 셉니다. 일 판매량이 나오면 증량 수량을 계산할 수 있습니다.</p>
+          <span class="meta">2주</span>
+        </li>
+        <li>
+          <h3>리드타임을 일 단위로 적는다</h3>
+          <p>재고 확인·출고·배송·입고 검수·판매 준비를 각각 적고 합계에 5일을 더합니다. 시즌 행사는 그 날짜에서 역산합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>검수 3단을 정한다</h3>
+          <p>샘플 3개 비교, 입고 로트 표본 30개, 판매 전 재확인. 불량 3개를 넘으면 로트 전체를 다시 봅니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>2주 판정 회의를 캘린더에 넣는다</h3>
+          <p>판매량·반품·문의를 보고 수량·가격·상세페이지 중 하나만 바꿉니다. 세 개를 동시에 바꾸면 원인을 알 수 없습니다.</p>
+          <span class="meta">30분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b27-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b27-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog27/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog27/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog27/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">소싱에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>단가 인하를 회전보다 크게 봅니다.</strong> 개당 200원 싸게 사려고 1,000개를 사면 묶이는 현금이 45만 원 늘어납니다. 회전이 확인되지 않았다면 단가는 두 번째 문제입니다.</li>
+        <li><strong>옵션을 한 번에 늘립니다.</strong> 색상·사이즈를 24개로 나누면 SKU당 재고가 20개씩 흩어져 품절과 재고가 동시에 생깁니다. 반응이 온 조합부터 늘리십시오.</li>
+        <li><strong>리드타임을 배송일로 계산합니다.</strong> 실제로는 재고 확인·출고·입고 검수·판매 준비가 더 붙습니다. 합계에 5일 여유를 두지 않으면 시즌을 놓칩니다.</li>
+        <li><strong>인증·상표를 도매처 말로 넘깁니다.</strong> ‘다들 판다’는 확인이 아닙니다. 인증번호와 이미지 사용 허가를 문서로 받고, 없으면 사지 않는 편이 쌉니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">소싱 실패, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 첫 사입은 몇 개가 적당한가요?</h3>
+          <p>회전을 모른다면 30개가 기준입니다. 30개를 2주 안에 20개 이상 팔면 일 1.4개 회전이므로 300개까지 늘려도 43일 안에 소진됩니다. 30개 중 10개 이하라면 상품·가격·상세페이지 중 하나를 고친 뒤 다시 30개로 확인하십시오. 초도 상한은 통장 잔고의 20% 또는 50만 원 중 작은 값으로 두는 편이 안전합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 이미 재고가 600개 남았습니다. 어떻게 정리하나요?</h3>
+          <p>남은 수량 × 원가로 묶인 금액을 먼저 계산하고, 90일 더 보관할 때의 보관료와 할인 판매 손실을 비교합니다. 원가 4,500원 600개면 270만 원이 묶여 있고, 0.004CBM 기준 90일 보관료가 15만 원 안팎입니다. 회전이 0에 가깝다면 20~30% 할인으로 소진하는 편이 보관료와 현금 회수 면에서 낫습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 옵션이 많으면 노출에 유리하지 않나요?</h3>
+          <p>노출은 상품 단위로 평가되고, 옵션 수는 전환과 재고 관리에 영향을 줍니다. 옵션이 많으면 상세페이지 선택 부담이 커져 전환율이 떨어지고, SKU별 재고가 얇아져 품절이 잦아집니다. 초도에는 4~6개로 시작하고, 판매가 확인된 조합만 추가하는 편이 재고 회전에 유리합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 검수는 어디까지 해야 하나요?</h3>
+          <p>샘플 3개 비교, 입고 로트 표본 30개, 판매 전 재확인 3단이면 충분합니다. 표본 30개에서 불량 3개(10%)를 넘으면 로트 전체를 다시 보고, 5%를 넘으면 도매처와 반품·교환 조건을 먼저 합의하십시오. 검수 항목과 기록 양식은 20편 샘플 검수 체크리스트를 그대로 쓰면 됩니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>재고로 남는 이유는 대개 상품이 아니라 사기 전에 비운 계산 칸입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog27/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog27/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">사기 전에 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">17</span>
+          <h3><a href="blog-product-validation.html">월 100개 팔릴 상품 검증 5지표</a></h3>
+          <p class="small">목표 판매량을 노출로 환산하고, 리뷰 중앙값·판매자 수·원가율·반품으로 거르는 판정표.</p>
+        </article>
+        <article class="card">
+          <span class="num">19</span>
+          <h3><a href="blog-small-moq-sourcing.html">소량 사입 — MOQ 낮은 도매처 찾기</a></h3>
+          <p class="small">네 갈래 루트와 30개 테스트 계산, 4주 판정 기준.</p>
+        </article>
+        <article class="card">
+          <span class="num">20</span>
+          <h3><a href="blog-sample-inspection.html">샘플 검수 체크리스트 7항목</a></h3>
+          <p class="small">샘플 3개 비교, 로트 500개 표본 30개, 불량 3개 기준과 기록 양식.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">이 상품을 사도 되는지 숫자로 먼저 확인하십시오</h2>
+      <p>판매가와 원가, 수수료율, 사이즈만 넣으면 부가세를 반영한 순마진이 나옵니다. 30개 테스트의 회수액과 1,000개 사입의 묶이는 현금을 같은 표에서 비교하고 결정하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog27/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog27/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog27/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (38편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-05. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

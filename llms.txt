@@ -253,11 +253,47 @@ A. 1:1 세팅 대행은 크몽에서 99,000원 오픈 할인가로 판매 중입
 - 대상 키워드: 수입 대행
 - 내용: 대행 업무 범위(통관까지, 인증·표기는 판매자), 비용 7항목, KC 인증 안전인증·안전확인·공급자적합성 구분, 문의 5가지
 
+27) 소싱 실패 사례 5가지 — 재고로 남은 이유 — https://ceo475.github.io/blog-sourcing-failures.html
+- 내용: 단가만 본 사입·옵션 분산·리드타임·검수·인증 실패, 남은 재고와 손실액, 초도 상한과 2주 판정
+
+28) 판매수수료 절감 — 카테고리 재분류 실무 — https://ceo475.github.io/blog-fee-category-reclass.html
+- 내용: 4%와 10.9%의 차이 1,139원·월 341,700원, 재분류 대상 점검, 요청 문장, 3주 판정
+
+29) 간이과세 vs 일반과세 — 손익분기 마진율 16.5% — https://ceo475.github.io/blog-vat-simplified-vs-general.html
+- 내용: 매출 1억 예시 간이 150만 원·일반 273만 원, 마진율 16.5% 역전, 쿠팡 정산 구조 함정 4가지
+
+30) 쿠팡 셀러 종합소득세 — 경비 인정 항목 — https://ceo475.github.io/blog-income-tax-expenses.html
+- 내용: 빠뜨리는 경비 7항목과 증빙별 인정 범위, 매출 3억 장부 356만 vs 추계 950만
+
+31) 쿠팡 정산금 세금계산서 — 발급 시기와 대조 — https://ceo475.github.io/blog-tax-invoice-issue.html
+- 내용: 계약 구조별 발급 방향, 다음 달 10일 기한, 수정 계산서 6사유, 정산서 3줄 대조
+
+32) 쿠팡 매입세액공제 — 증빙과 수취율 — https://ceo475.github.io/blog-input-vat-credit.html
+- 내용: 매입 4,500만 원 공제 409만 원, 증빙 4종, 사입처별 실질 원가, 월 1회 대조
+
+33) 쿠팡 광고비 세무 — 비용 인정과 손익분기 ROAS — https://ceo475.github.io/blog-ad-cost-tax.html
+- 내용: 월 100만 원 부가세 9만 원, 청구서·카드 대조, 마진율별 손익분기 ROAS 232~1,000%
+
+34) 재고 폐기·반품 손실 세무 — 증빙과 신고조정 — https://ceo475.github.io/blog-inventory-loss-tax.html
+- 내용: 폐기 증빙 4종, 반품과 폐기 구분, 기말재고 조정, 반출·폐기 대조 3단계
+
+35) 쿠팡 정산금 입금 지연 — 확인 순서 — https://ceo475.github.io/blog-settlement-delay.html
+- 내용: 주정산·월정산, 미확정·차감·계좌·서류·클레임 다섯 갈래, 문의 문장과 재문의 시점
+
+36) 쿠팡 수수료 인상 대응 — 마진 재계산 3단계 — https://ceo475.github.io/blog-fee-increase-response.html
+- 내용: 2%p 인상 건당 438원·월 13만 원, 손익분기 판매가 20,540원, 회수 카드 5개
+
+37) 쿠팡 배송비 판매자 부담 — 무료배송 계산 — https://ceo475.github.io/blog-shipping-fee-burden.html
+- 내용: 로켓그로스 2,255원 vs 윙 2,800원, 무료배송 마진 계산, 도서산간·반품 왕복 월 비용
+
+38) 반품 배송비는 누가 내나 — 사유별 부담 — https://ceo475.github.io/blog-return-shipping-cost.html
+- 내용: 사유별 부담 주체, 회수비 월 20건 무료, 반품률 5% 월 8만 7,500원, 사유 코드 집계
+
 ## 사이트 문서
 
 - [판매 페이지](https://ceo475.github.io/): 1:1 세팅 대행(99,000원)과 전자책(39,000원), 4대 비용·부가세 계산, 진행 5단계, FAQ
 - [실전 가이드 허브](https://ceo475.github.io/guides.html): 수수료·소싱·상세페이지·정산 ROAS 4편의 읽기 순서와 상황별 시작점
-- [실전 블로그 허브](https://ceo475.github.io/blog.html): 로켓그로스 vs 윙·보관료·반품·키워드에 사입·수수료·입고·광고·지재권·AI와 사입 심화 12편을 더한 26편의 읽기 순서
+- [실전 블로그 허브](https://ceo475.github.io/blog.html): 로켓그로스 vs 윙·보관료·반품·키워드에 사입·수수료·입고·광고·지재권·AI와 사입 심화 12편과 수수료·정산·세무 12편을 더한 38편의 읽기 순서
 - [1편 로켓그로스 vs 윙](https://ceo475.github.io/blog-rocketgrowth-vs-wing.html): 수수료 동일, 물류비·정산·노출 차이
 - [2편 30일 보관료](https://ceo475.github.io/blog-storage-fee-30days.html): CBM×일수 계산, 발주·회전율 공식
 - [3편 반품·파손](https://ceo475.github.io/blog-return-loss-prevention.html): 반품 1건 3,500원, 포장·표기 실무
@@ -284,6 +320,18 @@ A. 1:1 세팅 대행은 크몽에서 99,000원 오픈 할인가로 판매 중입
 - [24편 카테고리 선택](https://ceo475.github.io/blog-category-selection.html): 수수료 4~10.9%, 인증 점검
 - [25편 리퍼·재고 소싱](https://ceo475.github.io/blog-refurbished-stock.html): 등급 A/B/C, 표기 5가지
 - [26편 수입 대행](https://ceo475.github.io/blog-import-agency.html): 비용 7항목, KC 인증 구분
+- [27편 소싱 실패 사례 5가지](https://ceo475.github.io/blog-sourcing-failures.html): 단가만 본 사입·옵션 분산·리드타임·검수·인증 실패
+- [28편 판매수수료 절감](https://ceo475.github.io/blog-fee-category-reclass.html): 4%와 10.9%의 차이 1
+- [29편 간이과세 vs 일반과세](https://ceo475.github.io/blog-vat-simplified-vs-general.html): 매출 1억 예시 간이 150만 원·일반 273만 원
+- [30편 쿠팡 셀러 종합소득세](https://ceo475.github.io/blog-income-tax-expenses.html): 빠뜨리는 경비 7항목과 증빙별 인정 범위
+- [31편 쿠팡 정산금 세금계산서](https://ceo475.github.io/blog-tax-invoice-issue.html): 계약 구조별 발급 방향
+- [32편 쿠팡 매입세액공제](https://ceo475.github.io/blog-input-vat-credit.html): 매입 4
+- [33편 쿠팡 광고비 세무](https://ceo475.github.io/blog-ad-cost-tax.html): 월 100만 원 부가세 9만 원
+- [34편 재고 폐기·반품 손실 세무](https://ceo475.github.io/blog-inventory-loss-tax.html): 폐기 증빙 4종
+- [35편 쿠팡 정산금 입금 지연](https://ceo475.github.io/blog-settlement-delay.html): 주정산·월정산
+- [36편 쿠팡 수수료 인상 대응](https://ceo475.github.io/blog-fee-increase-response.html): 2%p 인상 건당 438원·월 13만 원
+- [37편 쿠팡 배송비 판매자 부담](https://ceo475.github.io/blog-shipping-fee-burden.html): 로켓그로스 2
+- [38편 반품 배송비는 누가 내나](https://ceo475.github.io/blog-return-shipping-cost.html): 사유별 부담 주체
 - [1편 수수료·입출고비·배송비](https://ceo475.github.io/guide-rocketgrowth-fees.html): 4~10.9% 요율, 6단계 사이즈표, 80cm 공식
 - [2편 소싱 5단계](https://ceo475.github.io/guide-sourcing-checklist.html): 원가율 50%·순마진 22%·건당 4,000원 판정
 - [3편 상세페이지 7단](https://ceo475.github.io/guide-detail-page-ctr.html): 3초 훅, 리뷰 역설계, 금지어 치환

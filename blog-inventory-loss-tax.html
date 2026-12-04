@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재고 폐기·반품 손실 세무 처리 — 증빙과 신고조정</title>
+<meta name="description" content="재고 폐기와 반품 손실은 서류가 없으면 원가로만 남습니다. 폐기 손실 인정 요건과 증빙 4종, 반품·에누리와의 구분, 기말재고 신고조정, 쿠팡 반출·폐기 내역 대조, 부가세 처리에서 갈리는 지점을 예시 숫자로 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-inventory-loss-tax.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="재고 폐기·반품 손실 세무 처리 — 증빙과 신고조정">
+<meta property="og:description" content="원가 3,000만 원을 폐기하면 과세표준이 3,000만 원 줄어 세액이 540만 원 낮아집니다. 폐기 증빙 4종과 신고조정.">
+<meta property="og:url" content="https://ceo475.github.io/blog-inventory-loss-tax.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="재고 폐기·반품 손실 세무 처리 — 증빙과 신고조정">
+<meta name="twitter:description" content="원가 3,000만 원을 폐기하면 과세표준이 3,000만 원 줄어 세액이 540만 원 낮아집니다. 폐기 증빙 4종과 신고조정.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-inventory-loss-tax.html#post",
+      "headline": "재고 폐기·반품 손실 세무 처리 — 증빙과 신고조정",
+      "description": "재고 폐기와 반품 손실은 서류가 없으면 원가로만 남습니다. 폐기 손실 인정 요건과 증빙 4종, 반품·에누리와의 구분, 기말재고 신고조정, 쿠팡 반출·폐기 내역 대조, 부가세 처리에서 갈리는 지점을 예시 숫자로 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "articleSection": "수수료·정산·세무",
+      "keywords": [
+        "재고 폐기 손실",
+        "쿠팡 재고 폐기 세무",
+        "반품 손실 처리",
+        "기말재고 신고조정",
+        "폐기 확인서",
+        "재고자산 평가"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-inventory-loss-tax.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "재고 폐기"
+        },
+        {
+          "@type": "Thing",
+          "name": "반품 손실"
+        },
+        {
+          "@type": "Thing",
+          "name": "기말재고"
+        },
+        {
+          "@type": "Thing",
+          "name": "손금"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-inventory-loss-tax.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "재고 폐기 손실",
+          "item": "https://ceo475.github.io/blog-inventory-loss-tax.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-inventory-loss-tax.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡에서 폐기한 재고도 비용으로 인정되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "폐기 명세서, 사진, 확인서, 반출·폐기 신청 내역이 있으면 손금으로 인정받을 수 있습니다. 플랫폼에서 처리한 내역만으로는 수량과 원가가 확인되지 않으므로, 내 장부에 원가와 함께 기록해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반품된 상품은 어떻게 처리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "재판매가 가능하면 재고로 되돌리고 매출만 차감합니다. 훼손·구성품 누락으로 팔 수 없으면 재고에서 빼고 폐기 손실로 처리합니다. 반품 사유 코드와 재판매 가능 여부를 함께 기록해 두면 신고 때 구분이 쉽습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "폐기 손실로 세금이 얼마나 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원가 3,000만 원을 폐기하면 과세표준이 3,000만 원 줄어듭니다. 15~24% 구간에 걸쳐 있으면 세액이 450만~720만 원 낮아지는 효과가 있습니다. 다만 실제 절감액은 다른 경비와 세율 구간에 따라 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기말재고는 어떻게 확정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12월 31일 기준으로 쿠팡 재고 화면의 수량과 내 장부 수량을 대조하고, 판매·반품·반출·폐기를 모두 반영합니다. 단가는 일관된 평가 방법(총평균법 등)으로 적용하고, 첫해에 정한 방법을 계속 써야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b34-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>재고 폐기 손실</span>
+      </nav>
+      <p class="hero-badge">블로그 34편 · 재고 폐기 손실</p>
+      <h1 id="b34-title">재고 폐기·반품 손실<span class="accent">세무 처리와 증빙</span></h1>
+      <p class="lead">창고에서 버린 재고도 서류가 있으면 비용이 됩니다. 서류가 없으면 원가만 남고 세금은 그대로입니다.</p>
+
+      <div class="answer-block">
+        <p><strong>폐기 손실은 사진과 확인서, 반출 신청 내역이 있어야 손금으로 인정됩니다.</strong><br>
+        원가 3,000만 원을 폐기하면 과세표준이 줄어 세액이 540만 원 낮아집니다.<br>
+        반품은 매출 차감과 수정계산서로, 폐기는 재고 손금으로 따로 정리합니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog34/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog34/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-05 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 반품과 폐기는 다른 칸에 들어갑니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Two tracks</p>
+        <h2 id="s1-title">반품과 폐기는 다른 칸에 들어갑니다</h2>
+        <p>반품은 매출을 줄이고, 폐기는 재고를 비용으로 바꿉니다.</p>
+      </div>
+
+      <div class="aeo">
+        반품과 폐기는 회계 처리와 증빙이 다릅니다. 반품은 판매가 취소된 것이므로 매출을 줄이고 수정세금계산서를 발급합니다. 상품이 다시 팔 수 있는 상태라면 재고로 돌아오고, 훼손되어 팔 수 없다면 그때 폐기 손실이 됩니다. 폐기는 재고자산을 처분하는 일이므로 매출과 무관하게 손금으로 처리하고, 폐기 사진·폐기 확인서·반출 내역으로 사실을 입증합니다. 이 둘을 섞으면 매출이 중복으로 줄거나 손실이 누락됩니다. 정산서에는 반품이 차감 항목으로, 반출·폐기는 별도 항목으로 나타나므로 월 단위로 구분해 기록해야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 반품과 폐기의 처리 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">회계</th>
+              <th scope="col">증빙</th>
+              <th scope="col">부가세</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">반품(재판매 가능)</th>
+              <td>매출 차감·재고 증가</td>
+              <td>수정세금계산서·회수 내역</td>
+              <td>매출세액 감소</td>
+            </tr>
+            <tr>
+              <th scope="row">반품(재판매 불가)</th>
+              <td>매출 차감·재고 폐기</td>
+              <td>수정계산서·폐기 확인</td>
+              <td>매출세액 감소</td>
+            </tr>
+            <tr>
+              <th scope="row">자체 폐기</th>
+              <td>재고자산 처분손실</td>
+              <td>폐기 사진·확인서</td>
+              <td>매입세액 조정 여부 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">반출 후 재판매</th>
+              <td>재고 이동</td>
+              <td>반출 내역·판매 기록</td>
+              <td>변동 없음</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">폐기 사유와 시점에 따라 부가세 매입세액 조정이 달라질 수 있습니다. 금액이 큰 경우 세무사 확인을 받으십시오.</p>
+      </div>
+
+      <p>실무에서 가장 흔한 누락은 ‘재판매 불가 반품’입니다. 정산서에는 반품으로 차감되었지만, 재고 장부에서는 빠지지 않아 기말재고가 부풀고 그만큼 원가가 남습니다. 반품 사유 코드와 재판매 가능 여부를 함께 기록해야 합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 폐기 손실은 네 가지 서류로 인정됩니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Four proofs</p>
+        <h2 id="s2-title">폐기 손실은 네 가지 서류로 인정됩니다</h2>
+        <p>버린 사실을 사진 한 장으로 남기는 것과, 서류 네 개를 갖추는 것은 다릅니다.</p>
+      </div>
+
+      <div class="aeo">
+        폐기 손실을 손금으로 인정받으려면 네 가지를 남깁니다. 첫째, 폐기 대상과 수량·원가가 적힌 폐기 명세서입니다. 둘째, 폐기 전후 사진입니다. 셋째, 폐기 확인서 또는 처리 업체의 인수증입니다. 넷째, 쿠팡 반출·폐기 신청 내역입니다. 이 네 가지가 있으면 ‘언제, 무엇을, 얼마만큼, 왜’ 버렸는지 설명할 수 있습니다. 반대로 수량만 적힌 메모는 소명이 어렵습니다. 폐기 시점은 가능하면 월 단위로 모아 처리하고, 연말에 몰아서 한 번에 정리하지 않는 편이 좋습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 폐기 손실 증빙 4종과 기록 항목</caption>
+          <thead>
+            <tr>
+              <th scope="col">증빙</th>
+              <th scope="col">기록할 것</th>
+              <th scope="col">없을 때</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">폐기 명세서</th>
+              <td>상품·수량·원가·사유</td>
+              <td>손실 금액 산정 불가</td>
+            </tr>
+            <tr>
+              <th scope="row">폐기 사진</th>
+              <td>일자·수량이 보이게</td>
+              <td>사실 입증 어려움</td>
+            </tr>
+            <tr>
+              <th scope="row">폐기 확인서·인수증</th>
+              <td>처리 업체·일자</td>
+              <td>처리 사실 소명 어려움</td>
+            </tr>
+            <tr>
+              <th scope="row">반출·폐기 신청 내역</th>
+              <td>신청일·처리 상태</td>
+              <td>쿠팡 측 자료로 보완</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">증빙 요건은 세무 조사에서 사안별로 판단됩니다. 금액이 큰 폐기는 사전에 세무사와 방법을 정하십시오.</p>
+      </div>
+
+      <p>폐기 금액이 크면 처리 방식도 비교해야 합니다. 원가 3,000만 원을 그대로 폐기하는 것과, 30% 할인으로 소진해 2,100만 원을 회수하는 것은 세금보다 현금 차이가 큽니다. 세금은 손실이 클수록 줄지만, 회수액이 0이면 남는 것도 0입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 기말재고가 틀리면 이익이 두 번 틀립니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Closing stock</p>
+        <h2 id="s3-title">기말재고가 틀리면 이익이 두 번 틀립니다</h2>
+        <p>팔리지 않은 재고를 비용으로 넣으면 다음 해 원가가 다시 올라갑니다.</p>
+      </div>
+
+      <div class="aeo">
+        기말재고는 매출원가를 조정하는 항목입니다. 매입 3억 원 중 기말재고 1,200만 원이 남았다면 매출원가는 2억 8,800만 원이 되고, 재고를 빼지 않으면 원가가 1,200만 원 크게 잡혀 이익이 줄어듭니다. 반대로 재고를 과소 계상하면 이익이 커져 세금이 늘고, 다음 해에 원가가 튀어 이익이 흔들립니다. 그래서 12월 31일 기준 재고 수량과 단가를 확정하고, 폐기·반출된 재고는 재고에서 빼야 합니다. 재고 평가 방법은 한 번 정하면 계속 써야 하므로, 첫해에 세무사와 정해 두는 편이 안전합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 기말재고 조정 예시 (매입 3억·기말재고 1,200만 원)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">재고 반영</th>
+              <th scope="col">재고 미반영</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">매입 합계</th>
+              <td>3억 원</td>
+              <td>3억 원</td>
+            </tr>
+            <tr>
+              <th scope="row">기말재고</th>
+              <td>1,200만 원</td>
+              <td>0원</td>
+            </tr>
+            <tr>
+              <th scope="row">매출원가</th>
+              <td>2억 8,800만 원</td>
+              <td>3억 원</td>
+            </tr>
+            <tr>
+              <th scope="row">이익 차이</th>
+              <td>기준</td>
+              <td>1,200만 원 과소</td>
+            </tr>
+            <tr>
+              <th scope="row">세액 차이(15% 가정)</th>
+              <td>기준</td>
+              <td>약 180만 원 과소</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">실제 세액 차이는 다른 경비와 세율 구간에 따라 달라집니다. 재고 평가는 일관성 있게 적용해야 합니다.</p>
+      </div>
+
+      <p>재고 장부는 쿠팡의 재고 화면과 맞춰야 합니다. 판매·반품·반출·폐기가 모두 반영된 수량과 장부 수량이 다르면, 차이의 원인을 월 단위로 찾아야 합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 쿠팡 반출·폐기 내역과 3개월마다 맞춥니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Reconcile</p>
+        <h2 id="s4-title">쿠팡 반출·폐기 내역과 3개월마다 맞춥니다</h2>
+        <p>플랫폼에서 처리한 폐기는 내 장부에 자동으로 오지 않습니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡에서 반출이나 폐기를 신청하면 처리 결과가 판매자센터에 남습니다. 이 내역을 3개월마다 장부와 대조합니다. 첫째, 신청일과 처리 완료일이 다른 경우 어느 달에 손실로 잡을지 정합니다. 둘째, 반출 후 재판매한 수량은 손실이 아니라 재고 이동으로 처리합니다. 셋째, 폐기 처리된 수량의 원가를 확인해 손실 금액을 확정합니다. 이 대조를 하지 않으면 플랫폼에서 이미 버린 재고가 장부에 남아 기말재고가 부풀고, 그만큼 세금이 늘어납니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 반출·폐기 대조 3단계</caption>
+          <thead>
+            <tr>
+              <th scope="col">단계</th>
+              <th scope="col">할 일</th>
+              <th scope="col">남길 기록</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1. 신청 내역 저장</th>
+              <td>판매자센터 반출·폐기 내역 내려받기</td>
+              <td>신청일·수량·상품</td>
+            </tr>
+            <tr>
+              <th scope="row">2. 처리 결과 확인</th>
+              <td>완료 여부·처리일 확인</td>
+              <td>완료일·처리 방식</td>
+            </tr>
+            <tr>
+              <th scope="row">3. 장부 반영</th>
+              <td>재고 차감·손실 계상</td>
+              <td>원가·손실 금액</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">반출과 폐기는 처리 방식이 다릅니다. 반출 후 재판매한 재고는 손실이 아닙니다.</p>
+      </div>
+
+      <p>재고 정리 자체의 절차와 비용은 <a href="blog-stock-removal-disposal.html">14편 반출·폐기</a>에서, 반품 사유별 비용 부담은 <a href="blog-return-shipping-cost.html">38편 반품 배송비</a>에서 확인할 수 있습니다. 세무 처리는 그 결과를 받아 적는 단계입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">폐기·반품 손실을 남기는 5단계</h2>
+        <p>버리기 전에 서식을 만들고, 버린 뒤에 장부에 옮깁니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>폐기 명세서 서식을 만든다</h3>
+          <p>상품·수량·원가·사유·일자를 한 줄로 적는 표를 만듭니다. 매달 같은 양식으로 씁니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>폐기 전후 사진을 남긴다</h3>
+          <p>수량이 보이게 촬영하고, 파일명에 날짜와 상품명을 넣습니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>반출·폐기 신청 내역을 저장한다</h3>
+          <p>판매자센터에서 신청·처리 내역을 내려받아 월별 폴더에 넣습니다.</p>
+          <span class="meta">월 10분</span>
+        </li>
+        <li>
+          <h3>재판매 가능 여부를 구분한다</h3>
+          <p>반품 상품은 재판매 가능·불가로 나눠, 불가만 폐기 손실로 넘깁니다.</p>
+          <span class="meta">월 30분</span>
+        </li>
+        <li>
+          <h3>분기마다 장부와 대조한다</h3>
+          <p>재고 수량·원가·손실 금액을 대조하고 차이 원인을 적습니다.</p>
+          <span class="meta">분기 1시간</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b34-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b34-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog34/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog34/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog34/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">재고 손실 처리에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>폐기를 메모로만 남깁니다.</strong> 수량만 적은 메모는 손실 금액과 사실을 입증하기 어렵습니다. 명세서·사진·확인서·신청 내역을 갖추십시오.</li>
+        <li><strong>반품을 모두 매출 차감으로만 처리합니다.</strong> 재판매 불가 반품은 재고에서 빼고 폐기 손실로 넘겨야 합니다. 그대로 두면 기말재고가 부풀어 세금이 늘어납니다.</li>
+        <li><strong>기말재고를 대충 잡습니다.</strong> 재고를 과대·과소 계상하면 이익과 세금이 흔들리고 다음 해 원가가 튑니다. 12월 31일 기준으로 확정하십시오.</li>
+        <li><strong>반출 후 재판매한 재고를 손실로 넣습니다.</strong> 반출은 재고 이동입니다. 재판매한 수량은 손실이 아니므로 판매 기록과 대조해야 합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">재고 폐기·반품 손실, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡에서 폐기한 재고도 비용으로 인정되나요?</h3>
+          <p>폐기 명세서, 사진, 확인서, 반출·폐기 신청 내역이 있으면 손금으로 인정받을 수 있습니다. 플랫폼에서 처리한 내역만으로는 수량과 원가가 확인되지 않으므로, 내 장부에 원가와 함께 기록해야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 반품된 상품은 어떻게 처리하나요?</h3>
+          <p>재판매가 가능하면 재고로 되돌리고 매출만 차감합니다. 훼손·구성품 누락으로 팔 수 없으면 재고에서 빼고 폐기 손실로 처리합니다. 반품 사유 코드와 재판매 가능 여부를 함께 기록해 두면 신고 때 구분이 쉽습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 폐기 손실로 세금이 얼마나 줄어드나요?</h3>
+          <p>원가 3,000만 원을 폐기하면 과세표준이 3,000만 원 줄어듭니다. 15~24% 구간에 걸쳐 있으면 세액이 450만~720만 원 낮아지는 효과가 있습니다. 다만 실제 절감액은 다른 경비와 세율 구간에 따라 달라집니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 기말재고는 어떻게 확정하나요?</h3>
+          <p>12월 31일 기준으로 쿠팡 재고 화면의 수량과 내 장부 수량을 대조하고, 판매·반품·반출·폐기를 모두 반영합니다. 단가는 일관된 평가 방법(총평균법 등)으로 적용하고, 첫해에 정한 방법을 계속 써야 합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>버린 재고도 서류가 있으면 비용이 됩니다. 서류가 없으면 원가만 남습니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog34/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog34/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">재고와 정산을 이어서 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">14</span>
+          <h3><a href="blog-stock-removal-disposal.html">로켓그로스 반출·폐기·재고 정리</a></h3>
+          <p class="small">90일 보관료와 반출 비용 비교, 반출 신청·회수 절차, 폐기·기부 판단.</p>
+        </article>
+        <article class="card">
+          <span class="num">30</span>
+          <h3><a href="blog-income-tax-expenses.html">쿠팡 셀러 종합소득세 — 경비 인정 항목</a></h3>
+          <p class="small">빠뜨리기 쉬운 경비 7항목과 증빙별 인정 범위, 매출 3억 장부 vs 추계 비교.</p>
+        </article>
+        <article class="card">
+          <span class="num">38</span>
+          <h3><a href="blog-return-shipping-cost.html">반품 배송비는 누가 내나 — 사유별 정리</a></h3>
+          <p class="small">사유별 부담 주체, 회수비 월 20건 무료, 반품률 5%의 월 8만 7,500원, 사유 코드 집계.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">폐기로 끝내기 전에 회수 금액을 계산하십시오</h2>
+      <p>원가와 남은 수량, 할인율만 넣으면 소진·반출·폐기의 회수 금액을 비교할 수 있습니다. 세금 효과보다 현금 회수가 먼저입니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog34/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog34/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog34/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (38편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-05. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

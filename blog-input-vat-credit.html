@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 매입세액공제 — 매입 증빙 모으는 법과 놓친 매입 찾기</title>
+<meta name="description" content="매입세액공제는 사입·물류·광고에 붙은 부가세를 빼는 절차입니다. 증빙 4종과 인정·불인정 경계, 사입처별 수취 점검표, 홈택스와 정산서를 맞추는 월 1회 루틴, 놓친 매입을 찾는 3단계를 예시 숫자로 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-input-vat-credit.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 매입세액공제 — 매입 증빙 모으는 법과 놓친 매입 찾기">
+<meta property="og:description" content="매입 4,500만 원이면 부가세 409만 원이 공제 대상입니다. 증빙 4종, 사입처 수취율 점검, 홈택스 대조 루틴.">
+<meta property="og:url" content="https://ceo475.github.io/blog-input-vat-credit.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 매입세액공제 — 매입 증빙 모으는 법과 놓친 매입 찾기">
+<meta name="twitter:description" content="매입 4,500만 원이면 부가세 409만 원이 공제 대상입니다. 증빙 4종, 사입처 수취율 점검, 홈택스 대조 루틴.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-input-vat-credit.html#post",
+      "headline": "쿠팡 매입세액공제 — 매입 증빙 모으는 법과 놓친 매입 찾기",
+      "description": "매입세액공제는 사입·물류·광고에 붙은 부가세를 빼는 절차입니다. 증빙 4종과 인정·불인정 경계, 사입처별 수취 점검표, 홈택스와 정산서를 맞추는 월 1회 루틴, 놓친 매입을 찾는 3단계를 예시 숫자로 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "articleSection": "수수료·정산·세무",
+      "keywords": [
+        "쿠팡 매입세액공제",
+        "매입세액 공제 증빙",
+        "사업용 카드 부가세",
+        "부가세 환급",
+        "쿠팡 셀러 부가세",
+        "세금계산서 수취"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-input-vat-credit.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "매입세액공제"
+        },
+        {
+          "@type": "Thing",
+          "name": "적격증빙"
+        },
+        {
+          "@type": "Thing",
+          "name": "부가세 신고"
+        },
+        {
+          "@type": "Thing",
+          "name": "환급"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-input-vat-credit.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "매입세액공제",
+          "item": "https://ceo475.github.io/blog-input-vat-credit.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-input-vat-credit.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "매입세액공제와 경비 처리는 같은 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "다릅니다. 경비 처리는 소득세를 줄이는 절차이고, 매입세액 공제는 부가세를 줄이는 절차입니다. 간이영수증처럼 경비로는 인정되지만 부가세 공제는 안 되는 증빙이 있고, 반대로 공제는 되지만 비용 인정이 제한되는 항목도 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자도 매입세액을 공제받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "간이과세자는 매입세액을 전액 공제받지 못하고 일부만 인정됩니다. 그래서 사입 규모가 큰 셀러는 일반과세가 유리할 수 있습니다. 과세유형에 따른 차이는 29편에서 마진율 16.5% 기준으로 계산했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세를 환급받으려면 어떻게 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매입세액이 매출세액보다 크면 환급이 발생합니다. 재고를 많이 사들이거나 설비를 투자한 시기에 생기며, 신고 시 환급 신청을 해야 합니다. 환급은 증빙 검증을 거치므로 세금계산서와 지급 내역을 정확히 남겨야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡 판매수수료도 매입세액 공제가 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수수료에 대한 세금계산서를 받으면 공제 대상입니다. 다만 정산서에 차감된 금액과 계산서 발급 시점이 다를 수 있으므로, 월 단위로 대조해 누락을 확인하십시오. 발급 주체와 방향은 31편에서 정리했습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b32-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>매입세액공제</span>
+      </nav>
+      <p class="hero-badge">블로그 32편 · 매입세액공제</p>
+      <h1 id="b32-title">쿠팡 매입세액공제<span class="accent">증빙 모으는 법</span></h1>
+      <p class="lead">부가세는 판매자가 대신 걷는 돈입니다. 매입에서 낸 부가세를 빼지 않으면 그만큼 내 돈이 나갑니다.</p>
+
+      <div class="answer-block">
+        <p><strong>매입세액공제는 사입·물류·광고에 붙은 부가세를 매출세액에서 빼는 절차입니다.</strong><br>
+        매입 4,500만 원이면 부가세 409만 원이 공제 대상이 되어 납부액이 줄어듭니다.<br>
+        사입처의 세금계산서 수취율이 70% 아래면 공제보다 원가 손실이 더 커집니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog32/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog32/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-05 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 공제는 매입에 붙은 부가세를 빼는 일입니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The math</p>
+        <h2 id="s1-title">공제는 매입에 붙은 부가세를 빼는 일입니다</h2>
+        <p>매출세액에서 매입세액을 빼면 실제로 낼 돈이 남습니다.</p>
+      </div>
+
+      <div class="aeo">
+        부가세 신고는 매출세액에서 매입세액을 빼는 구조입니다. 부가세 포함 매출 1억 원이면 공급가액 9,090만 원, 매출세액 909만 원입니다. 여기서 매입 4,500만 원(부가세 포함)의 매입세액 409만 원을 빼면 납부세액은 500만 원이 됩니다. 만약 매입 증빙이 없어 공제를 못 받으면 909만 원을 그대로 내야 하므로 차액 409만 원이 고스란히 손실입니다. 그래서 매입 증빙은 ‘세무 서류’가 아니라 ‘현금’입니다. 사입 규모가 클수록 수취율 10%p 차이가 수십만 원을 만듭니다. 공제 대상은 사입 원가뿐 아니라 물류비, 광고비, 포장재, 임차료, 통신비까지 넓습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 매입세액 공제 전후 납부액 (매출 1억·매입 4,500만 원 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">금액</th>
+              <th scope="col">계산</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">매출(부가세 포함)</th>
+              <td>1억 원</td>
+              <td>공급가액 9,090만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">매출세액</th>
+              <td>909만 원</td>
+              <td>공급가액 × 10%</td>
+            </tr>
+            <tr>
+              <th scope="row">매입(부가세 포함)</th>
+              <td>4,500만 원</td>
+              <td>공급가액 4,090만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">매입세액 공제</th>
+              <td>409만 원</td>
+              <td>공급가액 × 10%</td>
+            </tr>
+            <tr>
+              <th scope="row">납부세액</th>
+              <td>500만 원</td>
+              <td>909만 − 409만</td>
+            </tr>
+            <tr>
+              <th scope="row">공제 누락 시</th>
+              <td>909만 원</td>
+              <td>409만 원 손실</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">부가세 포함 금액을 1.1로 나눈 예시입니다. 실제 공제는 업종·과세유형·증빙에 따라 달라집니다.</p>
+      </div>
+
+      <p>숫자로 보면 공제의 성격이 분명해집니다. 매출세액은 내 돈이 아니지만, 매입세액을 못 빼면 내 돈으로 메워야 합니다. 사입처를 고를 때 단가 3% 차이보다 세금계산서 발급 여부가 더 큰 차이를 만드는 이유입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 증빙 네 종류와 인정·불인정 경계 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Four proofs</p>
+        <h2 id="s2-title">증빙 네 종류와 인정·불인정 경계</h2>
+        <p>같은 결제라도 증빙이 무엇이냐에 따라 공제가 되고 안 됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        매입세액 공제에 쓰는 증빙은 네 가지입니다. 세금계산서, 계산서(면세 매입), 사업용 신용카드 매출전표, 사업용 현금영수증입니다. 이 네 가지는 매입세액이 표시되어 있어 그대로 공제됩니다. 반면 간이영수증, 무증빙 계좌이체, 개인카드(사업용 미등록)는 공제 대상이 아닙니다. 면세 매입(부가세가 없는 농수산물 등)도 공제되지 않습니다. 접대비·비영업용 승용차 관련 매입은 공제가 제한됩니다. 결제 전에 ‘이 거래가 세금계산서를 주는 곳인가’를 확인하는 것이 가장 확실한 방법입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 증빙별 매입세액 공제 여부</caption>
+          <thead>
+            <tr>
+              <th scope="col">증빙</th>
+              <th scope="col">공제</th>
+              <th scope="col">비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">세금계산서</th>
+              <td>가능</td>
+              <td>사업자번호 일치 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">계산서(면세)</th>
+              <td>불가</td>
+              <td>면세 매입은 공제 대상 아님</td>
+            </tr>
+            <tr>
+              <th scope="row">사업용 신용카드</th>
+              <td>가능</td>
+              <td>홈택스 카드 등록 필요</td>
+            </tr>
+            <tr>
+              <th scope="row">사업용 현금영수증</th>
+              <td>가능</td>
+              <td>사업자번호로 발급</td>
+            </tr>
+            <tr>
+              <th scope="row">간이영수증</th>
+              <td>불가</td>
+              <td>경비 인정과 별개</td>
+            </tr>
+            <tr>
+              <th scope="row">무증빙 계좌이체</th>
+              <td>불가</td>
+              <td>거래명세서로도 공제 불가</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">공제 배제 항목(접대비·비영업용 승용차 등)은 별도 규정을 따릅니다. 판단이 어려우면 세무사 확인을 받으십시오.</p>
+      </div>
+
+      <p>‘경비로 인정’과 ‘부가세 공제’는 다릅니다. 간이영수증은 3만 원 이하라면 소득세 경비로는 인정될 수 있지만, 부가세 공제는 되지 않습니다. 두 기준을 같은 표에 놓고 보면 어떤 증빙을 받아야 하는지 분명해집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 사입처 수취율이 원가의 10%를 좌우합니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Vendor check</p>
+        <h2 id="s3-title">사입처 수취율이 원가의 10%를 좌우합니다</h2>
+        <p>도매상가 현금 거래는 싸 보이지만, 공제를 포기하면 10%가 붙습니다.</p>
+      </div>
+
+      <div class="aeo">
+        사입처를 고를 때는 단가와 함께 세금계산서 발급 여부를 확인해야 합니다. 세금계산서를 주는 도매처에서 4,500원에 사는 것과, 주지 않는 곳에서 4,100원에 사는 것을 비교하면 후자가 9% 싸 보이지만 부가세 372원을 공제받지 못해 실질 원가는 4,100원 그대로입니다. 전자는 4,500원에 부가세 409원을 공제받아 실질 4,091원입니다. 즉 발급처가 오히려 쌉니다. 도매상가·사입대행·해외 소싱은 발급 형태가 다르므로, 거래 전에 ‘세금계산서 발급 가능 여부’와 ‘발급 시기’를 문자로 남겨 두십시오.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 사입처 유형별 세금계산서 발급과 실질 원가 비교 (예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">사입처</th>
+              <th scope="col">표시 단가</th>
+              <th scope="col">부가세 공제</th>
+              <th scope="col">실질 원가</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">세금계산서 발급 도매처</th>
+              <td>4,500원</td>
+              <td>409원</td>
+              <td>4,091원</td>
+            </tr>
+            <tr>
+              <th scope="row">미발급 도매처</th>
+              <td>4,100원</td>
+              <td>0원</td>
+              <td>4,100원</td>
+            </tr>
+            <tr>
+              <th scope="row">사업용 카드 결제 도매상가</th>
+              <td>4,500원</td>
+              <td>409원</td>
+              <td>4,091원</td>
+            </tr>
+            <tr>
+              <th scope="row">해외 직구(목록통관)</th>
+              <td>3,900원</td>
+              <td>0원(관세·부가세 별도)</td>
+              <td>3,900원+</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">해외 소싱은 관세·수입 부가세가 별도로 붙습니다. 실질 원가는 21편 랜딩코스트 계산으로 확인하십시오.</p>
+      </div>
+
+      <p>수취율이 낮은 사입처는 두 갈래로 처리합니다. 발급이 가능한데 안 받은 것이라면 다음 거래부터 요청하고, 과거분은 발급 기한이 지나지 않은 건만 소급 요청합니다. 발급 자체가 안 되는 곳이라면 단가를 다시 협상해 10% 차이를 반영하거나 거래처를 바꿉니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 월 1회 홈택스와 정산서를 맞춥니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Monthly routine</p>
+        <h2 id="s4-title">월 1회 홈택스와 정산서를 맞춥니다</h2>
+        <p>신고 때 몰아서 찾으면 대부분 포기하게 됩니다. 30분 루틴이면 충분합니다.</p>
+      </div>
+
+      <div class="aeo">
+        매입세액 누락을 막는 루틴은 세 단계입니다. 첫째, 매달 홈택스에서 매입세액 공제 내역을 내려받아 합계를 확인합니다. 둘째, 정산서의 판매수수료·물류비·보관료와 광고센터 결제 내역을 같은 표에 넣고, 홈택스에 없는 항목을 찾습니다. 셋째, 빠진 항목의 발급처에 세금계산서를 요청합니다. 이 루틴을 월 단위로 돌리면 신고 직전에 12개월치를 뒤지지 않아도 됩니다. 특히 광고비는 결제 시점과 계산서 발급 시점이 달라 누락이 잦으므로, 광고센터 결제 내역을 기준으로 대조하는 편이 정확합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 월 1회 대조표 (예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">기준 자료</th>
+              <th scope="col">확인할 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">사입</th>
+              <td>세금계산서·카드</td>
+              <td>수취율·단가 변동</td>
+            </tr>
+            <tr>
+              <th scope="row">판매수수료</th>
+              <td>정산서</td>
+              <td>부가세 포함 차감액</td>
+            </tr>
+            <tr>
+              <th scope="row">물류비·보관료</th>
+              <td>정산서</td>
+              <td>항목별 합계</td>
+            </tr>
+            <tr>
+              <th scope="row">광고비</th>
+              <td>광고센터·세금계산서</td>
+              <td>월 합계 일치</td>
+            </tr>
+            <tr>
+              <th scope="row">포장재·기타</th>
+              <td>카드·현금영수증</td>
+              <td>사업용 등록 여부</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">정산서와 홈택스 자료의 기간 기준이 다를 수 있습니다. 월 단위로 맞춰 비교하고, 차이는 다음 달에 확인하십시오.</p>
+      </div>
+
+      <p>놓친 매입을 찾는 순서는 ‘금액 큰 것부터’입니다. 사입, 판매수수료, 물류비, 광고비 순으로 보면 대부분의 누락이 걸립니다. 소액 포장재는 마지막에 봅니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">매입세액 공제를 살리는 5단계</h2>
+        <p>사기 전에 묻고, 받은 뒤에 확인하고, 달마다 대조합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>사입처에 발급 여부를 먼저 묻는다</h3>
+          <p>거래 전에 세금계산서 발급 가능 여부와 발급 시기를 문자로 확인합니다. 안 되면 단가를 다시 봅니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>사업용 카드와 계좌를 분리한다</h3>
+          <p>사입·광고·포장재 결제를 사업용으로 통일하고 홈택스에 카드를 등록합니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>매달 홈택스 매입 내역을 내려받는다</h3>
+          <p>매입세액 공제 내역을 저장하고 합계를 표에 적습니다.</p>
+          <span class="meta">월 10분</span>
+        </li>
+        <li>
+          <h3>정산서·광고비와 대조한다</h3>
+          <p>수수료·물류비·광고비가 홈택스에 있는지 확인하고 빠진 항목을 적습니다.</p>
+          <span class="meta">월 20분</span>
+        </li>
+        <li>
+          <h3>빠진 계산서를 요청한다</h3>
+          <p>발급 기한이 남은 건은 즉시 요청하고, 안 되는 건은 원가 협상으로 반영합니다.</p>
+          <span class="meta">월 20분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b32-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b32-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog32/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog32/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog32/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">매입세액공제에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>간이영수증으로 공제를 받으려 합니다.</strong> 간이영수증은 소득세 경비로도 3만 원까지만 인정되고, 부가세 공제는 되지 않습니다. 세금계산서나 카드 증빙이 필요합니다.</li>
+        <li><strong>개인카드를 사업용으로 등록하지 않습니다.</strong> 등록하지 않은 카드 결제는 공제 대상에서 빠집니다. 홈택스에서 사업용 카드로 등록하십시오.</li>
+        <li><strong>단가만 보고 미발급처에서 삽니다.</strong> 4,100원 미발급과 4,500원 발급은 실질 원가가 4,100원과 4,091원으로 거의 같습니다. 발급처가 오히려 유리합니다.</li>
+        <li><strong>광고비 계산서를 놓칩니다.</strong> 광고비는 결제 시점과 발급 시점이 달라 누락이 잦습니다. 광고센터 내역과 월 단위로 대조하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">매입세액공제, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 매입세액공제와 경비 처리는 같은 건가요?</h3>
+          <p>다릅니다. 경비 처리는 소득세를 줄이는 절차이고, 매입세액 공제는 부가세를 줄이는 절차입니다. 간이영수증처럼 경비로는 인정되지만 부가세 공제는 안 되는 증빙이 있고, 반대로 공제는 되지만 비용 인정이 제한되는 항목도 있습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 간이과세자도 매입세액을 공제받을 수 있나요?</h3>
+          <p>간이과세자는 매입세액을 전액 공제받지 못하고 일부만 인정됩니다. 그래서 사입 규모가 큰 셀러는 일반과세가 유리할 수 있습니다. 과세유형에 따른 차이는 29편에서 마진율 16.5% 기준으로 계산했습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 부가세를 환급받으려면 어떻게 해야 하나요?</h3>
+          <p>매입세액이 매출세액보다 크면 환급이 발생합니다. 재고를 많이 사들이거나 설비를 투자한 시기에 생기며, 신고 시 환급 신청을 해야 합니다. 환급은 증빙 검증을 거치므로 세금계산서와 지급 내역을 정확히 남겨야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡 판매수수료도 매입세액 공제가 되나요?</h3>
+          <p>수수료에 대한 세금계산서를 받으면 공제 대상입니다. 다만 정산서에 차감된 금액과 계산서 발급 시점이 다를 수 있으므로, 월 단위로 대조해 누락을 확인하십시오. 발급 주체와 방향은 31편에서 정리했습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>매입 증빙은 서류가 아니라 현금입니다. 수취율 10%p가 원가의 1%를 바꿉니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog32/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog32/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">부가세를 이어서 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">30</span>
+          <h3><a href="blog-income-tax-expenses.html">쿠팡 셀러 종합소득세 — 경비 인정 항목</a></h3>
+          <p class="small">빠뜨리기 쉬운 경비 7항목과 증빙별 인정 범위, 매출 3억 장부 vs 추계 비교.</p>
+        </article>
+        <article class="card">
+          <span class="num">29</span>
+          <h3><a href="blog-vat-simplified-vs-general.html">간이과세 vs 일반과세 — 마진율 16.5% 손익분기</a></h3>
+          <p class="small">매출 1억·마진율별 부가세 비교와 쿠팡 정산 구조의 함정 4가지, 1월 전환 절차.</p>
+        </article>
+        <article class="card">
+          <span class="num">33</span>
+          <h3><a href="blog-ad-cost-tax.html">쿠팡 광고비 세무 — 증빙과 손익분기 ROAS</a></h3>
+          <p class="small">월 100만 원의 부가세 9만 원, 청구서·카드 대조, 마진율별 손익분기 ROAS 표.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">사입 단가와 공제를 같은 표에 놓고 보십시오</h2>
+      <p>판매가와 원가, 수수료율만 넣으면 건당 마진이 나옵니다. 부가세 공제까지 반영한 실질 원가로 비교해야 사입처 선택이 맞습니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog32/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog32/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog32/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (38편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-05. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

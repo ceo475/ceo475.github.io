@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 정산금 세금계산서 — 발급 대상과 시기, 대조 방법</title>
+<meta name="description" content="세금계산서는 정산금이 아니라 상품을 공급한 시점을 기준으로 발급합니다. 계약 구조에 따른 발급 방향, 공급시기와 다음 달 10일 기한, 반품·취소 시 수정세금계산서, 정산서와 3개월 대조 순서를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-tax-invoice-issue.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 정산금 세금계산서 — 발급 대상과 시기, 대조 방법">
+<meta property="og:description" content="공급시기가 속한 달의 다음 달 10일이 발급 기한입니다. 계약 구조별 발급 방향, 수정세금계산서 6사유, 정산서 대조 3단계.">
+<meta property="og:url" content="https://ceo475.github.io/blog-tax-invoice-issue.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 정산금 세금계산서 — 발급 대상과 시기, 대조 방법">
+<meta name="twitter:description" content="공급시기가 속한 달의 다음 달 10일이 발급 기한입니다. 계약 구조별 발급 방향, 수정세금계산서 6사유, 정산서 대조 3단계.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-tax-invoice-issue.html#post",
+      "headline": "쿠팡 정산금 세금계산서 — 발급 대상과 시기, 대조 방법",
+      "description": "세금계산서는 정산금이 아니라 상품을 공급한 시점을 기준으로 발급합니다. 계약 구조에 따른 발급 방향, 공급시기와 다음 달 10일 기한, 반품·취소 시 수정세금계산서, 정산서와 3개월 대조 순서를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "articleSection": "수수료·정산·세무",
+      "keywords": [
+        "쿠팡 세금계산서",
+        "정산금 세금계산서",
+        "전자세금계산서 발급 기한",
+        "수정세금계산서",
+        "쿠팡 부가세",
+        "매출 세금계산서"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-tax-invoice-issue.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "세금계산서"
+        },
+        {
+          "@type": "Thing",
+          "name": "공급시기"
+        },
+        {
+          "@type": "Thing",
+          "name": "수정세금계산서"
+        },
+        {
+          "@type": "Thing",
+          "name": "정산 대조"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-tax-invoice-issue.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "정산금 세금계산서",
+          "item": "https://ceo475.github.io/blog-tax-invoice-issue.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-tax-invoice-issue.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "간이과세자도 세금계산서를 발급하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원칙적으로 간이과세자는 발급 의무가 없지만, 거래처가 요구하거나 일정 규모 이상이면 발급해야 하는 경우가 있습니다. 발급하면 매출세액이 늘어 부담이 커질 수 있으므로, 거래 조건과 과세유형을 함께 보고 세무사와 상의하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산금을 받지 못했는데 세금계산서를 발급해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "발급 시기는 입금이 아니라 공급시기를 따릅니다. 상품이 인도되었다면 정산이 늦어져도 기한 안에 발급해야 합니다. 다만 계약 해제나 미공급이 확인되면 수정세금계산서로 정리할 수 있으므로, 정산 지연 사유를 문서로 남겨 두십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반품이 다음 달에 확정되면 어느 달에 수정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "반품이 발생한 달에 수정세금계산서를 발급하는 것이 원칙입니다. 정산서에는 회수 완료 시점에 차감되므로 한 달 차이가 날 수 있습니다. 3개월 단위로 대조하면 차이가 해소되는 것을 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡이 발급한 계산서와 정산서 금액이 다릅니다.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "차감 항목(프로모션·반품·페널티)이 계산서 발급 시점과 정산 시점에서 다르게 반영될 수 있습니다. 정산 상세 내역을 내려받아 항목별로 비교하고, 차이가 계속되면 문의로 확인하십시오. 금액이 큰 경우 세무사에게 함께 검토를 요청하십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b31-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>정산금 세금계산서</span>
+      </nav>
+      <p class="hero-badge">블로그 31편 · 정산금 세금계산서</p>
+      <h1 id="b31-title">쿠팡 정산금 세금계산서<span class="accent">발급 시기와 대조</span></h1>
+      <p class="lead">정산금이 들어온 날과 세금계산서 발급일은 다릅니다. 이 차이를 모르면 신고가 어긋납니다.</p>
+
+      <div class="answer-block">
+        <p><strong>세금계산서는 정산금 입금일이 아니라 상품 공급시기를 기준으로 발급합니다.</strong><br>
+        발급 기한은 공급시기가 속한 달의 다음 달 10일이고 전자발급이 원칙입니다.<br>
+        반품·취소는 수정세금계산서로 맞추고, 정산서 합계와 3개월마다 대조합니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog31/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog31/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-05 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 누가 누구에게 발급하는지는 계약 구조가 정합니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Who issues</p>
+        <h2 id="s1-title">누가 누구에게 발급하는지는 계약 구조가 정합니다</h2>
+        <p>같은 쿠팡이라도 거래 형태에 따라 발급 방향이 반대가 됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        세금계산서 발급 방향은 쿠팡과 맺은 계약 형태에 따라 달라집니다. 쿠팡이 상품을 매입해 판매하는 구조라면 판매자가 쿠팡에 매출 세금계산서를 발급하고, 쿠팡은 판매수수료와 물류비에 대한 세금계산서를 판매자에게 발급합니다. 판매대행 구조라면 방향이 반대로 정리될 수 있습니다. 그래서 첫 단계는 Wing의 정산·세금계산서 메뉴와 계약서에서 ‘내가 발급하는 것’과 ‘받는 것’을 확인하는 일입니다. 방향을 확인한 뒤에는 어느 쪽이든 같은 규칙이 적용됩니다. 공급시기, 다음 달 10일 기한, 수정세금계산서, 정산서 대조입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 거래 구조별 세금계산서 발급 방향 (계약서·Wing에서 확인 필요)</caption>
+          <thead>
+            <tr>
+              <th scope="col">거래 구조</th>
+              <th scope="col">상품 대금</th>
+              <th scope="col">수수료·물류비</th>
+              <th scope="col">확인처</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">쿠팡 매입(직매입형)</th>
+              <td>판매자 → 쿠팡 발급</td>
+              <td>쿠팡 → 판매자 발급</td>
+              <td>Wing 세금계산서 메뉴</td>
+            </tr>
+            <tr>
+              <th scope="row">판매대행(위탁형)</th>
+              <td>계약 조건에 따름</td>
+              <td>판매자 → 쿠팡 발급</td>
+              <td>계약서·정산서</td>
+            </tr>
+            <tr>
+              <th scope="row">로켓그로스</th>
+              <td>계약 조건에 따름</td>
+              <td>쿠팡 → 판매자 발급</td>
+              <td>정산서 항목</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">거래 구조와 발급 주체는 계약에 따라 다르며 변경될 수 있습니다. 발급 전 계약서와 Wing 안내를 확인하고, 판단이 어려우면 세무사에게 문의하십시오.</p>
+      </div>
+
+      <p>방향을 헷갈리면 부가세 신고에서 매출과 매입이 뒤바뀝니다. 매출로 잡아야 할 금액을 매입으로 넣으면 과소신고가 되고, 반대면 세금을 더 냅니다. 첫해에는 첫 세금계산서 두 장을 나란히 놓고 어느 쪽이 매출인지 표시해 두는 편이 안전합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 공급시기와 발급 기한을 나눠서 봅니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Supply date</p>
+        <h2 id="s2-title">공급시기와 발급 기한을 나눠서 봅니다</h2>
+        <p>배송이 끝난 날, 구매가 확정된 날, 정산이 된 날이 각각 다릅니다.</p>
+      </div>
+
+      <div class="aeo">
+        세금계산서의 공급시기는 재화가 인도되는 때를 기준으로 판단합니다. 쿠팡 판매에서는 배송 완료 또는 구매확정 시점이 기준이 되고, 월 단위로 합산해 발급하는 방식이 쓰이기도 합니다. 발급 기한은 공급시기가 속한 달의 다음 달 10일입니다. 예를 들어 11월에 공급된 건은 12월 10일까지 발급합니다. 전자세금계산서로 발급하는 것이 원칙이고, 발급 후에는 국세청 전송 여부를 확인해야 합니다. 정산금 입금일은 공급시기와 다르므로, 입금일을 기준으로 신고 시기를 잡으면 달이 어긋납니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 공급시기와 발급 기한 (예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">기준</th>
+              <th scope="col">예시</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">공급시기</th>
+              <td>재화 인도·구매확정</td>
+              <td>11월 18일 배송 완료</td>
+            </tr>
+            <tr>
+              <th scope="row">발급 기한</th>
+              <td>다음 달 10일</td>
+              <td>12월 10일</td>
+            </tr>
+            <tr>
+              <th scope="row">정산금 입금</th>
+              <td>주정산·월정산 주기</td>
+              <td>12월 중순~말</td>
+            </tr>
+            <tr>
+              <th scope="row">신고 반영</th>
+              <td>공급시기 기준 과세기간</td>
+              <td>2기(7~12월) 예정신고</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">정산 방식과 과세기간은 판매자별 계약·신고 유형에 따라 다릅니다. 실제 일정은 Wing 정산 내역과 세무사 확인으로 확정하십시오.</p>
+      </div>
+
+      <p>정산이 늦어져 입금이 다음 달로 넘어가도 세금계산서 발급 시기는 공급시기를 따릅니다. 입금일 기준으로 발급일을 미루면 가산세 대상이 될 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 반품·취소는 수정세금계산서로 맞춥니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Correction</p>
+        <h2 id="s3-title">반품·취소는 수정세금계산서로 맞춥니다</h2>
+        <p>환불이 생기면 원래 계산서를 고치는 것이 아니라 수정 계산서를 발급합니다.</p>
+      </div>
+
+      <div class="aeo">
+        반품이나 취소로 공급가액이 줄면 수정세금계산서를 발급합니다. 사유는 계약 해제·환불, 공급가액 변동(에누리·할인), 반품(환입), 이중발급, 착오 발급, 재화·용역 미공급 등으로 나뉘고 사유별로 발급 시기가 다릅니다. 반품은 반품이 발생한 달에, 공급가액 변동은 변경된 달에 발급하는 식입니다. 수정세금계산서를 발급하지 않으면 매출이 실제보다 크게 남아 부가세와 소득세를 더 내게 됩니다. 반대로 반품이 잦은 상품은 수정 발급 건수가 많아지므로, 월 단위로 반품 내역을 모아 한 번에 정리하는 편이 효율적입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 수정세금계산서 사유와 발급 시기 (일반 원칙)</caption>
+          <thead>
+            <tr>
+              <th scope="col">사유</th>
+              <th scope="col">발급 시기</th>
+              <th scope="col">쿠팡에서 생기는 경우</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">계약 해제·환불</th>
+              <td>해제일이 속한 달</td>
+              <td>주문 취소·환불</td>
+            </tr>
+            <tr>
+              <th scope="row">공급가액 변동</th>
+              <td>변동일이 속한 달</td>
+              <td>할인·에누리 정산</td>
+            </tr>
+            <tr>
+              <th scope="row">반품(환입)</th>
+              <td>반품일이 속한 달</td>
+              <td>반품 회수 완료</td>
+            </tr>
+            <tr>
+              <th scope="row">이중 발급</th>
+              <td>즉시</td>
+              <td>월 합산 중복</td>
+            </tr>
+            <tr>
+              <th scope="row">착오 발급</th>
+              <td>즉시</td>
+              <td>금액·상호 오류</td>
+            </tr>
+            <tr>
+              <th scope="row">미공급</th>
+              <td>즉시</td>
+              <td>결제 후 미출고</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">사유별 발급 시기와 방법은 부가가치세법 시행령과 국세청 안내를 따릅니다. 금액이 큰 경우 세무사 확인을 받으십시오.</p>
+      </div>
+
+      <p>실무에서는 반품 사유 코드를 정산서와 맞춰 두는 것이 중요합니다. ‘단순변심’과 ‘불량’은 비용 부담 주체가 다르고, 수정세금계산서 발급 대상 여부도 달라질 수 있습니다. 사유별 배송비 부담은 <a href="blog-return-shipping-cost.html">38편 반품 배송비</a>에 정리했습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 정산서와 3개월마다 대조합니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Reconcile</p>
+        <h2 id="s4-title">정산서와 3개월마다 대조합니다</h2>
+        <p>금액이 맞지 않는 채로 1년이 지나면 어디서 틀렸는지 찾을 수 없습니다.</p>
+      </div>
+
+      <div class="aeo">
+        정산서와 세금계산서는 세 줄로 대조합니다. 첫째, 정산서의 판매 금액 합계와 발급한 매출 세금계산서의 공급가액·부가세 합계가 맞는지 봅니다. 둘째, 정산서에서 차감된 판매수수료·물류비·보관료가 받은 매입 세금계산서와 일치하는지 확인합니다. 셋째, 반품·취소로 차감된 금액이 수정세금계산서로 반영됐는지 봅니다. 세 줄이 맞지 않으면 그 달의 정산 내역을 항목별로 내려받아 원인을 찾습니다. 3개월마다 한 번씩 대조하면 연말에 몰아서 하는 것보다 훨씬 빨리 끝납니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 정산서·세금계산서 대조표</caption>
+          <thead>
+            <tr>
+              <th scope="col">대조 항목</th>
+              <th scope="col">정산서</th>
+              <th scope="col">세금계산서</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">상품 판매</th>
+              <td>판매 금액 합계</td>
+              <td>매출 계산서 공급가액+부가세</td>
+            </tr>
+            <tr>
+              <th scope="row">판매수수료</th>
+              <td>차감액</td>
+              <td>받은 매입 계산서</td>
+            </tr>
+            <tr>
+              <th scope="row">물류비·보관료</th>
+              <td>차감액</td>
+              <td>받은 매입 계산서</td>
+            </tr>
+            <tr>
+              <th scope="row">반품·취소</th>
+              <td>차감액</td>
+              <td>수정 계산서(-)</td>
+            </tr>
+            <tr>
+              <th scope="row">실지급액</th>
+              <td>정산금</td>
+              <td>위 항목의 합과 일치</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">정산서 항목명은 변경될 수 있습니다. 금액이 맞지 않으면 월 단위 상세 내역을 내려받아 항목별로 비교하십시오.</p>
+      </div>
+
+      <p>대조에서 자주 나오는 차이는 반품 시점입니다. 정산서에는 회수 완료 시점에 차감되지만 세금계산서는 반품 발생 시점에 수정되므로, 월말에 반품이 몰리면 한 달 차이가 생깁니다. 이 차이는 다음 달에 해소되므로, 3개월 단위로 보면 사라집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">세금계산서를 맞추는 5단계</h2>
+        <p>방향 확인, 기한, 수정, 대조. 네 가지를 순서대로 하면 신고가 흔들리지 않습니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>내가 발급하는 것과 받는 것을 확인한다</h3>
+          <p>Wing 세금계산서 메뉴와 계약서에서 매출·매입 방향을 확인해 표에 적습니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>공급시기 기준으로 월을 나눈다</h3>
+          <p>배송 완료·구매확정 일자를 기준으로 월별 매출을 만듭니다. 정산 입금일과 구분합니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>다음 달 10일 전에 발급한다</h3>
+          <p>전자세금계산서로 발급하고 국세청 전송 여부를 확인합니다. 발급 내역을 월별로 저장합니다.</p>
+          <span class="meta">월 20분</span>
+        </li>
+        <li>
+          <h3>반품·취소를 수정 계산서로 정리한다</h3>
+          <p>월 단위로 반품 내역을 모아 사유별로 수정 계산서를 발급합니다.</p>
+          <span class="meta">월 30분</span>
+        </li>
+        <li>
+          <h3>3개월마다 정산서와 대조한다</h3>
+          <p>판매·수수료·물류비·반품 네 줄을 대조하고 차이 원인을 기록합니다.</p>
+          <span class="meta">분기 1시간</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b31-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b31-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog31/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog31/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog31/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">세금계산서에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>정산금 입금일을 공급시기로 봅니다.</strong> 공급시기는 재화 인도·구매확정 시점입니다. 입금일 기준으로 발급하면 월이 어긋나 가산세가 붙을 수 있습니다.</li>
+        <li><strong>반품을 계산서에 반영하지 않습니다.</strong> 수정세금계산서를 발급하지 않으면 매출이 실제보다 남아 부가세를 더 냅니다. 월 단위로 정리하십시오.</li>
+        <li><strong>발급만 하고 전송을 확인하지 않습니다.</strong> 전자세금계산서는 국세청 전송까지 확인해야 합니다. 전송 실패는 발급하지 않은 것으로 처리될 수 있습니다.</li>
+        <li><strong>정산서와 대조하지 않습니다.</strong> 금액 차이를 1년 뒤에 찾으면 원인을 알 수 없습니다. 3개월마다 네 줄만 대조하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">정산금 세금계산서, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 간이과세자도 세금계산서를 발급하나요?</h3>
+          <p>원칙적으로 간이과세자는 발급 의무가 없지만, 거래처가 요구하거나 일정 규모 이상이면 발급해야 하는 경우가 있습니다. 발급하면 매출세액이 늘어 부담이 커질 수 있으므로, 거래 조건과 과세유형을 함께 보고 세무사와 상의하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 정산금을 받지 못했는데 세금계산서를 발급해야 하나요?</h3>
+          <p>발급 시기는 입금이 아니라 공급시기를 따릅니다. 상품이 인도되었다면 정산이 늦어져도 기한 안에 발급해야 합니다. 다만 계약 해제나 미공급이 확인되면 수정세금계산서로 정리할 수 있으므로, 정산 지연 사유를 문서로 남겨 두십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 반품이 다음 달에 확정되면 어느 달에 수정하나요?</h3>
+          <p>반품이 발생한 달에 수정세금계산서를 발급하는 것이 원칙입니다. 정산서에는 회수 완료 시점에 차감되므로 한 달 차이가 날 수 있습니다. 3개월 단위로 대조하면 차이가 해소되는 것을 확인할 수 있습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡이 발급한 계산서와 정산서 금액이 다릅니다.</h3>
+          <p>차감 항목(프로모션·반품·페널티)이 계산서 발급 시점과 정산 시점에서 다르게 반영될 수 있습니다. 정산 상세 내역을 내려받아 항목별로 비교하고, 차이가 계속되면 문의로 확인하십시오. 금액이 큰 경우 세무사에게 함께 검토를 요청하십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>세금계산서는 정산금이 아니라 공급한 날에 맞춰 발급합니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog31/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog31/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">정산과 세무를 이어서 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">32</span>
+          <h3><a href="blog-input-vat-credit.html">쿠팡 매입세액공제 — 증빙과 수취율 점검</a></h3>
+          <p class="small">매입 4,500만 원의 공제 409만 원, 증빙 4종, 사입처별 실질 원가, 월 1회 대조 루틴.</p>
+        </article>
+        <article class="card">
+          <span class="num">35</span>
+          <h3><a href="blog-settlement-delay.html">쿠팡 정산금 지연 — 확인 순서와 문의</a></h3>
+          <p class="small">정산 주기·확정 상태·차감·계좌·서류 다섯 갈래 확인과 문의 문장, 재문의 시점.</p>
+        </article>
+        <article class="card">
+          <span class="num">30</span>
+          <h3><a href="blog-income-tax-expenses.html">쿠팡 셀러 종합소득세 — 경비 인정 항목</a></h3>
+          <p class="small">빠뜨리기 쉬운 경비 7항목과 증빙별 인정 범위, 매출 3억 장부 vs 추계 비교.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">매출과 수수료를 같은 표에서 확인하십시오</h2>
+      <p>판매가와 원가, 수수료율만 넣으면 건당 정산 구조가 보입니다. 세금계산서를 대조할 때 어느 금액이 매출이고 어느 금액이 차감인지 먼저 구분하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog31/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog31/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog31/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (38편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-05. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>
