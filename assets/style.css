@@ -1101,6 +1101,12 @@ button.btn { font-family: inherit; }
 .scope-list li:last-child { border-bottom: 0; }
 .scope-list b { color: var(--ink); }
 
+/* 그리드 칸 안의 긴 코드·표가 칸을 밀어내지 않게 (모바일 가로 스크롤 방지) */
+.grid > *,
+.calculator > *,
+.convert-box > * { min-width: 0; }
+pre { max-width: 100%; }
+
 /* ---------- 전환 박스 — 무료 맛보기 PDF + 10초 계산기 + 전자책 ---------- */
 .convert-box {
   margin: 34px 0 8px;
