@@ -1186,6 +1186,24 @@ pre { max-width: 100%; }
 }
 .hero-paid b { color: #fff; }
 
+/* 모바일 첫 화면: 무료 계산기·10쪽 PDF 버튼이 스크롤 없이 보이도록 압축 */
+@media (max-width: 560px) {
+  .hero { padding: 24px 0 44px; }
+  .hero-badge { font-size: .78rem; padding: 6px 12px; margin-bottom: 14px; }
+  .hero .lead { font-size: .98rem; }
+  .hero-free { margin: 18px 0 14px; padding: 15px 16px 17px; }
+  .hero-free .hf-label { margin-bottom: 10px; }
+  .hero-free .hero-cta { gap: 10px; flex-wrap: nowrap; }
+  .hero-free .hero-cta .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 12px 6px;
+    font-size: .84rem;
+    line-height: 1.3;
+  }
+  .price-row { margin-top: 18px; }
+}
+
 /* 인쇄 */
 @media print {
   .site-header, .final-cta, .mobile-bar, .hero-cta { display: none; }
