@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다품종 소량 입고 — SKU 30개를 한 번에 보내는 법</title>
+<meta name="description" content="SKU 30개를 10개씩 보내는 다품종 입고는 박스 30개와 라벨 60장이 필요합니다. 준비 작업과 소요 시간, SKU별 10개의 의미, ASN 입력 실수 포인트, 단일 대량 입고와의 비용·위험 비교를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-multi-sku-inbound.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="다품종 소량 입고 — SKU 30개를 한 번에 보내는 법">
+<meta property="og:description" content="다품종 입고는 수량이 아니라 준비가 문제입니다. 30SKU·300개 기준 박스·라벨·검수 준비와 실수 포인트.">
+<meta property="og:url" content="https://ceo475.github.io/blog-multi-sku-inbound.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="다품종 소량 입고 — SKU 30개를 한 번에 보내는 법">
+<meta name="twitter:description" content="다품종 입고는 수량이 아니라 준비가 문제입니다. 30SKU·300개 기준 박스·라벨·검수 준비와 실수 포인트.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-multi-sku-inbound.html#post",
+      "headline": "다품종 소량 입고 — SKU 30개를 한 번에 보내는 법",
+      "description": "SKU 30개를 10개씩 보내는 다품종 입고는 박스 30개와 라벨 60장이 필요합니다. 준비 작업과 소요 시간, SKU별 10개의 의미, ASN 입력 실수 포인트, 단일 대량 입고와의 비용·위험 비교를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "articleSection": "물류·입고·보관",
+      "keywords": [
+        "다품종 입고",
+        "다품종 소량",
+        "쿠팡 SKU 입고",
+        "소량 입고",
+        "입고 준비",
+        "SKU 관리"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-multi-sku-inbound.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "다품종 입고"
+        },
+        {
+          "@type": "Thing",
+          "name": "SKU 관리"
+        },
+        {
+          "@type": "Thing",
+          "name": "소량 발주"
+        },
+        {
+          "@type": "Thing",
+          "name": "입고 준비"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-multi-sku-inbound.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "다품종 입고",
+          "item": "https://ceo475.github.io/blog-multi-sku-inbound.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-multi-sku-inbound.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "SKU 30개를 한 번에 보내도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "됩니다. 다만 1박스 1SKU 원칙으로 30박스, 라벨 60장을 준비해야 하고, ASN에 SKU별 수량을 정확히 입력해야 합니다. 준비에 반나절이 걸리므로 전날 끝내 두십시오. 처음에는 A급 10개만 먼저 보내고 반응을 본 뒤 나머지를 보내는 방식도 괜찮습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "SKU별로 몇 개씩 보내야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "테스트 목적이라면 10개가 기준입니다. 2주 안에 5개 이상 팔리면 회전이 있는 상품이고, 2개 이하면 상품·가격·상세페이지를 다시 봐야 합니다. 10개면 묶이는 현금이 4만 5천 원 안팎이라 부담이 적고, 판정에 필요한 최소 수량입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "다품종은 검수에서 불리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "검수 시간은 늘어나지만 불리하다고 보기는 어렵습니다. 1박스 1SKU로 나누고 라벨이 정확하면 검수는 1~2시간 안에 끝납니다. 문제는 준비 부족입니다. 총수량과 박스 수가 맞지 않거나 라벨이 섞이면 박스 전체가 보류되어 오히려 더 오래 걸립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "라벨 작업을 줄일 수 있는 방법이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SKU 목록에서 바코드를 일괄 출력하고, 박스 표기까지 자동으로 만드는 방법이 있습니다. 스프레드시트와 라벨 프로그램만으로도 30SKU 기준 1시간 이상 줄일 수 있습니다. 반복 횟수가 많다면 전용 도구를 검토하되, 먼저 표 양식을 정리하는 것이 우선입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b50-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>다품종 입고</span>
+      </nav>
+      <p class="hero-badge">블로그 50편 · 다품종 입고</p>
+      <h1 id="b50-title">다품종 소량 입고<span class="accent">SKU 30개를 한 번에 보내는 법</span></h1>
+      <p class="lead">SKU 30개를 한 번에 보내는 일은 수량이 아니라 준비의 문제입니다. 박스·라벨·목록이 맞으면 검수도 하루에 끝납니다.</p>
+
+      <div class="answer-block">
+        <p><strong>SKU 30개를 10개씩 보내면 박스 30개와 라벨 60장이 필요합니다.</strong><br>
+        박스당 1SKU씩 나누면 SKU별 재고와 오차를 한 번에 관리할 수 있습니다.<br>
+        다품종 입고는 검수 준비에 하루가 더 들고, 관리 시간은 2배가 됩니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog50/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog50/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 다품종은 수량보다 준비가 문제입니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Prep</p>
+        <h2 id="s1-title">다품종은 수량보다 준비가 문제입니다</h2>
+        <p>30개 SKU를 10개씩 보내면 300개지만, 손이 가는 일은 30배로 늘어납니다.</p>
+      </div>
+
+      <div class="aeo">
+        SKU 30개를 각 10개씩 입고하면 총 300개이고, 1박스 1SKU 원칙으로 30박스가 됩니다. 라벨은 박스마다 두 장이므로 60장이 필요합니다. 상품 바코드는 SKU마다 다르므로 30종의 라벨 파일을 만들어야 하고, 박스에는 SKU명과 수량을 적어 검수자가 바로 구분할 수 있게 합니다. 준비 작업은 상품별 수량 확인, 라벨 출력·부착, 박스 포장, ASN 입력 네 가지로 나뉘고, 처음 하면 반나절이 걸립니다. 이 준비를 하루 전에 끝내 두면 당일에는 보내기만 하면 됩니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. SKU 30개·각 10개 입고 준비 작업(예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">작업</th>
+              <th scope="col">준비물</th>
+              <th scope="col">시간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">SKU별 수량 확인</th>
+              <td>재고표·발주서</td>
+              <td>1시간</td>
+            </tr>
+            <tr>
+              <th scope="row">라벨 출력·부착</th>
+              <td>바코드 30종, 라벨 60장</td>
+              <td>1.5시간</td>
+            </tr>
+            <tr>
+              <th scope="row">박스 포장</th>
+              <td>박스 30개, 완충재</td>
+              <td>2시간</td>
+            </tr>
+            <tr>
+              <th scope="row">ASN 입력</th>
+              <td>SKU 목록·수량</td>
+              <td>1시간</td>
+            </tr>
+            <tr>
+              <th scope="row">보내기 전 점검</th>
+              <td>스캔 테스트·수량 대조</td>
+              <td>30분</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">처음 하는 경우 기준이며, 라벨 파일과 포장 순서를 정리해 두면 두 번째부터는 절반으로 줄어듭니다.</p>
+      </div>
+
+      <p>가장 시간이 오래 걸리는 것은 포장이 아니라 라벨 준비입니다. SKU마다 다른 바코드 파일을 찾아 출력하고, 박스마다 두 장씩 붙입니다. 라벨 파일을 SKU 코드 순서로 폴더에 정리해 두면 이 작업이 30분으로 줄어듭니다. 라벨 규격과 부착 방법은 <a href="blog-barcode-label.html">42편 바코드·라벨</a>에 정리했습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. SKU별 10개의 의미 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Ten each</p>
+        <h2 id="s2-title">SKU별 10개의 의미</h2>
+        <p>10개는 판매 수량이 아니라 판정 수량입니다. 2주 안에 팔리는지 보려는 숫자입니다.</p>
+      </div>
+
+      <div class="aeo">
+        SKU별 10개는 많이 팔기 위한 수량이 아니라 반응을 확인하기 위한 수량입니다. 2주 안에 5개 이상 팔리면 회전이 있는 상품이고, 2개 이하면 상품·가격·상세페이지를 다시 봐야 합니다. 10개로 시작하면 묶이는 현금이 SKU당 원가 4,500원 기준 4만 5천 원이라, 30개를 모두 넣어도 135만 원입니다. 반대로 같은 300개를 한 SKU에 몰아넣으면 잘못 골랐을 때 135만 원이 한 상품에 묶입니다. 다품종 소량은 위험을 나누는 방식입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 단일 대량 입고와 다품종 소량 입고 비교 (총 300개 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">단일 SKU 300개</th>
+              <th scope="col">30SKU × 10개</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">묶이는 원가</th>
+              <td>135만 원(한 상품)</td>
+              <td>135만 원(30상품 분산)</td>
+            </tr>
+            <tr>
+              <th scope="row">검수 시간</th>
+              <td>30분</td>
+              <td>1~2시간</td>
+            </tr>
+            <tr>
+              <th scope="row">보관 위치</th>
+              <td>한 곳</td>
+              <td>30곳</td>
+            </tr>
+            <tr>
+              <th scope="row">품절 위험</th>
+              <td>한 상품에 집중</td>
+              <td>분산</td>
+            </tr>
+            <tr>
+              <th scope="row">관리 시간</th>
+              <td>월 1시간</td>
+              <td>월 2~3시간</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">원가는 개당 4,500원 기준 예시입니다. SKU가 늘어나면 재고 실사와 라벨 작업 시간이 함께 늘어납니다.</p>
+      </div>
+
+      <p>다품종의 단점은 관리 시간입니다. 30개 SKU의 재고를 각각 보고, 품절과 과재고를 따로 판단해야 합니다. 이 시간을 줄이려면 SKU를 등급으로 나눠 A만 매주 보고 나머지는 월 1회 보는 방식이 필요합니다. 등급별 실사 주기는 <a href="blog-stock-count.html">45편 재고 실사</a>의 표를 그대로 쓰십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. ASN에 30개 SKU를 넣을 때 실수하는 지점 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">ASN input</p>
+        <h2 id="s3-title">ASN에 30개 SKU를 넣을 때 실수하는 지점</h2>
+        <p>예약 화면에서는 총수량과 박스 수, SKU 목록이 서로 맞아야 합니다. 하나만 틀려도 검수에서 멈춥니다.</p>
+      </div>
+
+      <div class="aeo">
+        다품종 ASN에서 실수하는 지점은 세 가지입니다. 첫째, 총수량과 SKU별 수량 합계가 다른 경우입니다. 둘째, 박스 수를 SKU 수와 다르게 입력하는 경우입니다. 30 SKU를 30박스로 보내면서 박스 수를 10으로 적으면 검수에서 수량이 맞지 않습니다. 셋째, SKU 코드와 상품명을 바꿔 입력하는 경우입니다. 예약 전에 SKU 코드·수량·박스 수를 표로 만들어 합계를 확인하고, 입력 후에는 예약 내역을 캡처해 보관하십시오. 이 표 한 장이 검수 지연을 막습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. ASN 입력 전 확인표 (예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">확인 내용</th>
+              <th scope="col">틀렸을 때</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">총수량</th>
+              <td>SKU별 수량 합계와 일치</td>
+              <td>검수 수량 불일치</td>
+            </tr>
+            <tr>
+              <th scope="row">박스 수</th>
+              <td>SKU 수와 동일(1박스 1SKU)</td>
+              <td>박스별 대조 불가</td>
+            </tr>
+            <tr>
+              <th scope="row">SKU 코드</th>
+              <td>상품 등록 코드와 일치</td>
+              <td>다른 상품으로 입고</td>
+            </tr>
+            <tr>
+              <th scope="row">도착일</th>
+              <td>운송사 집하 일정과 일치</td>
+              <td>도착 지연·반송</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">예약 화면 구성과 입력 항목은 판매 도구에 따라 다를 수 있습니다. 입력 후 예약 내역을 캡처해 두면 문제가 생겼을 때 근거가 됩니다.</p>
+      </div>
+
+      <p>30개 SKU를 한 번에 넣기 어렵다면 두 번에 나눠 예약하는 것도 방법입니다. A급 10개를 먼저 보내고, 반응을 본 뒤 나머지를 보내면 예약 입력 실수도 줄고 첫 판매도 빨라집니다. 다만 운송비가 두 번 나가므로, 한 번에 보내는 것과 비교해 결정하십시오. 예약 절차 자체는 <a href="blog-inbound-booking.html">41편 입고 예약</a>과 같습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 라벨과 목록은 자동화할 수 있습니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Automate</p>
+        <h2 id="s4-title">라벨과 목록은 자동화할 수 있습니다</h2>
+        <p>SKU가 많을수록 손으로 하는 작업이 오류를 만듭니다. 표 하나로 라벨과 목록을 함께 만드십시오.</p>
+      </div>
+
+      <div class="aeo">
+        다품종 입고에서 자동화할 수 있는 것은 세 가지입니다. 첫째, SKU 목록에서 수량과 박스 수를 자동으로 계산하는 표입니다. 둘째, SKU 코드를 기준으로 바코드 라벨을 한 번에 출력하는 기능입니다. 셋째, 박스마다 붙일 SKU명·수량 표기입니다. 이 세 가지를 하나의 표에서 만들면 입력 실수가 줄고, 검수자가 보는 정보도 일정해집니다. 자동화 도구는 스프레드시트와 라벨 프로그램만으로도 충분하고, 월 30SKU 이상을 반복한다면 전용 도구를 검토할 만합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 다품종 입고 자동화 3가지와 절약 시간</caption>
+          <thead>
+            <tr>
+              <th scope="col">자동화</th>
+              <th scope="col">방법</th>
+              <th scope="col">절약</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">수량·박스 계산</th>
+              <td>SKU표 수식</td>
+              <td>20분</td>
+            </tr>
+            <tr>
+              <th scope="row">라벨 일괄 출력</th>
+              <td>SKU 코드 순서로 출력</td>
+              <td>40분</td>
+            </tr>
+            <tr>
+              <th scope="row">박스 표기</th>
+              <td>SKU명·수량 자동 삽입</td>
+              <td>30분</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">절약 시간은 30SKU 기준 예시입니다. 라벨 프로그램의 일괄 출력 기능을 쓰면 반복 작업이 크게 줄어듭니다.</p>
+      </div>
+
+      <p>자동화의 목적은 시간을 줄이는 것보다 오류를 없애는 것입니다. 손으로 30개 SKU의 수량을 옮겨 적으면 한두 개는 반드시 틀립니다. 표에서 계산하고 라벨을 출력하면 그 오류가 사라지고, 검수에서 멈추는 일도 줄어듭니다. 소량 사입 자체의 판정 기준은 <a href="blog-small-moq-sourcing.html">19편 소량 사입</a>에 정리되어 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">30SKU를 하루에 보내는 5단계</h2>
+        <p>전날 준비를 끝내고, 당일에는 보내는 일만 남깁니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>SKU 목록과 수량을 표로 만든다</h3>
+          <p>SKU 코드, 상품명, 수량, 박스 수를 한 줄씩 적고 합계를 계산합니다. 총수량과 박스 수를 눈으로 확인합니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>라벨을 SKU 순서로 일괄 출력한다</h3>
+          <p>박스마다 두 장씩, 총 60장을 출력합니다. SKU별로 소분해 두면 부착할 때 섞이지 않습니다.</p>
+          <span class="meta">1.5시간</span>
+        </li>
+        <li>
+          <h3>1박스 1SKU로 포장한다</h3>
+          <p>박스마다 SKU명과 수량을 적고, 완충재로 빈 공간을 채웁니다. 박스 수가 30개인지 확인합니다.</p>
+          <span class="meta">2시간</span>
+        </li>
+        <li>
+          <h3>ASN에 SKU별 수량을 입력한다</h3>
+          <p>총수량·박스 수·도착일을 확인하고 입력합니다. 입력 후 예약 내역을 캡처해 둡니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>보내기 전 스캔·수량을 점검한다</h3>
+          <p>박스 10개 중 1개씩 라벨 스캔을 확인하고, 수량 합계가 총수량과 같은지 대조합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b50-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b50-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog50/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog50/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog50/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">다품종 입고에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>총수량과 SKU별 합계가 다릅니다.</strong> 검수에서 수량 불일치로 보류됩니다. 표의 합계를 두 번 확인하고 입력하십시오.</li>
+        <li><strong>여러 SKU를 한 박스에 섞습니다.</strong> 검수 시간이 3~4배로 늘고, 오차가 나면 박스 전체가 보류됩니다. 1박스 1SKU를 지키십시오.</li>
+        <li><strong>SKU 코드를 상품명으로 대신 적습니다.</strong> 검수자가 상품을 특정하지 못합니다. 상품 등록 코드와 같은 값을 쓰십시오.</li>
+        <li><strong>라벨을 손으로 하나씩 만듭니다.</strong> 30종을 손으로 만들면 반드시 틀립니다. SKU 목록에서 일괄 출력하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">다품종 소량 입고, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> SKU 30개를 한 번에 보내도 되나요?</h3>
+          <p>됩니다. 다만 1박스 1SKU 원칙으로 30박스, 라벨 60장을 준비해야 하고, ASN에 SKU별 수량을 정확히 입력해야 합니다. 준비에 반나절이 걸리므로 전날 끝내 두십시오. 처음에는 A급 10개만 먼저 보내고 반응을 본 뒤 나머지를 보내는 방식도 괜찮습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> SKU별로 몇 개씩 보내야 하나요?</h3>
+          <p>테스트 목적이라면 10개가 기준입니다. 2주 안에 5개 이상 팔리면 회전이 있는 상품이고, 2개 이하면 상품·가격·상세페이지를 다시 봐야 합니다. 10개면 묶이는 현금이 4만 5천 원 안팎이라 부담이 적고, 판정에 필요한 최소 수량입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 다품종은 검수에서 불리한가요?</h3>
+          <p>검수 시간은 늘어나지만 불리하다고 보기는 어렵습니다. 1박스 1SKU로 나누고 라벨이 정확하면 검수는 1~2시간 안에 끝납니다. 문제는 준비 부족입니다. 총수량과 박스 수가 맞지 않거나 라벨이 섞이면 박스 전체가 보류되어 오히려 더 오래 걸립니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 라벨 작업을 줄일 수 있는 방법이 있나요?</h3>
+          <p>SKU 목록에서 바코드를 일괄 출력하고, 박스 표기까지 자동으로 만드는 방법이 있습니다. 스프레드시트와 라벨 프로그램만으로도 30SKU 기준 1시간 이상 줄일 수 있습니다. 반복 횟수가 많다면 전용 도구를 검토하되, 먼저 표 양식을 정리하는 것이 우선입니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>다품종 입고는 수량을 나누는 일이 아니라 위험을 나누는 일입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog50/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog50/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">다품종 다음에 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">41</span>
+          <h3><a href="blog-inbound-booking.html">로켓그로스 입고 예약(ASN) — 5단계와 소요일</a></h3>
+          <p class="small">예약 3~7일·검수 1~4일, 500개 입고 예시, 변경 가능 범위와 반려 사유.</p>
+        </article>
+        <article class="card">
+          <span class="num">42</span>
+          <h3><a href="blog-barcode-label.html">로켓그로스 바코드·라벨 — 반려 안 되는 부착법</a></h3>
+          <p class="small">상품 바코드와 박스 라벨의 차이, 스캔 조건 3가지, 불량 5유형과 수정법.</p>
+        </article>
+        <article class="card">
+          <span class="num">43</span>
+          <h3><a href="blog-inbound-packaging.html">로켓그로스 입고 포장 — 수량·완충·라벨 기준</a></h3>
+          <p class="small">1박스 1SKU, 20~30개·10kg 상한, 완충·테이프·라벨 6항목과 점검 3가지.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">소량 입고 전에 판정 기준부터 정하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 건당 순마진이 나옵니다. SKU별 10개로 시작해 2주 판매량을 보고 증량 여부를 정하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog50/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog50/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog50/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (50편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-06. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

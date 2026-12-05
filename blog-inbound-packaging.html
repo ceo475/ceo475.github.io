@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로켓그로스 입고 박스 포장 기준 — 수량·완충·라벨</title>
+<meta name="description" content="입고 검수에서 포장 때문에 걸리는 지점은 정해져 있습니다. 박스 1개 1SKU 원칙, 박스당 수량·무게 상한, 완충과 테이프 기준, 라벨 2면 부착을 6개 항목으로 정리하고 혼입과 단일 SKU의 검수 시간 차이를 계산했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-inbound-packaging.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="로켓그로스 입고 박스 포장 기준 — 수량·완충·라벨">
+<meta property="og:description" content="검수자가 박스를 열었을 때 바로 셀 수 있게 포장해야 합니다. 1박스 1SKU, 수량·무게 상한, 완충·테이프·라벨 기준 6개.">
+<meta property="og:url" content="https://ceo475.github.io/blog-inbound-packaging.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로켓그로스 입고 박스 포장 기준 — 수량·완충·라벨">
+<meta name="twitter:description" content="검수자가 박스를 열었을 때 바로 셀 수 있게 포장해야 합니다. 1박스 1SKU, 수량·무게 상한, 완충·테이프·라벨 기준 6개.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-inbound-packaging.html#post",
+      "headline": "로켓그로스 입고 박스 포장 기준 — 수량·완충·라벨",
+      "description": "입고 검수에서 포장 때문에 걸리는 지점은 정해져 있습니다. 박스 1개 1SKU 원칙, 박스당 수량·무게 상한, 완충과 테이프 기준, 라벨 2면 부착을 6개 항목으로 정리하고 혼입과 단일 SKU의 검수 시간 차이를 계산했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "articleSection": "물류·입고·보관",
+      "keywords": [
+        "로켓그로스 포장",
+        "입고 박스 포장",
+        "쿠팡 입고 기준",
+        "박스 완충",
+        "혼입 입고",
+        "입고 검수 반려"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-inbound-packaging.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "로켓그로스 입고 포장"
+        },
+        {
+          "@type": "Thing",
+          "name": "박스 수량 기준"
+        },
+        {
+          "@type": "Thing",
+          "name": "완충과 테이프"
+        },
+        {
+          "@type": "Thing",
+          "name": "검수 반려"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-inbound-packaging.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "입고 포장",
+          "item": "https://ceo475.github.io/blog-inbound-packaging.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-inbound-packaging.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "박스 하나에 몇 개까지 담아야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "20~30개, 무게 10kg 안쪽이 무난합니다. 검수자가 한 번에 세기 쉬운 단위이고, 적재 중 하단이 눌리지 않는 무게입니다. 부피가 큰 상품은 10개 단위로 나누고, 작은 상품은 30개까지 담아도 됩니다. 운송비를 아끼려고 무게를 늘리면 파손 위험이 커지므로, 파손 1건의 비용과 운송비 절감액을 비교하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기존 박스를 재사용해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "파손되지 않고 이전 라벨과 테이프 자국이 완전히 제거된 박스라면 재사용할 수 있습니다. 다만 이전 라벨이 남아 있으면 예약 번호가 달라 보여 반송될 수 있고, 눌린 박스는 적재 중 찢어집니다. 재사용 박스는 바닥면과 모서리를 눌러 보고, 이전 라벨은 뜯어낸 뒤 새 라벨을 붙이십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "완충재는 어떤 것을 쓰면 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "종이 완충재와 에어캡이 무난합니다. 무게를 줄여야 하면 종이 완충재, 충격을 흡수해야 하면 에어캡을 씁니다. 스티로폼 알갱이는 정전기와 분실 문제가 있어 잘 쓰지 않습니다. 완충재는 상품이 흔들리지 않을 만큼만 넣고, 과도하게 넣으면 박스가 부풀어 운송 중 찢어질 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "검수에서 포장 때문에 보류되면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보류 사유를 확인해 해당 박스만 다시 포장합니다. 사유는 대부분 파손, 개방, 라벨 불량입니다. 재포장 후 재예약이 필요할 수 있고, 그때 3~7일이 더 걸립니다. 같은 사유가 반복되면 담당자와 포장 기준을 다시 맞추고, 표본 점검을 10박스에서 5박스로 늘리십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b43-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>입고 포장</span>
+      </nav>
+      <p class="hero-badge">블로그 43편 · 입고 포장</p>
+      <h1 id="b43-title">로켓그로스 입고 포장 기준<span class="accent">수량·완충·라벨</span></h1>
+      <p class="lead">포장은 배송 중 파손을 막는 일이면서, 검수자가 30초 안에 수량을 확인하게 만드는 일입니다. 둘 다 만족해야 입고가 빨라집니다.</p>
+
+      <div class="answer-block">
+        <p><strong>입고 박스는 1박스 1SKU가 원칙이고, 섞으면 검수에서 수량 확인이 늦어집니다.</strong><br>
+        박스당 30개 또는 10kg 안쪽으로 나누면 검수와 계수가 더 빨라집니다.<br>
+        완충은 빈 공간 10% 이하, 테이프는 H자, 라벨은 두 면에 붙입니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog43/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog43/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 1박스 1SKU가 검수를 빠르게 합니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">One SKU</p>
+        <h2 id="s1-title">1박스 1SKU가 검수를 빠르게 합니다</h2>
+        <p>한 박스에 여러 상품을 섞으면 검수자가 상품마다 수량을 따로 세야 합니다. 그 시간이 그대로 입고 지연이 됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        입고 박스는 한 박스에 한 SKU만 담는 것이 기본입니다. 여러 SKU를 섞으면 검수자가 상품별로 분류하고 수량을 세어야 하며, 한 SKU라도 수량이 맞지 않으면 박스 전체가 보류됩니다. 단일 SKU 박스는 박스 겉면에 적힌 수량과 안의 수량만 대조하면 되므로 검수 시간이 짧고, 오차가 생겨도 어느 박스인지 바로 확인됩니다. 부득이 섞어야 한다면 SKU별로 소포장해 라벨을 붙이고 박스 안에 구분 목록을 넣어야 합니다. 다품종 소량 입고는 <a href="blog-multi-sku-inbound.html">50편 다품종 입고</a>에서 따로 다룹니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 혼입 박스와 단일 SKU 박스의 검수 차이 (5SKU·100개 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">혼입 5SKU</th>
+              <th scope="col">단일 SKU</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">검수 방식</th>
+              <td>상품별 분류 후 계수</td>
+              <td>박스 수량 대조</td>
+            </tr>
+            <tr>
+              <th scope="row">검수 시간</th>
+              <td>박스당 8~12분</td>
+              <td>박스당 2~3분</td>
+            </tr>
+            <tr>
+              <th scope="row">오차 발생 시</th>
+              <td>박스 전체 보류</td>
+              <td>해당 박스만 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">재포장</th>
+              <td>분류부터 다시</td>
+              <td>수량만 보충</td>
+            </tr>
+            <tr>
+              <th scope="row">재고 반영</th>
+              <td>보류 시 전체 지연</td>
+              <td>정상 박스 먼저 반영</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">검수 시간은 현장 상황을 일반화한 예시입니다. 실제 시간은 상품 크기와 포장 상태에 따라 달라집니다.</p>
+      </div>
+
+      <p>혼입이 불가피한 경우는 신상품 테스트처럼 SKU당 수량이 10개 안팎일 때입니다. 이때도 박스 안에서 SKU별로 비닐 포장을 나누고, 각 포장에 상품 바코드를 붙이면 검수자가 꺼내서 스캔만 하면 됩니다. 그냥 한데 담아 보내면 분류 작업이 검수자에게 넘어가고, 그 시간은 판매 시작일을 늦춥니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 박스당 수량과 무게의 상한 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Limits</p>
+        <h2 id="s2-title">박스당 수량과 무게의 상한</h2>
+        <p>많이 담으면 운송비는 줄지만 검수와 파손 위험이 커집니다. 균형점은 30개·10kg 안쪽입니다.</p>
+      </div>
+
+      <div class="aeo">
+        박스당 수량은 검수자가 한 번에 세기 쉬운 단위로 정합니다. 20~30개 단위가 무난하고, 무게는 박스당 10kg을 넘기지 않는 것이 안전합니다. 무게가 무거우면 적재 중 박스가 눌려 하단이 파손되고, 파손된 박스는 검수에서 보류됩니다. 부피가 큰 상품은 10개 단위로 나누고, 작은 상품은 30개까지 담아도 됩니다. 상자 크기는 내용물에 맞춰 줄이는 것이 좋습니다. 큰 박스에 적게 담으면 완충재가 많이 필요하고, 빈 공간이 많으면 운송 중 흔들려 파손됩니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 입고 박스 기준 6항목</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">기준</th>
+              <th scope="col">어기면</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">SKU 구성</th>
+              <td>1박스 1SKU</td>
+              <td>검수 지연·전체 보류</td>
+            </tr>
+            <tr>
+              <th scope="row">박스당 수량</th>
+              <td>20~30개</td>
+              <td>계수 오차·재고 조정</td>
+            </tr>
+            <tr>
+              <th scope="row">박스당 무게</th>
+              <td>10kg 이하</td>
+              <td>하단 파손·보류</td>
+            </tr>
+            <tr>
+              <th scope="row">빈 공간</th>
+              <td>10% 이하</td>
+              <td>흔들림·파손</td>
+            </tr>
+            <tr>
+              <th scope="row">테이프</th>
+              <td>H자 또는 십자, 5cm 이상</td>
+              <td>개방·낙하</td>
+            </tr>
+            <tr>
+              <th scope="row">라벨</th>
+              <td>마주 보는 두 면</td>
+              <td>스캔 불가·반송</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">수량·무게 상한은 일반적인 기준 예시입니다. 상품 특성과 센터 안내에 따라 조정하십시오.</p>
+      </div>
+
+      <p>운송비를 아끼려고 박스 수를 줄이는 계산은 따로 해야 합니다. 박스 5개를 3개로 줄여 운송비 2,000원을 아끼더라도, 파손으로 10개가 반품되면 개당 3,500원씩 3만 5천 원이 나갑니다. 파손률이 1%만 올라도 절약분을 넘습니다. <a href="blog-return-loss-prevention.html">3편 반품·파손 손실</a>의 포장 6가지와 같은 기준으로 보십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 완충과 테이프 — 파손을 막는 두 가지 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Cushion</p>
+        <h2 id="s3-title">완충과 테이프 — 파손을 막는 두 가지</h2>
+        <p>파손의 대부분은 상자 안에서 상품이 움직여 생깁니다. 완충은 여백을 채우는 일입니다.</p>
+      </div>
+
+      <div class="aeo">
+        완충은 상품과 박스 사이의 빈 공간을 채워 움직임을 막는 작업입니다. 종이 완충재나 에어캡으로 상품이 흔들리지 않을 정도로 채우고, 무거운 상품은 바닥에 가까이 두어 아래로 눌리지 않게 합니다. 액체·분말은 별도 비닐로 이중 포장하고, 날카로운 상품은 모서리를 감싸 박스가 찢어지지 않게 합니다. 테이프는 박스 윗면과 아랫면을 H자로 붙이고, 접합부가 벌어지지 않도록 5cm 이상 겹쳐 붙입니다. 테이프를 아끼면 운송 중에 박스가 벌어져 상품이 쏟아집니다.
+      </div>
+
+      <ul class="checklist">
+        <li>빈 공간 10% 이하 — 손으로 흔들어 소리가 나지 않을 정도로 채웁니다</li>
+        <li>무거운 상품은 아래쪽 — 가벼운 상품이 눌리지 않게 배치합니다</li>
+        <li>액체·분말은 이중 포장 — 누액 시 박스 전체가 오염됩니다</li>
+        <li>테이프는 윗면·아랫면 H자 — 접합부 5cm 이상 겹침</li>
+        <li>보내기 전 흔들기 테스트 — 소리가 나면 완충을 더 넣습니다</li>
+      </ul>
+
+      <p>완충재는 상품과 박스 사이에서 움직임을 막아야 하므로, 박스 크기를 상품에 맞추는 것이 먼저입니다. 상품 3개가 들어가는 박스에 2개를 담으면 완충재로 절반을 채워야 하고, 그 무게가 운송비로 돌아옵니다. 박스 규격을 2~3종으로 줄이고 상품에 맞게 골라 쓰는 편이 전체 비용을 낮춥니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 보내기 전 3분 점검 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Check</p>
+        <h2 id="s4-title">보내기 전 3분 점검</h2>
+        <p>포장은 감각이 아니라 순서입니다. 세 가지만 확인하면 검수에서 걸리지 않습니다.</p>
+      </div>
+
+      <div class="aeo">
+        보내기 전 점검은 세 가지입니다. 첫째, 박스 겉면에 적은 수량과 실제 수량이 같은지 확인합니다. 둘째, 라벨이 두 면에 있고 스캔이 되는지 확인합니다. 셋째, 박스를 흔들어 소리가 나지 않는지 확인합니다. 이 세 가지를 3분 안에 끝내면 검수에서 포장 사유로 보류될 일이 거의 없습니다. 100박스를 보낸다면 10박스마다 한 번씩 표본 점검을 하고, 점검 결과를 사진으로 남겨 두십시오. 반려가 나왔을 때 어느 단계에서 문제가 생겼는지 확인할 수 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 포장 점검 3항목과 확인 방법</caption>
+          <thead>
+            <tr>
+              <th scope="col">점검</th>
+              <th scope="col">확인 방법</th>
+              <th scope="col">걸리면</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">수량 일치</th>
+              <td>겉면 표기와 실제 계수 비교</td>
+              <td>그 자리에서 다시 담기</td>
+            </tr>
+            <tr>
+              <th scope="row">라벨·스캔</th>
+              <td>두 면 확인 후 1회 스캔</td>
+              <td>라벨 교체</td>
+            </tr>
+            <tr>
+              <th scope="row">완충 상태</th>
+              <td>흔들어 소리 확인</td>
+              <td>완충재 추가</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">표본은 10박스마다 1박스를 기준으로 하되, 신규 포장재를 쓸 때는 첫 10박스 전부 확인하십시오.</p>
+      </div>
+
+      <p>포장 기준을 문서로 만들어 두면 담당자가 바뀌어도 같은 결과가 나옵니다. 사진 3장(라벨 두 면, 완충 상태, 테이프 마감)과 수량 기준 한 줄이면 충분합니다. 이 문서는 <a href="blog-inbound-booking.html">41편 입고 예약</a>의 준비물 목록에 넣어 두고, 새 사람이 들어올 때마다 그대로 쓰십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">포장 기준을 하루에 정하는 5단계</h2>
+        <p>상품 크기와 수량에 맞춰 기준을 정하면 박스 재고와 운송비가 함께 줄어듭니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>박스 규격을 2~3종으로 줄인다</h3>
+          <p>상품에 맞는 박스 3종을 정하고, 나머지는 쓰지 않습니다. 규격이 많으면 매번 고르는 시간과 완충재가 늘어납니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>박스당 수량을 20~30개로 고정한다</h3>
+          <p>검수자가 세기 쉬운 단위로 정하고, 겉면에 수량을 적습니다. 무게가 10kg을 넘으면 수량을 줄입니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>완충재와 테이프를 한 곳에 둔다</h3>
+          <p>작업대 옆에 완충재·테이프·라벨을 두어 동선을 줄입니다. 100박스 기준 작업 시간이 20분 이상 줄어듭니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>샘플 포장을 사진으로 남긴다</h3>
+          <p>라벨 두 면, 완충 상태, 테이프 마감 세 장을 찍어 기준 문서로 만듭니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>10박스마다 표본 점검을 한다</h3>
+          <p>수량·라벨·완충을 확인하고 결과를 기록합니다. 같은 문제가 두 번 나오면 기준을 고칩니다.</p>
+          <span class="meta">10분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b43-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b43-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog43/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog43/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog43/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">입고 포장에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>여러 SKU를 한 박스에 섞습니다.</strong> 검수에서 분류와 계수가 필요해 박스당 시간이 3~4배 늘어납니다. 부득이하면 SKU별 소포장과 바코드를 붙이십시오.</li>
+        <li><strong>박스에 많이 담아 무게를 키웁니다.</strong> 적재 중 하단이 파손되면 박스 전체가 보류됩니다. 10kg 안쪽으로 나누는 편이 결과적으로 빠릅니다.</li>
+        <li><strong>완충 없이 빈 공간을 둡니다.</strong> 운송 중 흔들려 파손되고, 파손은 반품과 재입고 비용으로 돌아옵니다. 흔들기 테스트를 습관으로 만드십시오.</li>
+        <li><strong>테이프를 한 줄만 붙입니다.</strong> 접합부가 벌어져 상품이 쏟아질 수 있습니다. 윗면·아랫면 H자로 5cm 이상 겹쳐 붙이십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">입고 포장, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 박스 하나에 몇 개까지 담아야 하나요?</h3>
+          <p>20~30개, 무게 10kg 안쪽이 무난합니다. 검수자가 한 번에 세기 쉬운 단위이고, 적재 중 하단이 눌리지 않는 무게입니다. 부피가 큰 상품은 10개 단위로 나누고, 작은 상품은 30개까지 담아도 됩니다. 운송비를 아끼려고 무게를 늘리면 파손 위험이 커지므로, 파손 1건의 비용과 운송비 절감액을 비교하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 기존 박스를 재사용해도 되나요?</h3>
+          <p>파손되지 않고 이전 라벨과 테이프 자국이 완전히 제거된 박스라면 재사용할 수 있습니다. 다만 이전 라벨이 남아 있으면 예약 번호가 달라 보여 반송될 수 있고, 눌린 박스는 적재 중 찢어집니다. 재사용 박스는 바닥면과 모서리를 눌러 보고, 이전 라벨은 뜯어낸 뒤 새 라벨을 붙이십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 완충재는 어떤 것을 쓰면 좋나요?</h3>
+          <p>종이 완충재와 에어캡이 무난합니다. 무게를 줄여야 하면 종이 완충재, 충격을 흡수해야 하면 에어캡을 씁니다. 스티로폼 알갱이는 정전기와 분실 문제가 있어 잘 쓰지 않습니다. 완충재는 상품이 흔들리지 않을 만큼만 넣고, 과도하게 넣으면 박스가 부풀어 운송 중 찢어질 수 있습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 검수에서 포장 때문에 보류되면 어떻게 하나요?</h3>
+          <p>보류 사유를 확인해 해당 박스만 다시 포장합니다. 사유는 대부분 파손, 개방, 라벨 불량입니다. 재포장 후 재예약이 필요할 수 있고, 그때 3~7일이 더 걸립니다. 같은 사유가 반복되면 담당자와 포장 기준을 다시 맞추고, 표본 점검을 10박스에서 5박스로 늘리십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>검수자가 30초에 셀 수 있게 포장하면, 입고도 3일 빨라집니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog43/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog43/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">포장 다음에 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">41</span>
+          <h3><a href="blog-inbound-booking.html">로켓그로스 입고 예약(ASN) — 5단계와 소요일</a></h3>
+          <p class="small">예약 3~7일·검수 1~4일, 500개 입고 예시, 변경 가능 범위와 반려 사유.</p>
+        </article>
+        <article class="card">
+          <span class="num">42</span>
+          <h3><a href="blog-barcode-label.html">로켓그로스 바코드·라벨 — 반려 안 되는 부착법</a></h3>
+          <p class="small">상품 바코드와 박스 라벨의 차이, 스캔 조건 3가지, 불량 5유형과 수정법.</p>
+        </article>
+        <article class="card">
+          <span class="num">44</span>
+          <h3><a href="blog-inbound-lead-time.html">로켓그로스 입고 리드타임 — 18일 역산법</a></h3>
+          <p class="small">5구간 합계 18일, 재주문점 250개·발주량 330개 계산, 시즌 40일 역산표.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">포장비까지 넣어 건당 마진을 확인하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 건당 순마진이 나옵니다. 박스·완충재·라벨 비용을 원가에 넣어야 실제 남는 금액이 보입니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog43/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog43/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog43/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (50편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-06. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

@@ -464,7 +464,7 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/guide-detail-page-ctr.html — 3편 상세페이지 3초 훅·7단
 - https://ceo475.github.io/guide-settlement-roas.html — 4편 정산서 누수 3곳·손익분기 ROAS
 - https://ceo475.github.io/calc.html — 무료 마진·손익분기 ROAS 계산기
-- https://ceo475.github.io/blog.html — 실전 블로그 허브(26편, 읽기 순서)
+- https://ceo475.github.io/blog.html — 실전 블로그 허브(50편, 읽기 순서)
 - https://ceo475.github.io/blog-rocketgrowth-vs-wing.html — 1편 로켓그로스 vs 윙
 - https://ceo475.github.io/blog-storage-fee-30days.html — 2편 30일 보관료·발주 공식
 - https://ceo475.github.io/blog-return-loss-prevention.html — 3편 반품·파손 손실
@@ -503,6 +503,18 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/blog-fee-increase-response.html — 36편 쿠팡 수수료 인상 대응
 - https://ceo475.github.io/blog-shipping-fee-burden.html — 37편 쿠팡 배송비 판매자 부담
 - https://ceo475.github.io/blog-return-shipping-cost.html — 38편 반품 배송비는 누가 내나
+- https://ceo475.github.io/blog-employee-cost.html — 39편 쿠팡 셀러 직원 인건비
+- https://ceo475.github.io/blog-settlement-reconciliation.html — 40편 쿠팡 정산서 대사
+- https://ceo475.github.io/blog-inbound-booking.html — 41편 로켓그로스 입고 예약(ASN)
+- https://ceo475.github.io/blog-barcode-label.html — 42편 로켓그로스 바코드·라벨
+- https://ceo475.github.io/blog-inbound-packaging.html — 43편 로켓그로스 입고 포장
+- https://ceo475.github.io/blog-inbound-lead-time.html — 44편 로켓그로스 입고 리드타임
+- https://ceo475.github.io/blog-stock-count.html — 45편 로켓그로스 재고 실사
+- https://ceo475.github.io/blog-own-warehouse-parallel.html — 46편 로켓그로스와 자체 창고 병행
+- https://ceo475.github.io/blog-lg-shipping-fee.html — 47편 로켓그로스 배송비 청구 구조
+- https://ceo475.github.io/blog-cutoff-time.html — 48편 로켓그로스 출고 마감
+- https://ceo475.github.io/blog-out-of-stock.html — 49편 쿠팡 품절 대응
+- https://ceo475.github.io/blog-multi-sku-inbound.html — 50편 다품종 소량 입고
 - https://ceo475.github.io/about.html — 운영자 경력·근거·운영 원칙
 - https://ceo475.github.io/llms.txt — 요약본
 - https://ceo475.github.io/sitemap.xml — 전체 URL 목록

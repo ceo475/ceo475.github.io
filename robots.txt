@@ -104,6 +104,18 @@ Allow: /blog-settlement-delay.html
 Allow: /blog-fee-increase-response.html
 Allow: /blog-shipping-fee-burden.html
 Allow: /blog-return-shipping-cost.html
+Allow: /blog-employee-cost.html
+Allow: /blog-settlement-reconciliation.html
+Allow: /blog-inbound-booking.html
+Allow: /blog-barcode-label.html
+Allow: /blog-inbound-packaging.html
+Allow: /blog-inbound-lead-time.html
+Allow: /blog-stock-count.html
+Allow: /blog-own-warehouse-parallel.html
+Allow: /blog-lg-shipping-fee.html
+Allow: /blog-cutoff-time.html
+Allow: /blog-out-of-stock.html
+Allow: /blog-multi-sku-inbound.html
 
 # Sitemap
 Sitemap: https://ceo475.github.io/sitemap.xml

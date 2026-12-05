@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 셀러 직원 인건비 — 4대보험과 급여 처리</title>
+<meta name="description" content="월 급여 250만 원 직원의 실제 인건비는 사업주 4대보험 26만 원과 퇴직급여 충당 21만 원을 더한 297만 원입니다. 4대보험 요율과 신고 기한, 정규직·아르바이트·3.3%·자동화의 월 비용 비교, 급여 서류 4종 대조 루틴을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-employee-cost.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 셀러 직원 인건비 — 4대보험과 급여 처리">
+<meta property="og:description" content="급여 250만 원은 인건비 250만 원이 아닙니다. 사업주 부담 10.6%와 퇴직 충당 8.33%를 넣은 실제 비용과 채용 판단 기준.">
+<meta property="og:url" content="https://ceo475.github.io/blog-employee-cost.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 셀러 직원 인건비 — 4대보험과 급여 처리">
+<meta name="twitter:description" content="급여 250만 원은 인건비 250만 원이 아닙니다. 사업주 부담 10.6%와 퇴직 충당 8.33%를 넣은 실제 비용과 채용 판단 기준.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-employee-cost.html#post",
+      "headline": "쿠팡 셀러 직원 인건비 — 4대보험과 급여 처리",
+      "description": "월 급여 250만 원 직원의 실제 인건비는 사업주 4대보험 26만 원과 퇴직급여 충당 21만 원을 더한 297만 원입니다. 4대보험 요율과 신고 기한, 정규직·아르바이트·3.3%·자동화의 월 비용 비교, 급여 서류 4종 대조 루틴을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "articleSection": "수수료·정산·세무",
+      "keywords": [
+        "쿠팡 셀러 직원",
+        "쿠팡 셀러 인건비",
+        "4대보험 요율",
+        "직원 급여 처리",
+        "아르바이트 4대보험",
+        "3.3% 원천징수"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-employee-cost.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 셀러 인건비"
+        },
+        {
+          "@type": "Thing",
+          "name": "4대보험 사업주 부담"
+        },
+        {
+          "@type": "Thing",
+          "name": "급여 신고 기한"
+        },
+        {
+          "@type": "Thing",
+          "name": "자동화 대체 판단"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-employee-cost.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "직원 인건비",
+          "item": "https://ceo475.github.io/blog-employee-cost.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-employee-cost.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "직원 1명을 두면 한 달에 얼마가 드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "급여 250만 원 기준으로 사업주 4대보험 26만 4천 원과 퇴직급여 충당 20만 8천 원을 더해 월 297만 원입니다. 여기에 책상·프로그램·교육비 같은 간접비를 10만 원 안팎으로 잡으면 307만 원이 됩니다. 급여를 200만 원으로 낮추면 총액은 238만 원 안팎으로 줄지만, 채용 시장에서 지원자 풀이 좁아지는 것도 함께 계산해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아르바이트도 4대보험에 가입해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주 15시간 이상 근무하면 고용보험과 산재보험이 적용되고, 근무일수가 일정 수준을 넘으면 건강보험과 국민연금도 가입 대상이 됩니다. 한 달에 8일 이상 근무하면 건강·연금 가입 대상이 되는 경우가 많으므로, 주 2일 근무라도 방심하지 말고 공단에 확인하십시오. 가입 대상인데 누락하면 나중에 소급 부과됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3.3% 프리랜서로 계약하면 4대보험을 안 내도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계약서 이름과 실제 근무 형태가 같아야 합니다. 정해진 시간에 출퇴근하고 업무 지시를 받고 다른 일을 하지 못한다면 근로자로 판정될 수 있고, 그때는 4대보험·퇴직금·연차가 소급됩니다. 디자인·촬영·세무처럼 결과물 단위로 맡기는 일에만 3.3%를 쓰고, 판단이 애매하면 세무사나 노무사에게 한 번 확인하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "직원을 AI 자동화로 대체하면 얼마를 아끼나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "반복 업무 시간으로 계산합니다. 정산서 대사에 월 10시간, 라벨 출력에 6시간, 재고 알림에 4시간을 쓰고 있다면 월 20시간이고, 시급 12,000원 기준 24만 원입니다. 자동화 도구가 월 10만 원이면 14만 원이 남습니다. 다만 예외 처리와 최종 확인은 사람이 해야 하므로, 자동화 후에도 월 5시간은 남겨 두십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b39-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>직원 인건비</span>
+      </nav>
+      <p class="hero-badge">블로그 39편 · 인건비</p>
+      <h1 id="b39-title">쿠팡 셀러 직원 인건비<span class="accent">4대보험까지 넣은 실제 비용</span></h1>
+      <p class="lead">직원을 한 명 두는 결정은 급여 250만 원을 쓰는 결정이 아니라 매달 297만 원을 쓰는 결정입니다. 차이를 모르면 첫 달에 현금이 마릅니다.</p>
+
+      <div class="answer-block">
+        <p><strong>월 급여 250만 원 직원의 실제 인건비는 4대보험과 퇴직 충당을 넣어 297만 원입니다.</strong><br>
+        채용 판단은 급여가 아니라 매출의 15% 안에 들어오는 총인건비로 하십시오.<br>
+        4대보험 취득신고는 입사 14일 안, 원천세와 보험료 납부는 매월 10일입니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog39/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog39/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 급여 250만 원은 인건비 250만 원이 아닙니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Real cost</p>
+        <h2 id="s1-title">급여 250만 원은 인건비 250만 원이 아닙니다</h2>
+        <p>급여는 근로자에게 가는 돈이고, 회사에서 나가는 돈은 그보다 큽니다. 차이는 사업주가 따로 내는 4대보험과 퇴직급여입니다.</p>
+      </div>
+
+      <div class="aeo">
+        월 급여 250만 원 근로자의 4대보험 근로자 부담은 국민연금 4.5%, 건강보험 3.545%, 장기요양 0.4594%, 고용보험 0.9%를 합쳐 23만 5천 원 안팎(9.4%)이고, 실수령액은 소득세를 빼고 226만 원대입니다. 회사가 내는 사업주 부담은 같은 요율에 고용안정 0.25%와 산재 약 0.9%가 더해져 26만 원 안팎(10.6%)입니다. 급여와 사업주 부담을 더한 276만 원이 매달 통장에서 나가고, 퇴직급여 충당 8.33%(월 20만 8천 원)까지 넣으면 297만 원이 됩니다. 채용 여부는 급여가 아니라 이 숫자로 판단해야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 월 급여 250만 원 직원의 실제 인건비 (2026년 요율 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">금액</th>
+              <th scope="col">계산 근거</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">월 급여(세전)</th>
+              <td>2,500,000원</td>
+              <td>근로계약서 기준</td>
+            </tr>
+            <tr>
+              <th scope="row">근로자 4대보험</th>
+              <td>235,110원 (9.4%)</td>
+              <td>국민 112,500 + 건강 88,625 + 요양 11,485 + 고용 22,500</td>
+            </tr>
+            <tr>
+              <th scope="row">실수령액</th>
+              <td>2,264,890원</td>
+              <td>소득세·지방소득세 별도</td>
+            </tr>
+            <tr>
+              <th scope="row">사업주 4대보험</th>
+              <td>263,860원 (10.6%)</td>
+              <td>국민·건강·요양·고용·고용안정·산재</td>
+            </tr>
+            <tr>
+              <th scope="row">회사 월 지출</th>
+              <td>2,763,860원</td>
+              <td>급여 + 사업주 부담</td>
+            </tr>
+            <tr>
+              <th scope="row">퇴직급여 충당</th>
+              <td>208,325원 (8.33%)</td>
+              <td>1년 근속 시 1개월분</td>
+            </tr>
+            <tr>
+              <th scope="row">실제 인건비</th>
+              <td>2,972,185원</td>
+              <td>법정 부담을 모두 넣은 값</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">요율은 2026년 기준 공개 요율을 예시로 적용했습니다. 산재보험료율과 고용보험 사업주 요율은 업종·규모에 따라 다르므로 4대보험 공단과 세무사 확인이 필요합니다.</p>
+      </div>
+
+      <p>표에서 250만 원이 297만 원이 되는 이유는 두 가지입니다. 사업주 4대보험은 급여의 10.6%로 급여와 함께 나가고, 퇴직급여는 매달 적립하지 않아도 1년 근속 시 한 달치가 한 번에 나갑니다. 이 두 가지를 빼고 채용을 정하면 1년 뒤에 21만 원 × 12개월, 250만 원이 한꺼번에 청구서처럼 나타납니다. 인건비는 <a href="blog-income-tax-expenses.html">30편 종합소득세</a>에서 보듯 경비로 인정받을 수 있지만, 현금이 나가는 시점은 세금 신고 때가 아니라 매달 10일입니다.</p>
+
+      <p>월 매출이 600만 원이고 광고비·물류비를 뺀 공헌이익이 180만 원이라면, 인건비 297만 원은 그 자체로 적자입니다. 직원 1명을 두려면 공헌이익이 최소 300만 원, 매출로는 1,000만 원 안팎이 필요합니다. 채용 전에 계산할 것은 ‘이 사람이 없을 때 내가 쓰는 시간’이 아니라 ‘이 사람을 넣었을 때 남는 공헌이익’입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 4대보험은 요율보다 신고 시점이 비용을 가릅니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Deadlines</p>
+        <h2 id="s2-title">4대보험은 요율보다 신고 시점이 비용을 가릅니다</h2>
+        <p>요율은 바꿀 수 없지만 기한은 지킬 수 있습니다. 기한을 놓치면 소급 보험료와 가산세가 붙습니다.</p>
+      </div>
+
+      <div class="aeo">
+        4대보험 취득신고는 근로자가 입사한 날이 속한 달의 다음 달 15일까지이고, 실무에서는 입사 14일 안에 처리합니다. 상실신고도 퇴사 후 같은 기한 안에 해야 하며, 늦으면 보험료가 한 달 더 부과됩니다. 원천세는 급여를 지급한 달의 다음 달 10일까지 신고·납부하고, 4대보험료도 매월 10일까지 납부합니다. 매년 3월 15일까지는 전년도 보수총액을 신고해 다음 해 보험료를 정산합니다. 이 네 날짜를 캘린더에 고정하지 않으면 신고보다 추납이 커집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 인건비 관련 신고·납부 캘린더</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">기한</th>
+              <th scope="col">놓쳤을 때</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">4대보험 취득신고</th>
+              <td>입사일이 속한 달의 다음 달 15일</td>
+              <td>미신고 기간 보험료 소급 + 가산</td>
+            </tr>
+            <tr>
+              <th scope="row">4대보험 상실신고</th>
+              <td>퇴사일이 속한 달의 다음 달 15일</td>
+              <td>한 달치 보험료 추가 부담</td>
+            </tr>
+            <tr>
+              <th scope="row">원천세 신고·납부</th>
+              <td>매월 10일</td>
+              <td>무신고 가산세 20%, 납부지연 가산세</td>
+            </tr>
+            <tr>
+              <th scope="row">4대보험료 납부</th>
+              <td>매월 10일</td>
+              <td>연체금리와 독촉</td>
+            </tr>
+            <tr>
+              <th scope="row">보수총액 신고</th>
+              <td>매년 3월 15일</td>
+              <td>다음 해 보험료 정산 불이익</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">기한은 2026년 기준 일반 사업장 기준입니다. 성실신고·반기 신고 등 예외가 있으므로 세무대리인과 일정을 맞추십시오.</p>
+      </div>
+
+      <p>신고를 대신해 주는 급여 프로그램을 쓴다면 확인할 것은 세 가지입니다. 첫째, 취득·상실신고서가 공단 양식으로 출력되는지, 둘째, 원천세 신고 파일이 홈택스에 바로 올라가는지, 셋째, 급여명세서를 근로자에게 교부할 수 있는지입니다. 세 가지가 안 되면 월 1만~3만 원대 프로그램을 쓰더라도 결국 손으로 다시 하게 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 정규직·아르바이트·3.3%·자동화 중 무엇이 싼가 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Compare</p>
+        <h2 id="s3-title">정규직·아르바이트·3.3%·자동화 중 무엇이 싼가</h2>
+        <p>같은 일을 네 가지 방식으로 할 수 있습니다. 싼 것은 총비용이 아니라 그 일이 매출을 만드는지로 갈립니다.</p>
+      </div>
+
+      <div class="aeo">
+        월 250만 원 정규직의 총비용은 297만 원입니다. 시급 12,000원으로 주 15시간(월 65시간) 쓰는 아르바이트는 급여 78만 원에 사업주 부담 8만 2천 원을 더해 86만 원 안팎이고, 근무 시간이 주 15시간을 넘으면 고용·산재보험 가입 대상이 됩니다. 3.3% 사업소득으로 지급하는 프리랜서는 100만 원을 지급하면 3만 3천 원을 원천징수해 96만 7천 원이 지급되지만, 실제로는 매일 출퇴근하며 지시를 받는 형태라면 근로자로 판정될 수 있습니다. 자동화 도구는 월 5만~15만 원으로 정산서 대사·라벨 출력 같은 반복 업무를 대신합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 같은 업무를 맡기는 네 가지 방식의 월 비용</caption>
+          <thead>
+            <tr>
+              <th scope="col">방식</th>
+              <th scope="col">월 회사 부담</th>
+              <th scope="col">적합한 일</th>
+              <th scope="col">위험</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">정규직(급여 250만)</th>
+              <td>297만 원</td>
+              <td>발주·CS·정산 전반</td>
+              <td>고정비, 매출 감소 시 부담</td>
+            </tr>
+            <tr>
+              <th scope="row">아르바이트(주 15시간)</th>
+              <td>86만 원</td>
+              <td>포장·검수·라벨</td>
+              <td>주 15시간 초과 시 보험 가입</td>
+            </tr>
+            <tr>
+              <th scope="row">프리랜서 3.3%</th>
+              <td>100만 원(지급액)</td>
+              <td>디자인·촬영·세무</td>
+              <td>근로자성 판정 시 소급 부담</td>
+            </tr>
+            <tr>
+              <th scope="row">자동화 도구</th>
+              <td>5만~15만 원</td>
+              <td>대사·라벨·재고 알림</td>
+              <td>예외 처리 한계</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">금액은 예시 조건(시급 12,000원·월 65시간)으로 계산한 값입니다. 실제 부담은 근무시간·업종·계약 형태에 따라 달라지며, 근로자성 판단은 세무사·노무사 확인을 받으십시오.</p>
+      </div>
+
+      <p>판단 순서는 이렇습니다. 반복적이고 규칙이 정해진 일(정산서 대사, 라벨 인쇄, 재고 알림)은 자동화가 가장 쌉니다. 판단이 필요한 일(소싱, 상세페이지 기획, 클레임 응대)은 사람이 필요하고, 그 사람이 매일 같은 시간에 일해야 한다면 아르바이트나 정규직이 맞습니다. 프리랜서 3.3%는 결과물 단위로 맡길 수 있는 일에만 쓰십시오. 정산 대사 자동화는 <a href="blog-settlement-reconciliation.html">40편 정산서 대사</a>의 3단계 표를 그대로 프로그램에 옮기면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 급여 서류 4종과 월 1회 대조 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Payroll</p>
+        <h2 id="s4-title">급여 서류 4종과 월 1회 대조</h2>
+        <p>급여는 주는 순간보다 남기는 기록이 중요합니다. 네 금액이 맞으면 노무·세무 리스크가 대부분 사라집니다.</p>
+      </div>
+
+      <div class="aeo">
+        급여 처리에 필요한 서류는 근로계약서, 급여명세서, 4대보험 취득신고서, 원천세 신고서 네 가지입니다. 근로계약서에는 임금·소정근로시간·휴일·연차를 적고 근로자에게 한 부를 교부해야 하며, 급여명세서는 임금 항목별 금액과 공제 내역을 적어 매달 교부해야 합니다. 월말에는 급여대장 합계, 통장 이체 합계, 4대보험 고지서, 원천세 납부서 네 금액을 나란히 놓고 대조합니다. 네 숫자가 맞지 않으면 다음 달에 소급으로 정리하게 되고, 그때는 이미 신고 기한이 지나 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 급여 서류 4종과 보관 기준</caption>
+          <thead>
+            <tr>
+              <th scope="col">서류</th>
+              <th scope="col">만드는 시점</th>
+              <th scope="col">확인할 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">근로계약서</th>
+              <td>채용 시</td>
+              <td>임금·근로시간·휴일·연차 명시, 1부 교부</td>
+            </tr>
+            <tr>
+              <th scope="row">급여명세서</th>
+              <td>매월 급여일</td>
+              <td>항목별 금액·공제 내역, 교부 의무</td>
+            </tr>
+            <tr>
+              <th scope="row">4대보험 취득신고서</th>
+              <td>입사 14일 안</td>
+              <td>보수월액, 부양가족</td>
+            </tr>
+            <tr>
+              <th scope="row">원천세 신고서</th>
+              <td>매월 10일</td>
+              <td>소득세·지방소득세, 공제대상</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">근로기준법상 근로계약서·급여명세서는 3년, 세법상 장부·증빙은 5년 보관이 기준입니다. 정확한 보관 기간은 세무사 확인을 받으십시오.</p>
+      </div>
+
+      <p>대조는 네 줄이면 끝납니다. ① 급여대장 총액 ② 통장 이체 총액 ③ 4대보험 고지서 합계 ④ 원천세 납부서 합계. ②가 ①보다 작으면 공제를 잘못 계산한 것이고, ③·④가 ①의 요율과 맞지 않으면 신고 보수월액이 실제와 다른 것입니다. 이 네 줄을 매달 20분 잡아 확인하는 것만으로 연말 정산 때 되돌아갈 일이 크게 줄어듭니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">채용 전에 끝내는 인건비 계산 5단계</h2>
+        <p>급여를 정하기 전에 총비용과 기한을 먼저 고정합니다. 순서를 바꾸면 첫 달에 현금이 마릅니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>총인건비 상한을 매출의 15%로 정한다</h3>
+          <p>최근 3개월 평균 매출에 0.15를 곱해 월 인건비 상한을 정합니다. 매출 2,000만 원이면 300만 원이 상한이고, 정규직 1명의 실제 인건비 297만 원이 딱 그 선입니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>급여에서 실수령액과 회사 지출을 같이 계산한다</h3>
+          <p>급여 250만 원을 넣으면 근로자 공제 23만 5천 원, 사업주 부담 26만 4천 원, 퇴직 충당 20만 8천 원이 자동으로 나오는 표를 하나 만듭니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>입사 14일 안에 취득신고를 한다</h3>
+          <p>4대보험 공단 또는 급여 프로그램으로 취득신고서를 제출합니다. 보수월액은 급여가 아니라 4대보험 기준 보수로 적습니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>매월 10일을 납부일로 캘린더에 고정한다</h3>
+          <p>원천세와 4대보험료를 같은 날 납부하도록 3개월 전 알림을 걸어 둡니다. 자동이체를 걸어도 신고는 별도입니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>월 1회 네 금액을 대조한다</h3>
+          <p>급여대장·통장·4대보험 고지서·원천세 납부서를 나란히 놓고 확인합니다. 차이가 있으면 다음 달이 아니라 그 주에 정리합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b39-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b39-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog39/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog39/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog39/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">인건비에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>급여만 보고 채용합니다.</strong> 사업주 부담 10.6%와 퇴직 충당 8.33%를 빼면 실제 지출은 급여의 19%만큼 큽니다. 250만 원 급여의 실제 인건비는 297만 원입니다.</li>
+        <li><strong>아르바이트는 4대보험이 없다고 생각합니다.</strong> 주 15시간 이상이면 고용·산재보험 가입 대상이고, 근무일수가 많으면 건강·연금도 적용됩니다. 가입 여부는 공단에 확인하는 것이 정확합니다.</li>
+        <li><strong>프리랜서 3.3%로 근로자를 처리합니다.</strong> 매일 출퇴근하고 지시를 받는다면 근로자로 판정될 수 있고, 그때 4대보험과 퇴직금이 소급됩니다. 계약서 이름만 바꿔서는 해결되지 않습니다.</li>
+        <li><strong>신고 기한을 놓칩니다.</strong> 취득·상실신고는 다음 달 15일, 원천세와 보험료는 매월 10일, 보수총액은 3월 15일입니다. 늦으면 가산세와 소급 보험료가 함께 붙습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">직원 인건비, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 직원 1명을 두면 한 달에 얼마가 드나요?</h3>
+          <p>급여 250만 원 기준으로 사업주 4대보험 26만 4천 원과 퇴직급여 충당 20만 8천 원을 더해 월 297만 원입니다. 여기에 책상·프로그램·교육비 같은 간접비를 10만 원 안팎으로 잡으면 307만 원이 됩니다. 급여를 200만 원으로 낮추면 총액은 238만 원 안팎으로 줄지만, 채용 시장에서 지원자 풀이 좁아지는 것도 함께 계산해야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 아르바이트도 4대보험에 가입해야 하나요?</h3>
+          <p>주 15시간 이상 근무하면 고용보험과 산재보험이 적용되고, 근무일수가 일정 수준을 넘으면 건강보험과 국민연금도 가입 대상이 됩니다. 한 달에 8일 이상 근무하면 건강·연금 가입 대상이 되는 경우가 많으므로, 주 2일 근무라도 방심하지 말고 공단에 확인하십시오. 가입 대상인데 누락하면 나중에 소급 부과됩니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 3.3% 프리랜서로 계약하면 4대보험을 안 내도 되나요?</h3>
+          <p>계약서 이름과 실제 근무 형태가 같아야 합니다. 정해진 시간에 출퇴근하고 업무 지시를 받고 다른 일을 하지 못한다면 근로자로 판정될 수 있고, 그때는 4대보험·퇴직금·연차가 소급됩니다. 디자인·촬영·세무처럼 결과물 단위로 맡기는 일에만 3.3%를 쓰고, 판단이 애매하면 세무사나 노무사에게 한 번 확인하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 직원을 AI 자동화로 대체하면 얼마를 아끼나요?</h3>
+          <p>반복 업무 시간으로 계산합니다. 정산서 대사에 월 10시간, 라벨 출력에 6시간, 재고 알림에 4시간을 쓰고 있다면 월 20시간이고, 시급 12,000원 기준 24만 원입니다. 자동화 도구가 월 10만 원이면 14만 원이 남습니다. 다만 예외 처리와 최종 확인은 사람이 해야 하므로, 자동화 후에도 월 5시간은 남겨 두십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>채용은 사람을 뽑는 결정이 아니라 매달 297만 원을 고정비로 만드는 결정입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog39/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog39/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">인건비 다음에 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">30</span>
+          <h3><a href="blog-income-tax-expenses.html">쿠팡 셀러 종합소득세 — 경비 인정 항목</a></h3>
+          <p class="small">빠뜨리기 쉬운 경비 7항목과 증빙별 인정 범위, 매출 3억 장부 vs 추계 비교.</p>
+        </article>
+        <article class="card">
+          <span class="num">13</span>
+          <h3><a href="blog-vat-filing.html">쿠팡 셀러 부가세 신고 실무</a></h3>
+          <p class="small">정산금을 매출로, 수수료·광고비를 매입으로 정리하는 순서와 신고 기한.</p>
+        </article>
+        <article class="card">
+          <span class="num">12</span>
+          <h3><a href="blog-ai-automation-5.html">쿠팡 셀러 AI 자동화 5가지</a></h3>
+          <p class="small">정산 집계·광고 리포트·리뷰 분석·재고 알림·등록 초안을 30일에 붙이는 순서.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">직원을 넣기 전에 공헌이익부터 확인하십시오</h2>
+      <p>판매가와 원가, 수수료율, 사이즈를 넣으면 건당 순마진이 나옵니다. 그 숫자에 월 판매량을 곱한 공헌이익이 인건비 297만 원을 넘는지 확인하고 채용을 결정하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog39/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog39/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog39/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (50편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-06. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

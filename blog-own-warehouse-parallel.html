@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로켓그로스와 자체 창고 병행 — 재고 배분 규칙</title>
+<meta name="description" content="로켓그로스와 자체 창고를 함께 쓰면 품절은 막지만 재고가 두 곳으로 갈라집니다. 1,000개 기준 로켓 700·자체 300 배분, 회전별 배분 규칙, 물류비 비교(2,255원 vs 3,100원), 품절 시 윙 전환 절차를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-own-warehouse-parallel.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="로켓그로스와 자체 창고 병행 — 재고 배분 규칙">
+<meta property="og:description" content="병행은 재고를 나누는 일이 아니라 품절을 막는 보험입니다. 70/30 배분, 회전별 규칙, 물류비 비교와 전환 절차.">
+<meta property="og:url" content="https://ceo475.github.io/blog-own-warehouse-parallel.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로켓그로스와 자체 창고 병행 — 재고 배분 규칙">
+<meta name="twitter:description" content="병행은 재고를 나누는 일이 아니라 품절을 막는 보험입니다. 70/30 배분, 회전별 규칙, 물류비 비교와 전환 절차.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-own-warehouse-parallel.html#post",
+      "headline": "로켓그로스와 자체 창고 병행 — 재고 배분 규칙",
+      "description": "로켓그로스와 자체 창고를 함께 쓰면 품절은 막지만 재고가 두 곳으로 갈라집니다. 1,000개 기준 로켓 700·자체 300 배분, 회전별 배분 규칙, 물류비 비교(2,255원 vs 3,100원), 품절 시 윙 전환 절차를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "articleSection": "물류·입고·보관",
+      "keywords": [
+        "로켓그로스 병행",
+        "자체 창고 재고",
+        "쿠팡 윙 병행",
+        "재고 배분",
+        "로켓그로스 품절",
+        "병행 판매"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-own-warehouse-parallel.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "로켓그로스 병행"
+        },
+        {
+          "@type": "Thing",
+          "name": "재고 배분"
+        },
+        {
+          "@type": "Thing",
+          "name": "자체 창고 물류비"
+        },
+        {
+          "@type": "Thing",
+          "name": "윙 전환"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-own-warehouse-parallel.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "자체 창고 병행",
+          "item": "https://ceo475.github.io/blog-own-warehouse-parallel.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-own-warehouse-parallel.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "로켓그로스와 윙을 같이 쓰면 노출이 두 배가 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 같은 상품을 두 배송 방식으로 올려도 대표 상품 하나만 아이템위너로 노출됩니다. 병행의 목적은 노출 확대가 아니라 품절 시 판매를 이어가는 것입니다. 로켓그로스 재고가 끊긴 동안 윙이 노출을 이어받고, 재입고되면 다시 로켓그로스로 돌아오는 구조로 이해하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "재고는 어떤 비율로 나누면 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A급 상품은 로켓 70%, 자체 30%가 기본입니다. 자체분은 입고 리드타임 18일을 덮을 수 있는 양, 일 판매 10개 기준 300개입니다. 롱테일 상품은 로켓에 넣지 않고 자체에만 두어 보관료를 아끼십시오. 배분은 월 1회 판매 속도를 보고 조정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자체 창고를 두면 비용이 더 들지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "건당으로는 로켓 2,255원, 자체 3,100원으로 자체가 845원 비쌉니다. 월 300건이면 25만 3,500원 차이입니다. 반면 품절 7일을 막으면 마진 6,463원 기준 45만 원을 지킵니다. 품절이 실제로 났던 상품이라면 병행이 이득이고, 전혀 없었다면 비용만 늘어납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "윙으로 전환할 때 상세페이지를 새로 만들어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "새로 만들 필요는 없지만 가격과 배송비 조건은 맞춰야 합니다. 같은 상품인데 가격이 다르면 구매자가 혼란스러워하고 전환율이 떨어집니다. 상세페이지 이미지와 상품명도 동일하게 쓰고, 배송 방식만 다르게 표시하십시오. 전환 후에는 윙 주문의 출고 마감 시간을 지킬 수 있는지 먼저 확인해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b46-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>자체 창고 병행</span>
+      </nav>
+      <p class="hero-badge">블로그 46편 · 병행 운영</p>
+      <h1 id="b46-title">로켓그로스와 자체 창고 병행<span class="accent">재고 배분 규칙</span></h1>
+      <p class="lead">로켓그로스만 쓰면 품절이 나고, 자체 창고만 쓰면 노출이 약합니다. 둘을 함께 쓰려면 재고를 나누는 규칙이 먼저 필요합니다.</p>
+
+      <div class="answer-block">
+        <p><strong>병행 운영은 재고를 70대 30으로 나누어 품절을 미리 막는 방식입니다.</strong><br>
+        로켓 물류비 2,255원과 자체 택배·포장 3,100원의 차이를 먼저 계산합니다.<br>
+        A급은 로켓 70%, 롱테일은 자체 100%, 안전재고는 자체에 남깁니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog46/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog46/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 병행의 목적은 매출이 아니라 품절 방어입니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Why</p>
+        <h2 id="s1-title">병행의 목적은 매출이 아니라 품절 방어입니다</h2>
+        <p>두 곳에 재고를 나누면 한 곳이 비어도 다른 곳에서 팔 수 있습니다. 대신 관리 비용이 늘어납니다.</p>
+      </div>
+
+      <div class="aeo">
+        로켓그로스는 노출과 배송 속도가 강하지만 재고가 센터에 있어 입고 리드타임 동안 품절을 피할 수 없습니다. 자체 창고는 재고가 가까워 당일 출고가 가능하지만, 로켓그로스보다 노출이 약하고 물류비가 더 듭니다. 병행 운영은 두 채널의 재고를 나눠 한쪽이 끊겨도 다른 쪽에서 판매를 이어가는 방식입니다. 목적이 ‘매출 두 배’가 아니라 ‘품절로 인한 순위 하락 방어’라는 점을 먼저 이해해야 합니다. 재고가 두 곳으로 갈라지면 회전이 느려지고 보관료가 늘어나는 비용도 함께 계산해야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 로켓그로스 단독과 병행 운영 비교 (월 500건 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">로켓 단독</th>
+              <th scope="col">로켓 + 자체 창고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">노출</th>
+              <td>강함</td>
+              <td>로켓 동일 + 윙 보조</td>
+            </tr>
+            <tr>
+              <th scope="row">품절 위험</th>
+              <td>입고 지연 시 발생</td>
+              <td>자체 재고로 완충</td>
+            </tr>
+            <tr>
+              <th scope="row">물류비</th>
+              <td>건당 2,255원</td>
+              <td>로켓 2,255원 + 자체 3,100원</td>
+            </tr>
+            <tr>
+              <th scope="row">관리 시간</th>
+              <td>월 2시간</td>
+              <td>월 6~8시간</td>
+            </tr>
+            <tr>
+              <th scope="row">재고 회전</th>
+              <td>한 곳에 집중</td>
+              <td>두 곳으로 분산</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">자체 창고 물류비는 택배 2,800원과 포장 300원을 더한 예시 값입니다. 계약 단가와 상품 크기에 따라 달라집니다.</p>
+      </div>
+
+      <p>병행은 재고가 일정 규모를 넘고 품절 이력이 있을 때만 이득입니다. 월 100건 이하로 팔리는 상품을 두 곳에 나누면 각 채널의 재고가 얇아져 양쪽 모두 품절이 잦아집니다. 병행을 시작하기 전에 <a href="blog-rocketgrowth-vs-wing.html">1편 로켓그로스 vs 윙</a>의 물류비 비교를 다시 보고, 건당 마진이 4,000원 이상인 상품인지 확인하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 배분 규칙 — 70대 30과 안전재고 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Split</p>
+        <h2 id="s2-title">배분 규칙 — 70대 30과 안전재고</h2>
+        <p>재고를 반으로 나누면 양쪽이 모두 얇아집니다. 회전이 빠른 상품에 무게를 둡니다.</p>
+      </div>
+
+      <div class="aeo">
+        1,000개를 두 곳에 나눈다면 로켓그로스 700개, 자체 창고 300개가 기본입니다. 로켓그로스는 노출이 강해 판매의 대부분을 담당하므로 재고를 더 두고, 자체 창고는 품절이 났을 때 버티는 안전재고 역할을 합니다. 300개는 일 판매 10개 기준 30일치로 입고 리드타임 18일을 덮을 수 있는 양입니다. 롱테일 상품은 로켓그로스에 넣지 않고 자체 창고에만 두어 보관료를 아낍니다. 회전이 느린 상품을 로켓그로스에 넣으면 30일 무료 기간이 지나 보관료가 붙고, 팔리지 않은 재고가 센터에 남습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 1,000개 재고의 채널별 배분 예시</caption>
+          <thead>
+            <tr>
+              <th scope="col">상품 유형</th>
+              <th scope="col">로켓그로스</th>
+              <th scope="col">자체 창고</th>
+              <th scope="col">이유</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">A급(일 10개 이상)</th>
+              <td>700개</td>
+              <td>300개</td>
+              <td>노출 집중 + 품절 완충</td>
+            </tr>
+            <tr>
+              <th scope="row">B급(일 3~9개)</th>
+              <td>200개</td>
+              <td>100개</td>
+              <td>회전 확인 후 증량</td>
+            </tr>
+            <tr>
+              <th scope="row">롱테일(일 1~2개)</th>
+              <td>0개</td>
+              <td>전량</td>
+              <td>보관료 회피</td>
+            </tr>
+            <tr>
+              <th scope="row">신상품 테스트</th>
+              <td>100개</td>
+              <td>50개</td>
+              <td>반응 확인 후 재배분</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">배분 비율은 판매 속도와 입고 리드타임에 따라 달라집니다. 자체 창고분은 리드타임 18일을 덮을 수 있는 양을 기준으로 잡으십시오.</p>
+      </div>
+
+      <p>배분은 한 번 정하고 끝나지 않습니다. 월 1회 실사에서 판매 속도를 다시 보고 비율을 조정합니다. 로켓그로스에서 30일 안에 소진되는 상품은 비율을 80대 20으로 높이고, 자체 창고 재고가 60일을 넘기면 로켓그로스로 옮기거나 반출을 검토합니다. 이 판단의 기준이 되는 재고 수치는 <a href="blog-stock-count.html">45편 재고 실사</a>의 표와 같은 방식으로 관리합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 물류비 차이를 먼저 계산합니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Cost</p>
+        <h2 id="s3-title">물류비 차이를 먼저 계산합니다</h2>
+        <p>병행은 공짜가 아닙니다. 자체 창고 물류비가 로켓그로스보다 비싸면 차액만큼 마진이 줄어듭니다.</p>
+      </div>
+
+      <div class="aeo">
+        로켓그로스 극소형 물류비는 2,050원에 부가세를 붙인 2,255원이고, 자체 창고는 택배 2,800원과 포장 300원을 더해 3,100원 안팎입니다. 차이는 건당 845원이고, 자체 창고에서 월 300건을 처리하면 25만 3,500원이 추가로 나갑니다. 이 비용을 품절 방어의 값으로 보아야 합니다. 품절 7일 동안 일 10개씩 못 팔면 마진 6,463원 기준 45만 원을 잃으므로, 자체 창고 비용 25만 원이 더 싼 경우가 많습니다. 다만 자체 창고 판매가 월 100건 이하면 차액보다 관리 시간이 더 큽니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 건당 물류비 비교와 병행 추가 비용</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">로켓그로스</th>
+              <th scope="col">자체 창고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">물류비(건당)</th>
+              <td>2,255원</td>
+              <td>3,100원</td>
+            </tr>
+            <tr>
+              <th scope="row">구성</th>
+              <td>입출고·배송 포함</td>
+              <td>택배 2,800 + 포장 300</td>
+            </tr>
+            <tr>
+              <th scope="row">월 300건 기준</th>
+              <td>67만 6,500원</td>
+              <td>93만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">차액</th>
+              <td>-</td>
+              <td>25만 3,500원</td>
+            </tr>
+            <tr>
+              <th scope="row">품절 7일 손실</th>
+              <td>45만 원</td>
+              <td>0원(자체 재고로 출고)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">택배 단가와 포장비는 계약 조건과 상품 크기에 따라 달라집니다. 월 300건 미만이면 택배 단가가 오르는 경우가 많으니 계약서를 확인하십시오.</p>
+      </div>
+
+      <p>판단식은 간단합니다. 자체 창고 추가 비용이 품절로 잃는 마진보다 작으면 병행이 이득입니다. 품절이 한 번도 없었던 상품은 병행의 이유가 약하고, 3개월에 한 번이라도 품절이 났던 상품은 병행으로 막는 것이 낫습니다. 품절 손실 계산은 <a href="blog-out-of-stock.html">49편 품절 대응</a>의 표를 그대로 쓰십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 품절 직전에 채널을 바꾸는 절차 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Switch</p>
+        <h2 id="s4-title">품절 직전에 채널을 바꾸는 절차</h2>
+        <p>로켓그로스 재고가 끊기기 전에 자체 창고분을 윙으로 올려야 노출을 이어갈 수 있습니다.</p>
+      </div>
+
+      <div class="aeo">
+        전환은 로켓그로스 재고가 7일치 아래로 내려갈 때 시작합니다. 자체 창고 재고를 윙(판매자배송) 상품으로 등록하거나 판매 가능 수량을 늘리고, 상세페이지와 가격을 로켓그로스 상품과 맞춥니다. 같은 상품을 두 배송 방식으로 올리면 대표 상품 하나만 노출되므로, 로켓그로스가 품절된 동안만 윙이 노출을 이어받게 됩니다. 재입고가 확인되면 윙 판매 수량을 줄이고 로켓그로스로 돌려놓습니다. 이 전환에 1~2일이 걸리므로, 재고 7일치 시점에 미리 준비해야 끊기지 않습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 재고 일수별 전환 행동</caption>
+          <thead>
+            <tr>
+              <th scope="col">로켓 재고</th>
+              <th scope="col">행동</th>
+              <th scope="col">준비 시간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">14일치 이상</th>
+              <td>정상 운영</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <th scope="row">7~13일치</th>
+              <td>추가 입고 예약 확인</td>
+              <td>1일</td>
+            </tr>
+            <tr>
+              <th scope="row">3~6일치</th>
+              <td>윙 판매 등록·가격 맞추기</td>
+              <td>1~2일</td>
+            </tr>
+            <tr>
+              <th scope="row">1~2일치</th>
+              <td>윙 수량 확대, 광고 조정</td>
+              <td>당일</td>
+            </tr>
+            <tr>
+              <th scope="row">0일</th>
+              <td>윙 단독 판매, 재입고 후 복귀</td>
+              <td>3~7일</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">재고 일수는 로켓그로스 재고 ÷ 일 판매량입니다. 전환 기준은 상품 회전과 리드타임에 맞춰 조정하십시오.</p>
+      </div>
+
+      <p>전환할 때 가격을 다르게 두면 아이템위너 경쟁에서 불리해집니다. 두 채널의 판매가와 배송비 조건을 같게 맞추고, 상세페이지 이미지도 동일하게 쓰십시오. 배송 방식만 다르고 상품이 같다는 것이 구매자에게 보여야 전환이 자연스럽습니다. 배송비 구조는 <a href="blog-lg-shipping-fee.html">47편 배송비 청구 구조</a>에서 정리했습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">병행을 시작하는 5단계</h2>
+        <p>재고를 나누기 전에 품절 이력과 물류비 차이를 먼저 확인합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>최근 3개월 품절 이력을 센다</h3>
+          <p>품절 일수와 그때 잃은 마진을 계산합니다. 품절이 없었다면 병행의 이유가 약합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>자체 창고 물류비를 견적 낸다</h3>
+          <p>택배 단가와 포장비를 더해 건당 비용을 구합니다. 월 물량이 적으면 단가가 오르는지도 확인합니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>70대 30으로 나눠 본다</h3>
+          <p>1,000개 기준 로켓 700·자체 300으로 시작하고, 자체분이 리드타임 18일을 덮는지 확인합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>윙 상품을 같은 조건으로 등록한다</h3>
+          <p>판매가·배송비·상세페이지를 로켓그로스와 맞춰 등록합니다. 대표 상품이 겹치지 않게 관리합니다.</p>
+          <span class="meta">2시간</span>
+        </li>
+        <li>
+          <h3>재고 7일치에 전환 알림을 건다</h3>
+          <p>로켓 재고가 7일치 아래로 내려가면 윙 수량을 늘리는 절차를 캘린더에 고정합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b46-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b46-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog46/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog46/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog46/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">병행 운영에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>재고를 반으로 나눕니다.</strong> 양쪽 재고가 얇아져 품절이 더 잦아집니다. 회전이 빠른 상품은 로켓 70%, 롱테일은 자체 100%로 나누십시오.</li>
+        <li><strong>물류비 차이를 계산하지 않습니다.</strong> 자체 창고가 건당 845원 비쌉니다. 월 300건이면 25만 원이므로, 품절 방어 가치와 비교해야 합니다.</li>
+        <li><strong>윙 상품을 다른 가격으로 올립니다.</strong> 같은 상품의 가격이 다르면 노출과 전환이 흔들립니다. 판매가·배송비 조건을 맞춰 올리십시오.</li>
+        <li><strong>품절된 뒤에 전환합니다.</strong> 윙 등록과 노출에 1~2일이 걸립니다. 재고 7일치에서 미리 준비해야 순위가 끊기지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">병행 운영, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 로켓그로스와 윙을 같이 쓰면 노출이 두 배가 되나요?</h3>
+          <p>아닙니다. 같은 상품을 두 배송 방식으로 올려도 대표 상품 하나만 아이템위너로 노출됩니다. 병행의 목적은 노출 확대가 아니라 품절 시 판매를 이어가는 것입니다. 로켓그로스 재고가 끊긴 동안 윙이 노출을 이어받고, 재입고되면 다시 로켓그로스로 돌아오는 구조로 이해하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 재고는 어떤 비율로 나누면 좋나요?</h3>
+          <p>A급 상품은 로켓 70%, 자체 30%가 기본입니다. 자체분은 입고 리드타임 18일을 덮을 수 있는 양, 일 판매 10개 기준 300개입니다. 롱테일 상품은 로켓에 넣지 않고 자체에만 두어 보관료를 아끼십시오. 배분은 월 1회 판매 속도를 보고 조정합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 자체 창고를 두면 비용이 더 들지 않나요?</h3>
+          <p>건당으로는 로켓 2,255원, 자체 3,100원으로 자체가 845원 비쌉니다. 월 300건이면 25만 3,500원 차이입니다. 반면 품절 7일을 막으면 마진 6,463원 기준 45만 원을 지킵니다. 품절이 실제로 났던 상품이라면 병행이 이득이고, 전혀 없었다면 비용만 늘어납니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 윙으로 전환할 때 상세페이지를 새로 만들어야 하나요?</h3>
+          <p>새로 만들 필요는 없지만 가격과 배송비 조건은 맞춰야 합니다. 같은 상품인데 가격이 다르면 구매자가 혼란스러워하고 전환율이 떨어집니다. 상세페이지 이미지와 상품명도 동일하게 쓰고, 배송 방식만 다르게 표시하십시오. 전환 후에는 윙 주문의 출고 마감 시간을 지킬 수 있는지 먼저 확인해야 합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>병행은 재고를 나누는 일이 아니라 품절을 막는 보험입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog46/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog46/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">병행 다음에 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">44</span>
+          <h3><a href="blog-inbound-lead-time.html">로켓그로스 입고 리드타임 — 18일 역산법</a></h3>
+          <p class="small">5구간 합계 18일, 재주문점 250개·발주량 330개 계산, 시즌 40일 역산표.</p>
+        </article>
+        <article class="card">
+          <span class="num">45</span>
+          <h3><a href="blog-stock-count.html">로켓그로스 재고 실사 — 오차 줄이는 월간 루틴</a></h3>
+          <p class="small">오차 3%의 비용 16만 원, ABC 주기표, 오차 5원인과 30분 실사표.</p>
+        </article>
+        <article class="card">
+          <span class="num">49</span>
+          <h3><a href="blog-out-of-stock.html">쿠팡 품절 대응 — 재고 0이 순위에 미치는 영향</a></h3>
+          <p class="small">품절 14일 손실 90만 원, 재고일수별 대응표, 재입고 후 7일 회복 루틴.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">두 채널의 마진을 같은 표에 놓고 비교하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 로켓그로스와 윙의 건당 마진이 나옵니다. 물류비 차이와 품절 손실을 함께 비교해 배분 비율을 정하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog46/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog46/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog46/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (50편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-06. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

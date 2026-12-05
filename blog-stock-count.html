@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로켓그로스 재고 실사 — 오차 줄이는 월간 루틴</title>
+<meta name="description" content="재고 1,200개에서 오차 3%는 36개, 원가 4,500원 기준 16만 2천 원입니다. ABC 등급별 실사 주기, 오차 원인 5가지, 매월 30분 실사 루틴과 조정 사유 기록법을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-stock-count.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="로켓그로스 재고 실사 — 오차 줄이는 월간 루틴">
+<meta property="og:description" content="재고 오차는 사라진 상품이 아니라 기록되지 않은 이동입니다. ABC 주기표, 오차 5원인, 월 30분 실사 순서.">
+<meta property="og:url" content="https://ceo475.github.io/blog-stock-count.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로켓그로스 재고 실사 — 오차 줄이는 월간 루틴">
+<meta name="twitter:description" content="재고 오차는 사라진 상품이 아니라 기록되지 않은 이동입니다. ABC 주기표, 오차 5원인, 월 30분 실사 순서.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-stock-count.html#post",
+      "headline": "로켓그로스 재고 실사 — 오차 줄이는 월간 루틴",
+      "description": "재고 1,200개에서 오차 3%는 36개, 원가 4,500원 기준 16만 2천 원입니다. ABC 등급별 실사 주기, 오차 원인 5가지, 매월 30분 실사 루틴과 조정 사유 기록법을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "articleSection": "물류·입고·보관",
+      "keywords": [
+        "로켓그로스 재고",
+        "쿠팡 재고 실사",
+        "재고 오차",
+        "사이클 카운트",
+        "재고 조정",
+        "로켓그로스 재고 관리"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-stock-count.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "로켓그로스 재고"
+        },
+        {
+          "@type": "Thing",
+          "name": "재고 실사"
+        },
+        {
+          "@type": "Thing",
+          "name": "재고 오차"
+        },
+        {
+          "@type": "Thing",
+          "name": "재고 조정"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-stock-count.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "재고 실사",
+          "item": "https://ceo475.github.io/blog-stock-count.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-stock-count.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "재고 실사는 얼마나 자주 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SKU를 ABC로 나눠 A는 매주, B는 격주, C는 월 1회 하는 것이 현실적입니다. SKU가 20개 이하면 전부 월 2회 세는 편이 더 간단합니다. 중요한 것은 주기보다 기록입니다. 세고 나서 원인을 적지 않으면 다음 달에 같은 차이가 반복됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "재고 오차는 어느 정도까지 허용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "목표는 1% 아래입니다. 3%를 넘으면 발주 판단이 흔들리고, 5%를 넘으면 정산·세무에서 재고 조정을 설명하기 어려워집니다. 오차율은 ‘차이 수량 ÷ 장부 수량’으로 계산하고, 월별로 추이를 보십시오. 오차율이 갑자기 올라가면 입고나 반품 처리 절차에 문제가 생긴 것입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실사에서 찾은 차이는 어떻게 처리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원인을 기록한 뒤 재고를 조정합니다. 판매 가능 재고와 실제 수량을 맞추고, 조정 사유를 남깁니다. 금액이 크면 세무사와 상의해 회계 처리 방법을 정하십시오. 원인을 모른 채 금액만 맞추면 같은 문제가 반복되고, 나중에 재고 자산과 장부가 어긋납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실사를 자동화할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시스템 재고 내려받기, 차이 계산, 원인별 집계까지는 자동화할 수 있습니다. 다만 실물 계수는 사람이 해야 하므로, 자동화의 목적은 ‘세는 시간’이 아니라 ‘기록하는 시간’을 줄이는 것입니다. 실사표와 조정 기록을 자동으로 만들면 30분 중 10분을 아낄 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b45-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>재고 실사</span>
+      </nav>
+      <p class="hero-badge">블로그 45편 · 재고 실사</p>
+      <h1 id="b45-title">로켓그로스 재고 실사<span class="accent">오차 줄이는 월간 루틴</span></h1>
+      <p class="lead">재고가 안 맞는 이유는 대부분 분실이 아니라 기록되지 않은 이동입니다. 이동을 기록하면 오차는 1% 아래로 내려갑니다.</p>
+
+      <div class="answer-block">
+        <p><strong>재고 오차 3%는 1,200개 기준 36개, 원가 4,500원이면 16만 2천 원입니다.</strong><br>
+        실사는 ABC 등급으로 나눠 A는 매주, B는 격주, C는 월 1회 합니다.<br>
+        오차가 나면 금액을 맞추기 전에 원인 다섯 가지 중 하나를 먼저 찾습니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog45/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog45/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 재고 오차 3%가 16만 원입니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Cost</p>
+        <h2 id="s1-title">재고 오차 3%가 16만 원입니다</h2>
+        <p>오차는 재고표의 숫자 문제로 보이지만, 정산과 발주에 그대로 영향을 줍니다.</p>
+      </div>
+
+      <div class="aeo">
+        재고 1,200개에서 오차율 3%라면 36개가 맞지 않습니다. 원가 4,500원 기준으로 16만 2천 원이 장부에서 사라지는 것이고, 판매가 15,000원 기준으로는 매출 54만 원어치입니다. 오차가 마이너스면 품절로 판매를 놓치고, 플러스면 팔 수 없는 재고를 계속 보관하게 됩니다. 두 경우 모두 발주 판단을 흐리게 만들어, 실제로는 30일 안에 소진되는 재고를 더 사거나 반대로 필요한 재고를 놓치게 됩니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 재고 오차 3%의 비용 (재고 1,200개·원가 4,500원 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">계산</th>
+              <th scope="col">값</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">오차 수량</th>
+              <td>1,200 × 3%</td>
+              <td>36개</td>
+            </tr>
+            <tr>
+              <th scope="row">원가 기준 손실</th>
+              <td>36 × 4,500원</td>
+              <td>162,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">판매가 기준 매출</th>
+              <td>36 × 15,000원</td>
+              <td>540,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">보관료(90일)</th>
+              <td>0.004CBM × 36 × 90일</td>
+              <td>약 9,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">발주 오판</th>
+              <td>1주 늦은 발주</td>
+              <td>품절 7일</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">오차가 마이너스인지 플러스인지에 따라 손실 모양이 다릅니다. 마이너스는 품절, 플러스는 과재고로 나타납니다.</p>
+      </div>
+
+      <p>실사에서 중요한 것은 ‘몇 개 차이인가’가 아니라 ‘왜 차이인가’입니다. 차이를 금액으로 맞추기만 하면 다음 달에 같은 차이가 다시 생깁니다. 원인을 하나 찾아 기록하고, 그 원인을 막는 절차를 하나 바꾸는 것이 실사의 목적입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 전체를 세지 말고 등급으로 나눕니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">ABC</p>
+        <h2 id="s2-title">전체를 세지 말고 등급으로 나눕니다</h2>
+        <p>1,200개를 매달 다 세는 것은 불가능합니다. 매출의 대부분을 만드는 SKU부터 봅니다.</p>
+      </div>
+
+      <div class="aeo">
+        재고 실사는 ABC 등급으로 나눕니다. A등급은 매출의 상위 20% SKU로 매주 세고, B등급은 중간 30%로 격주, C등급은 나머지 50%로 월 1회 확인합니다. 이렇게 나누면 전체 재고의 80%를 만드는 20% SKU를 매주 점검하게 되어, 큰 금액의 오차를 빨리 잡을 수 있습니다. C등급은 수량이 적고 회전이 느리므로 월 1회로 충분합니다. 실사는 영업 종료 후나 입고가 없는 날에 하는 것이 좋고, 한 번에 30분을 넘기지 않도록 SKU 수를 정해 두십시오.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. ABC 등급별 실사 주기</caption>
+          <thead>
+            <tr>
+              <th scope="col">등급</th>
+              <th scope="col">기준</th>
+              <th scope="col">실사 주기</th>
+              <th scope="col">월 소요</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">A</th>
+              <td>매출 상위 20% SKU</td>
+              <td>매주</td>
+              <td>4회 × 15분</td>
+            </tr>
+            <tr>
+              <th scope="row">B</th>
+              <td>중간 30% SKU</td>
+              <td>격주</td>
+              <td>2회 × 20분</td>
+            </tr>
+            <tr>
+              <th scope="row">C</th>
+              <td>나머지 50% SKU</td>
+              <td>월 1회</td>
+              <td>1회 × 30분</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">SKU 수가 20개 이하면 전부 월 2회 세는 것이 더 간단합니다. 등급 기준은 판매 금액 또는 판매량 중 하나로 통일하십시오.</p>
+      </div>
+
+      <p>A등급을 매주 세면 발주 판단이 빨라집니다. 일 10개씩 팔리는 상품의 재고가 250개에서 180개로 줄었는지 매주 보면 재주문점 도달 시점을 놓치지 않습니다. C등급은 월 1회 세면서 반출·폐기 대상인지 함께 판단하십시오. <a href="blog-stock-removal-disposal.html">14편 반출·폐기</a>의 기준과 같이 보면 정리 시점이 명확해집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 오차는 다섯 가지 이동에서 생깁니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Causes</p>
+        <h2 id="s3-title">오차는 다섯 가지 이동에서 생깁니다</h2>
+        <p>재고는 팔릴 때만 줄지 않습니다. 반품·파손·폐기·이동이 모두 수량을 바꿉니다.</p>
+      </div>
+
+      <div class="aeo">
+        재고 오차의 원인은 다섯 가지입니다. 첫째, 입고 검수 때 수량을 잘못 세어 처음부터 차이가 나는 경우입니다. 둘째, 반품이 재입고되었는데 판매 가능 재고로 반영되지 않은 경우입니다. 셋째, 파손·폐기 처리 없이 재고에 남아 있는 경우입니다. 넷째, 같은 물량이 두 번 입고된 경우입니다. 다섯째, 옵션이 섞여 다른 SKU 재고로 잡힌 경우입니다. 이 다섯 가지를 실사표의 ‘사유’ 열에 적도록 하면, 다음 달에 같은 원인이 반복되는지 바로 보입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 재고 오차 5원인과 확인 위치</caption>
+          <thead>
+            <tr>
+              <th scope="col">원인</th>
+              <th scope="col">확인할 곳</th>
+              <th scope="col">고치는 방법</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">입고 수량 오기</th>
+              <td>ASN 예약 수량과 검수 확정 수량</td>
+              <td>박스당 수량 고정·표본 계수</td>
+            </tr>
+            <tr>
+              <th scope="row">반품 재입고 미반영</th>
+              <td>반품 처리 상태와 재판매 설정</td>
+              <td>반품 확정 후 재고 확인 루틴</td>
+            </tr>
+            <tr>
+              <th scope="row">파손·폐기 미처리</th>
+              <td>반품 사유 코드와 폐기 기록</td>
+              <td>월 1회 파손·폐기 정리</td>
+            </tr>
+            <tr>
+              <th scope="row">이중 입고</th>
+              <td>입고 확정 이력</td>
+              <td>예약 번호 기준 중복 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">옵션 혼입</th>
+              <td>SKU별 피킹·입고 기록</td>
+              <td>SKU별 라벨·보관 위치 분리</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">원인을 찾지 못한 차이는 ‘미확인’으로 남겨 두고 다음 달에 다시 확인합니다. 금액만 맞추면 원인이 사라지지 않습니다.</p>
+      </div>
+
+      <p>가장 많이 나오는 원인은 반품 재입고입니다. 반품이 회수되어 검수까지 끝났는데 판매 가능 재고로 돌아오지 않으면, 장부에서는 사라졌지만 실제로는 창고에 있는 상태가 됩니다. 이 상태가 반복되면 팔 수 있는 재고를 못 팔아 품절이 나고, 그 상품은 다시 발주하게 됩니다. 반품 확정 다음 날 재고를 확인하는 규칙 하나로 이 오차의 대부분이 사라집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 매월 30분 실사 루틴 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Routine</p>
+        <h2 id="s4-title">매월 30분 실사 루틴</h2>
+        <p>실사는 세는 일이 아니라 기록하는 일입니다. 순서를 정해 두면 30분이면 끝납니다.</p>
+      </div>
+
+      <div class="aeo">
+        실사 루틴은 네 단계입니다. 먼저 시스템 재고를 내려받아 SKU별 수량을 표로 만듭니다. 다음으로 이번 주 등급의 SKU만 골라 실물을 세고 차이를 적습니다. 이어서 차이마다 원인을 다섯 가지 중 하나로 분류하고, 마지막으로 원인 하나를 골라 절차를 바꿉니다. 차이 금액은 조정 사유와 함께 기록해야 나중에 세무·회계에서도 설명이 됩니다. 실사표에는 날짜, SKU, 장부 수량, 실물 수량, 차이, 원인, 조치 일곱 열이면 충분합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 월간 실사표 열 구성</caption>
+          <thead>
+            <tr>
+              <th scope="col">열</th>
+              <th scope="col">기록 내용</th>
+              <th scope="col">용도</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">날짜</th>
+              <td>실사한 날</td>
+              <td>주기 준수 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">SKU</th>
+              <td>상품·옵션 코드</td>
+              <td>원인 추적</td>
+            </tr>
+            <tr>
+              <th scope="row">장부 수량</th>
+              <td>시스템 재고</td>
+              <td>기준값</td>
+            </tr>
+            <tr>
+              <th scope="row">실물 수량</th>
+              <td>직접 센 수량</td>
+              <td>비교값</td>
+            </tr>
+            <tr>
+              <th scope="row">차이</th>
+              <td>실물 - 장부</td>
+              <td>금액 환산</td>
+            </tr>
+            <tr>
+              <th scope="row">원인</th>
+              <td>5원인 중 하나</td>
+              <td>반복 여부 판단</td>
+            </tr>
+            <tr>
+              <th scope="row">조치</th>
+              <td>바꾼 절차 1개</td>
+              <td>다음 달 확인</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">재고 조정은 회계·세무와 연결됩니다. 조정 사유와 근거를 남기고, 금액이 크면 세무사와 상의하십시오.</p>
+      </div>
+
+      <p>실사 후에는 차이를 반드시 한 가지 원인으로 좁히십시오. ‘여러 가지가 겹쳤다’는 기록은 다음 달에 아무것도 바꾸지 못합니다. 원인 하나를 골라 절차 하나를 바꾸고, 다음 실사에서 그 원인이 줄었는지 확인하는 순환을 만들면 3개월 안에 오차율이 1% 아래로 내려갑니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">이번 주에 시작하는 실사 5단계</h2>
+        <p>전체를 세려 하지 말고 상위 SKU부터 시작합니다. 첫 달은 30분이면 충분합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>SKU를 매출순으로 줄 세운다</h3>
+          <p>최근 30일 매출 기준으로 정렬해 상위 20%를 A, 다음 30%를 B, 나머지를 C로 나눕니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>시스템 재고를 표로 내려받는다</h3>
+          <p>SKU, 장부 수량, 최근 입고일을 포함해 실사표를 만듭니다. 일곱 열이면 충분합니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>A등급부터 실물을 센다</h3>
+          <p>보관 위치별로 세고, 박스 단위와 낱개를 구분해 적습니다. 사진을 한 장 남기면 나중에 근거가 됩니다.</p>
+          <span class="meta">15분</span>
+        </li>
+        <li>
+          <h3>차이마다 원인을 하나 적는다</h3>
+          <p>입고 오기·반품 미반영·파손 미처리·이중 입고·옵션 혼입 중 하나로 분류합니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>원인 하나를 골라 절차를 바꾼다</h3>
+          <p>예를 들어 반품 확정 다음 날 재고 확인을 추가합니다. 다음 실사에서 그 원인이 줄었는지 봅니다.</p>
+          <span class="meta">10분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b45-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b45-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog45/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog45/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog45/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">재고 실사에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>차이 금액만 맞춥니다.</strong> 원인을 찾지 않으면 다음 달에 같은 차이가 다시 생깁니다. 조정 전에 원인 하나를 기록하십시오.</li>
+        <li><strong>전체 재고를 한 번에 세려 합니다.</strong> 1,200개를 한 번에 세면 중간에 포기하게 됩니다. A등급부터 나눠 세는 것이 오래 갑니다.</li>
+        <li><strong>반품 재입고를 확인하지 않습니다.</strong> 회수·검수가 끝난 반품이 재고로 돌아오지 않으면 팔 수 있는 물량을 놓칩니다. 반품 확정 다음 날 확인하십시오.</li>
+        <li><strong>실사 결과를 기록하지 않습니다.</strong> 기록이 없으면 세무·회계에서 재고 조정을 설명하기 어렵습니다. 날짜·수량·사유를 남기십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">재고 실사, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 재고 실사는 얼마나 자주 해야 하나요?</h3>
+          <p>SKU를 ABC로 나눠 A는 매주, B는 격주, C는 월 1회 하는 것이 현실적입니다. SKU가 20개 이하면 전부 월 2회 세는 편이 더 간단합니다. 중요한 것은 주기보다 기록입니다. 세고 나서 원인을 적지 않으면 다음 달에 같은 차이가 반복됩니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 재고 오차는 어느 정도까지 허용되나요?</h3>
+          <p>목표는 1% 아래입니다. 3%를 넘으면 발주 판단이 흔들리고, 5%를 넘으면 정산·세무에서 재고 조정을 설명하기 어려워집니다. 오차율은 ‘차이 수량 ÷ 장부 수량’으로 계산하고, 월별로 추이를 보십시오. 오차율이 갑자기 올라가면 입고나 반품 처리 절차에 문제가 생긴 것입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 실사에서 찾은 차이는 어떻게 처리하나요?</h3>
+          <p>원인을 기록한 뒤 재고를 조정합니다. 판매 가능 재고와 실제 수량을 맞추고, 조정 사유를 남깁니다. 금액이 크면 세무사와 상의해 회계 처리 방법을 정하십시오. 원인을 모른 채 금액만 맞추면 같은 문제가 반복되고, 나중에 재고 자산과 장부가 어긋납니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 실사를 자동화할 수 있나요?</h3>
+          <p>시스템 재고 내려받기, 차이 계산, 원인별 집계까지는 자동화할 수 있습니다. 다만 실물 계수는 사람이 해야 하므로, 자동화의 목적은 ‘세는 시간’이 아니라 ‘기록하는 시간’을 줄이는 것입니다. 실사표와 조정 기록을 자동으로 만들면 30분 중 10분을 아낄 수 있습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>재고 오차는 사라진 상품이 아니라 기록되지 않은 이동입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog45/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog45/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">재고 다음에 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">14</span>
+          <h3><a href="blog-stock-removal-disposal.html">로켓그로스 반출·폐기·재고 정리</a></h3>
+          <p class="small">90일 보관료와 반출 비용 비교, 반출 신청·회수 절차, 폐기·기부 판단.</p>
+        </article>
+        <article class="card">
+          <span class="num">44</span>
+          <h3><a href="blog-inbound-lead-time.html">로켓그로스 입고 리드타임 — 18일 역산법</a></h3>
+          <p class="small">5구간 합계 18일, 재주문점 250개·발주량 330개 계산, 시즌 40일 역산표.</p>
+        </article>
+        <article class="card">
+          <span class="num">49</span>
+          <h3><a href="blog-out-of-stock.html">쿠팡 품절 대응 — 재고 0이 순위에 미치는 영향</a></h3>
+          <p class="small">품절 14일 손실 90만 원, 재고일수별 대응표, 재입고 후 7일 회복 루틴.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">재고 회전을 숫자로 확인하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 건당 순마진이 나옵니다. 여기에 재고 수량과 일 판매량을 넣으면 회전 일수와 보관료 위험 구간이 보입니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog45/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog45/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog45/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (50편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-06. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

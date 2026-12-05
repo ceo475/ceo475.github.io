@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로켓그로스 배송비 청구 구조 — 누가 얼마를 내나</title>
+<meta name="description" content="로켓그로스에서 배송은 쿠팡이 하지만 비용은 판매자 정산에서 차감됩니다. 고객 부과 배송비와 물류비 차감, 도서산간 추가비, 무료배송 쿠폰 부담, 반품 배송비까지 부담 주체를 표로 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-lg-shipping-fee.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="로켓그로스 배송비 청구 구조 — 누가 얼마를 내나">
+<meta property="og:description" content="배송은 쿠팡이, 비용은 판매자가. 고객에게 받는 배송비와 정산에서 빠지는 물류비를 구분해 계산하는 법.">
+<meta property="og:url" content="https://ceo475.github.io/blog-lg-shipping-fee.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로켓그로스 배송비 청구 구조 — 누가 얼마를 내나">
+<meta name="twitter:description" content="배송은 쿠팡이, 비용은 판매자가. 고객에게 받는 배송비와 정산에서 빠지는 물류비를 구분해 계산하는 법.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-lg-shipping-fee.html#post",
+      "headline": "로켓그로스 배송비 청구 구조 — 누가 얼마를 내나",
+      "description": "로켓그로스에서 배송은 쿠팡이 하지만 비용은 판매자 정산에서 차감됩니다. 고객 부과 배송비와 물류비 차감, 도서산간 추가비, 무료배송 쿠폰 부담, 반품 배송비까지 부담 주체를 표로 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "articleSection": "물류·입고·보관",
+      "keywords": [
+        "로켓그로스 배송비",
+        "쿠팡 배송비 구조",
+        "판매자 부담 배송비",
+        "무료배송 비용",
+        "도서산간 배송비",
+        "반품 배송비"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-lg-shipping-fee.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "로켓그로스 배송비"
+        },
+        {
+          "@type": "Thing",
+          "name": "물류비 차감"
+        },
+        {
+          "@type": "Thing",
+          "name": "무료배송"
+        },
+        {
+          "@type": "Thing",
+          "name": "반품 배송비"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-lg-shipping-fee.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "배송비 구조",
+          "item": "https://ceo475.github.io/blog-lg-shipping-fee.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-lg-shipping-fee.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "로켓그로스에서 배송비는 누가 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "출고와 배송은 쿠팡이 하고, 그 비용은 판매자 정산에서 물류비로 차감됩니다. 고객에게 부과하는 배송비는 판매자가 설정하며, 무료로 하면 받지 않는 것이고 유료로 하면 판매자 수입에 포함됩니다. 배송 실행 주체와 비용 부담 주체가 다르다는 점을 구분해야 정산서를 정확히 읽을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "물류비는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "극소형(포장 후 세 변 합 80cm·2kg 이하) 기준 계산 단가는 2,050원이고 부가세를 붙이면 2,255원입니다. 그 외 구간은 사이즈와 중량에 따라 단가가 올라가므로 Wing 요금표의 해당 구간을 확인해야 합니다. 포장 후 실측으로 구간을 정하고, 3개월마다 다시 재십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "무료배송과 유료배송 중 무엇이 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전환율과 마진을 함께 봐야 합니다. 무료배송은 전환에 유리하지만 건당 마진이 3,000원 줄어듭니다. 판매가 15,000원 예시에서 무료배송 마진은 6,463원, 배송비 3,000원을 받으면 9,463원입니다. 2주씩 나눠 전환율과 총마진을 비교해 결정하고, 마진이 4,000원 아래로 내려가면 광고 손익분기를 다시 계산하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도서산간 배송비는 누가 부담하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "설정에 따라 다릅니다. 고객에게 추가 배송비를 받도록 설정하면 고객 부담이고, 무료로 하면 차액이 판매자 부담으로 남습니다. 도서산간 주문 비중이 3%라면 건당 평균 부담을 계산해 마진에서 빼 두십시오. 추가비가 큰 상품은 무료배송 대신 조건부 배송비를 쓰는 편이 안전합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b47-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>배송비 구조</span>
+      </nav>
+      <p class="hero-badge">블로그 47편 · 배송비</p>
+      <h1 id="b47-title">로켓그로스 배송비 청구 구조<span class="accent">누가 얼마를 내나</span></h1>
+      <p class="lead">배송을 하는 주체와 돈을 내는 주체가 다릅니다. 이 둘을 구분하지 않으면 정산서에서 배송비를 두 번 계산하게 됩니다.</p>
+
+      <div class="answer-block">
+        <p><strong>로켓그로스 배송은 쿠팡이 하고, 그 비용은 판매자 정산에서 물류비로 빠집니다.</strong><br>
+        고객에게 받는 배송비는 판매자가 정하고, 무료로 하면 그만큼 마진이 줄어듭니다.<br>
+        판매가 15,000원 예시에서 물류비 2,255원을 빼면 광고 전 순마진은 6,463원입니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog47/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog47/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 배송은 쿠팡이, 비용은 판매자가 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Who pays</p>
+        <h2 id="s1-title">배송은 쿠팡이, 비용은 판매자가</h2>
+        <p>로켓그로스는 판매자가 택배를 부르지 않습니다. 대신 건당 물류비가 정산에서 차감됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        로켓그로스에서 상품을 포장하고 출고해 고객에게 보내는 일은 쿠팡 센터가 합니다. 판매자는 그 대가로 입출고비와 배송비를 묶은 물류비를 판매 건마다 부담하고, 이 금액이 정산에서 차감됩니다. 반면 고객에게 부과하는 배송비는 판매자가 상품 등록 시 정합니다. 무료배송으로 설정하면 고객에게는 0원이고 판매자 마진에서 물류비가 나가며, 유료배송으로 설정하면 고객이 낸 배송비가 판매자 수입에 포함됩니다. 배송 실행 주체와 비용 부담 주체가 다르다는 점이 윙(판매자배송)과 가장 크게 다른 부분입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 상황별 배송비 부담 주체</caption>
+          <thead>
+            <tr>
+              <th scope="col">상황</th>
+              <th scope="col">누가 하나</th>
+              <th scope="col">판매자에게 미치는 영향</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">출고·배송 실행</th>
+              <td>쿠팡 센터</td>
+              <td>없음(대신 물류비 차감)</td>
+            </tr>
+            <tr>
+              <th scope="row">건당 물류비</th>
+              <td>판매자</td>
+              <td>정산에서 차감</td>
+            </tr>
+            <tr>
+              <th scope="row">고객 부과 배송비</th>
+              <td>판매자가 설정</td>
+              <td>무료면 마진 감소, 유료면 수입</td>
+            </tr>
+            <tr>
+              <th scope="row">도서산간 추가비</th>
+              <td>설정에 따름</td>
+              <td>차액 판매자 부담 가능</td>
+            </tr>
+            <tr>
+              <th scope="row">무료배송 쿠폰</th>
+              <td>조건에 따름</td>
+              <td>판매자 분담 시 차감</td>
+            </tr>
+            <tr>
+              <th scope="row">반품 배송비</th>
+              <td>사유에 따름</td>
+              <td>판매자 귀책이면 부담</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">부담 주체와 차감 방식은 쿠팡 정책과 프로모션 조건에 따라 달라집니다. 정산서의 차감 항목과 Wing 안내를 함께 확인하십시오.</p>
+      </div>
+
+      <p>이 구조를 모르면 ‘배송비를 받았는데 왜 마진이 그대로인가’라는 상황이 생깁니다. 고객이 낸 배송비는 수입으로 들어오지만, 물류비는 판매 건마다 별도로 나갑니다. 배송비 3,000원을 받고 물류비 2,255원을 내면 실제로 남는 것은 745원입니다. 배송비를 마진으로 착각하지 않으려면 두 항목을 같은 표에 놓고 봐야 합니다. <a href="blog-shipping-fee-burden.html">37편 배송비 부담</a>에서 무료배송 조건별 계산을 이어서 볼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 사이즈 판정이 물류비를 정합니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Size</p>
+        <h2 id="s2-title">사이즈 판정이 물류비를 정합니다</h2>
+        <p>1cm, 100g 차이로 구간이 바뀌면 매 건마다 단가가 올라갑니다.</p>
+      </div>
+
+      <div class="aeo">
+        물류비는 상품의 포장 후 사이즈와 중량으로 정해집니다. 세 변의 합이 기준을 넘거나 중량이 기준을 넘으면 상위 구간의 단가가 적용됩니다. 극소형은 세 변의 합 80cm 이하이면서 2kg 이하인 경우이고, 이 구간의 계산 기준 단가는 2,050원에 부가세를 붙인 2,255원입니다. 구간 경계는 상품마다 다르므로 등록 전에 포장 후 실측으로 확인해야 합니다. 상자 크기를 1~2cm 줄이는 것만으로 하위 구간으로 내려가 월 수십만 원을 아끼는 경우도 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 사이즈 구간 판정과 확인 방법</caption>
+          <thead>
+            <tr>
+              <th scope="col">구간</th>
+              <th scope="col">판정 기준</th>
+              <th scope="col">단가 확인</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">극소형</th>
+              <td>세 변 합 80cm 이하·2kg 이하</td>
+              <td>2,050원(×1.1 2,255원)</td>
+            </tr>
+            <tr>
+              <th scope="row">소형</th>
+              <td>극소형 기준을 넘는 다음 구간</td>
+              <td>Wing 요금표 해당 구간</td>
+            </tr>
+            <tr>
+              <th scope="row">중형</th>
+              <td>세 변 합·중량이 더 큰 구간</td>
+              <td>Wing 요금표 해당 구간</td>
+            </tr>
+            <tr>
+              <th scope="row">대형</th>
+              <td>부피·중량이 큰 구간</td>
+              <td>Wing 요금표 해당 구간</td>
+            </tr>
+            <tr>
+              <th scope="row">특대형</th>
+              <td>대형 기준 초과</td>
+              <td>Wing 요금표 해당 구간</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">극소형 외 구간의 명칭과 경계, 단가는 Wing 최신 요금표를 기준으로 확인하십시오. 이 표는 판정 순서를 이해하기 위한 정리입니다.</p>
+      </div>
+
+      <p>실측은 포장을 마친 상태에서 해야 합니다. 상품만 재면 상자·완충재 두께가 빠져 하위 구간으로 잘못 등록되고, 정산에서 상위 구간 단가가 적용됩니다. 세 변의 합과 중량을 각각 재서 표에 적고, 3개월에 한 번은 다시 재십시오. 포장 방식이 바뀌면 구간도 바뀝니다. 물류비가 예상보다 큰 것 같다면 <a href="blog-settlement-reconciliation.html">40편 정산서 대사</a>의 ‘물류비 구간 상향’ 항목부터 확인하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 무료배송은 누가 부담하나 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Free shipping</p>
+        <h2 id="s3-title">무료배송은 누가 부담하나</h2>
+        <p>무료배송이라고 적는 순간 그 비용은 사라지지 않고 판매자 마진에서 나갑니다.</p>
+      </div>
+
+      <div class="aeo">
+        무료배송은 고객이 배송비를 내지 않는 조건이고, 그 비용은 판매자가 부담합니다. 로켓그로스에서는 물류비가 이미 판매 건마다 차감되므로, 무료배송으로 설정하면 추가 부담이 생기는 것이 아니라 받을 수 있었던 배송비를 받지 않는 것입니다. 무료배송 쿠폰은 쿠팡과 판매자가 부담을 나누는 경우가 있어, 쿠폰 참여 전에 분담률을 확인해야 합니다. 도서산간 지역은 추가 배송비가 발생할 수 있고, 이를 무료로 하면 차액이 판매자 부담으로 남습니다. 무료배송을 걸 때는 건당 마진에서 물류비와 도서산간 평균 비용을 먼저 빼야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 배송비 설정별 건당 마진 (판매가 15,000원·원가 4,500원 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">설정</th>
+              <th scope="col">고객 부담</th>
+              <th scope="col">판매자 순마진</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">무료배송</th>
+              <td>0원</td>
+              <td>6,463원</td>
+            </tr>
+            <tr>
+              <th scope="row">배송비 3,000원</th>
+              <td>3,000원</td>
+              <td>9,463원</td>
+            </tr>
+            <tr>
+              <th scope="row">무료배송 + 쿠폰 50% 분담</th>
+              <td>0원</td>
+              <td>4,963원(1,500원 차감)</td>
+            </tr>
+            <tr>
+              <th scope="row">도서산간 무료</th>
+              <td>0원</td>
+              <td>6,463원 - 추가비</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">순마진은 판매가에서 원가 4,500원, 수수료 11.88%(1,782원), 물류비 2,255원을 뺀 값입니다. 쿠폰 분담률과 도서산간 추가비는 조건에 따라 달라집니다.</p>
+      </div>
+
+      <p>무료배송이 전환에 유리한 것은 사실이지만, 마진이 4,000원 아래로 내려가면 광고비를 쓰는 순간 적자가 됩니다. 손익분기 ROAS는 마진으로 계산하므로, 무료배송을 걸면 손익분기 ROAS도 함께 올라갑니다. 배송비를 받는 대신 판매가를 올리는 방법도 있으니, 두 방법의 전환율 차이를 2주씩 비교해 결정하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 반품 배송비는 사유로 갈립니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Returns</p>
+        <h2 id="s4-title">반품 배송비는 사유로 갈립니다</h2>
+        <p>같은 반품이라도 누가 책임이 있느냐에 따라 부담이 달라집니다. 사유 코드를 나눠야 비용이 보입니다.</p>
+      </div>
+
+      <div class="aeo">
+        반품 배송비는 사유에 따라 부담 주체가 달라집니다. 단순변심은 고객 부담이 원칙이고, 상품 불량·오배송·파손처럼 판매자 책임이면 판매자가 부담합니다. 로켓그로스에서는 회수 자체에 회수비가 붙고, 월 20건까지 무료인 경우가 많으며 초과분은 2,200~9,500원이 적용됩니다. 여기에 재입고비가 별도로 붙을 수 있습니다. 사유 코드를 다섯 가지로 나눠 집계하지 않으면, 판매자 책임 반품과 고객 책임 반품이 섞여 실제 손실이 보이지 않습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 반품 사유별 배송비 부담과 판매자 비용</caption>
+          <thead>
+            <tr>
+              <th scope="col">사유</th>
+              <th scope="col">배송비 부담</th>
+              <th scope="col">판매자 추가 비용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">단순변심</th>
+              <td>고객</td>
+              <td>회수비(월 20건 초과분)</td>
+            </tr>
+            <tr>
+              <th scope="row">상품 불량</th>
+              <td>판매자</td>
+              <td>회수비 + 재입고비 + 재판매 손실</td>
+            </tr>
+            <tr>
+              <th scope="row">오배송</th>
+              <td>판매자</td>
+              <td>회수비 + 재배송비</td>
+            </tr>
+            <tr>
+              <th scope="row">파손</th>
+              <td>판매자</td>
+              <td>원가 + 폐기·반출 비용</td>
+            </tr>
+            <tr>
+              <th scope="row">배송 지연</th>
+              <td>경우에 따름</td>
+              <td>회수비 + 상품평 하락</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">부담 기준은 쿠팡 정책과 귀책 판정에 따라 달라집니다. 사유별 비용은 38편 반품 배송비 글에 계산 예시로 정리되어 있습니다.</p>
+      </div>
+
+      <p>반품 배송비를 줄이는 방법은 두 가지입니다. 첫째, 상세페이지에 사이즈·색상·구성품을 정확히 적어 단순변심을 줄입니다. 둘째, 포장을 강화해 파손 반품을 줄입니다. 두 가지 모두 원가가 거의 들지 않고, 반품률 1%p만 낮춰도 월 500건 기준 17,500원이 남습니다. 자세한 계산은 <a href="blog-return-shipping-cost.html">38편 반품 배송비</a>와 <a href="blog-return-loss-prevention.html">3편 반품·파손 손실</a>에 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">배송비를 마진에 정확히 넣는 5단계</h2>
+        <p>받는 돈과 내는 돈을 같은 표에 놓으면 배송비 설정이 흔들리지 않습니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>포장 후 실측으로 구간을 확인한다</h3>
+          <p>세 변의 합과 중량을 재서 극소형 기준(80cm·2kg) 안에 드는지 확인합니다. 넘으면 상위 구간 단가가 적용됩니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>건당 물류비를 계산한다</h3>
+          <p>해당 구간 단가에 부가세 1.1을 곱합니다. 극소형이면 2,050원 × 1.1 = 2,255원입니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>배송비 설정 두 가지를 비교한다</h3>
+          <p>무료배송과 유료배송의 건당 마진을 계산하고, 전환율 차이를 2주씩 비교합니다.</p>
+          <span class="meta">2주</span>
+        </li>
+        <li>
+          <h3>도서산간·쿠폰 조건을 확인한다</h3>
+          <p>추가비와 쿠폰 분담률을 확인해 평균 비용을 마진에서 뺍니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>반품 사유를 다섯 가지로 집계한다</h3>
+          <p>단순변심·불량·오배송·파손·지연으로 나눠 월별 비용을 봅니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b47-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b47-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog47/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog47/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog47/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">배송비에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>고객이 낸 배송비를 마진으로 봅니다.</strong> 물류비가 따로 나가므로 배송비 3,000원을 받아도 남는 것은 745원입니다. 두 항목을 같이 계산하십시오.</li>
+        <li><strong>상품만 재고 구간을 정합니다.</strong> 포장 후 실측이 기준입니다. 상자와 완충재 두께를 빼면 상위 구간 단가가 적용됩니다.</li>
+        <li><strong>무료배송을 습관적으로 겁니다.</strong> 마진이 4,000원 아래로 내려가면 광고를 켜는 순간 적자입니다. 손익분기 ROAS를 다시 계산하십시오.</li>
+        <li><strong>반품 사유를 하나로 뭉칩니다.</strong> 판매자 책임과 고객 책임이 섞여 실제 손실이 보이지 않습니다. 다섯 가지로 나눠 집계하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">로켓그로스 배송비, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 로켓그로스에서 배송비는 누가 내나요?</h3>
+          <p>출고와 배송은 쿠팡이 하고, 그 비용은 판매자 정산에서 물류비로 차감됩니다. 고객에게 부과하는 배송비는 판매자가 설정하며, 무료로 하면 받지 않는 것이고 유료로 하면 판매자 수입에 포함됩니다. 배송 실행 주체와 비용 부담 주체가 다르다는 점을 구분해야 정산서를 정확히 읽을 수 있습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 물류비는 얼마인가요?</h3>
+          <p>극소형(포장 후 세 변 합 80cm·2kg 이하) 기준 계산 단가는 2,050원이고 부가세를 붙이면 2,255원입니다. 그 외 구간은 사이즈와 중량에 따라 단가가 올라가므로 Wing 요금표의 해당 구간을 확인해야 합니다. 포장 후 실측으로 구간을 정하고, 3개월마다 다시 재십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 무료배송과 유료배송 중 무엇이 유리한가요?</h3>
+          <p>전환율과 마진을 함께 봐야 합니다. 무료배송은 전환에 유리하지만 건당 마진이 3,000원 줄어듭니다. 판매가 15,000원 예시에서 무료배송 마진은 6,463원, 배송비 3,000원을 받으면 9,463원입니다. 2주씩 나눠 전환율과 총마진을 비교해 결정하고, 마진이 4,000원 아래로 내려가면 광고 손익분기를 다시 계산하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 도서산간 배송비는 누가 부담하나요?</h3>
+          <p>설정에 따라 다릅니다. 고객에게 추가 배송비를 받도록 설정하면 고객 부담이고, 무료로 하면 차액이 판매자 부담으로 남습니다. 도서산간 주문 비중이 3%라면 건당 평균 부담을 계산해 마진에서 빼 두십시오. 추가비가 큰 상품은 무료배송 대신 조건부 배송비를 쓰는 편이 안전합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>배송은 쿠팡이 하지만, 그 비용은 판매자의 마진에서 나갑니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog47/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog47/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">배송비 다음에 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">37</span>
+          <h3><a href="blog-shipping-fee-burden.html">쿠팡 배송비 판매자 부담 — 무료배송 계산</a></h3>
+          <p class="small">로켓그로스 2,255원 vs 윙 2,800원, 무료배송 마진 계산, 도서산간·반품 왕복 월 비용.</p>
+        </article>
+        <article class="card">
+          <span class="num">38</span>
+          <h3><a href="blog-return-shipping-cost.html">반품 배송비는 누가 내나 — 사유별 정리</a></h3>
+          <p class="small">사유별 부담 주체, 회수비 월 20건 무료, 반품률 5%의 월 8만 7,500원, 사유 코드 집계.</p>
+        </article>
+        <article class="card">
+          <span class="num">46</span>
+          <h3><a href="blog-own-warehouse-parallel.html">로켓그로스와 자체 창고 병행 — 재고 배분 규칙</a></h3>
+          <p class="small">70대 30 배분, 물류비 2,255원 vs 3,100원, 재고 7일치 전환 절차.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">배송비를 넣은 실제 마진을 확인하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 물류비까지 반영한 건당 순마진이 나옵니다. 배송비 설정을 바꾸기 전에 그 숫자부터 확인하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog47/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog47/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog47/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (50편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-06. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

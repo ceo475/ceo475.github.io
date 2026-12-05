@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로켓그로스 바코드·라벨 규격 — 반려 안 되는 부착법</title>
+<meta name="description" content="상품 바코드와 박스 라벨은 역할이 다릅니다. 스캔이 되는 최소 조건(여백·인쇄 품질·부착 위치)과 반려로 이어지는 부착 불량 5유형, 100개 기준 라벨 출력·검수 루틴을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-barcode-label.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="로켓그로스 바코드·라벨 규격 — 반려 안 되는 부착법">
+<meta property="og:description" content="라벨은 예쁘게 붙이는 일이 아니라 스캔되게 붙이는 일입니다. 상품 바코드와 박스 라벨의 차이, 불량 5유형과 수정법.">
+<meta property="og:url" content="https://ceo475.github.io/blog-barcode-label.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로켓그로스 바코드·라벨 규격 — 반려 안 되는 부착법">
+<meta name="twitter:description" content="라벨은 예쁘게 붙이는 일이 아니라 스캔되게 붙이는 일입니다. 상품 바코드와 박스 라벨의 차이, 불량 5유형과 수정법.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-barcode-label.html#post",
+      "headline": "로켓그로스 바코드·라벨 규격 — 반려 안 되는 부착법",
+      "description": "상품 바코드와 박스 라벨은 역할이 다릅니다. 스캔이 되는 최소 조건(여백·인쇄 품질·부착 위치)과 반려로 이어지는 부착 불량 5유형, 100개 기준 라벨 출력·검수 루틴을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "articleSection": "물류·입고·보관",
+      "keywords": [
+        "로켓그로스 바코드",
+        "쿠팡 상품 라벨",
+        "박스 라벨 부착",
+        "바코드 인쇄",
+        "입고 라벨 반려",
+        "GTIN"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-barcode-label.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "로켓그로스 바코드"
+        },
+        {
+          "@type": "Thing",
+          "name": "박스 라벨"
+        },
+        {
+          "@type": "Thing",
+          "name": "라벨 부착"
+        },
+        {
+          "@type": "Thing",
+          "name": "입고 반려"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-barcode-label.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "바코드·라벨",
+          "item": "https://ceo475.github.io/blog-barcode-label.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-barcode-label.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "상품 바코드는 어디서 발급받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매 도구나 상품 등록 화면에서 상품별 코드를 발급·확인할 수 있고, 별도 유통 코드를 쓰는 경우에는 그 값을 등록합니다. 중요한 것은 등록된 값과 실제 라벨의 값이 같은지입니다. 값이 다르면 검수에서 상품을 특정하지 못합니다. 출력 전에 상품 등록 화면의 코드와 라벨 파일을 나란히 놓고 대조하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "박스 라벨은 몇 장 붙여야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "서로 마주 보는 두 면에 붙이는 것이 기본입니다. 한 면만 붙이면 쌓인 상태에서 바닥이나 옆면에 가려 스캔이 안 될 수 있습니다. 라벨 두 장은 같은 내용이어야 하고, 겹쳐 붙이지는 마십시오. 박스가 작아 두 면에 붙이기 어렵다면 평평한 넓은 면과 그 반대 면에 붙입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "라벨이 떨어지면 다시 붙여도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "됩니다. 다만 떨어진 자국 위에 그대로 덮어 붙이면 아래 라벨이 비쳐 오독될 수 있으므로, 자국을 깨끗이 제거한 뒤 새 라벨을 붙이십시오. 박스가 훼손되어 라벨이 읽히지 않으면 박스를 교체하는 편이 빠릅니다. 재부착 후에는 반드시 스캔 테스트를 다시 하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "라벨 인쇄는 어디에 맡기면 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "물량이 적으면 감열 프린터로 직접 출력하는 것이 가장 빠릅니다. 월 1,000장을 넘으면 인쇄 업체에 맡기는 편이 저렴하지만, 납기와 재질을 확인해야 합니다. 업체에 맡길 때는 여백과 인쇄 농도를 서면으로 지정하고, 첫 납품 10장을 스캔 테스트하십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b42-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>바코드·라벨</span>
+      </nav>
+      <p class="hero-badge">블로그 42편 · 바코드·라벨</p>
+      <h1 id="b42-title">로켓그로스 바코드·라벨<span class="accent">반려되지 않는 부착법</span></h1>
+      <p class="lead">검수자가 상품을 집어 드는 순간 스캔이 되지 않으면 나머지 과정은 의미가 없습니다. 라벨은 예쁘게가 아니라 읽히게 붙입니다.</p>
+
+      <div class="answer-block">
+        <p><strong>상품 바코드는 재고를 식별하고, 박스 라벨은 입고 예약 정보를 연결합니다.</strong><br>
+        스캔이 안 되는 원인은 여백 부족과 테이프 반사, 접힌 부착이 대부분입니다.<br>
+        라벨은 평평한 면에 두 장, 테이프 없이, 모서리에서 떨어뜨려 붙입니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog42/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog42/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 상품 바코드와 박스 라벨은 다른 일을 합니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Two labels</p>
+        <h2 id="s1-title">상품 바코드와 박스 라벨은 다른 일을 합니다</h2>
+        <p>둘을 같은 것으로 생각하면 한쪽만 붙이고 보내게 됩니다. 검수에서는 둘 다 필요합니다.</p>
+      </div>
+
+      <div class="aeo">
+        상품 바코드는 개별 상품을 식별하는 코드로, 같은 상품이면 모두 같은 값을 가집니다. 박스 라벨은 이번 입고 예약(ASN)과 박스를 연결하는 정보로, 박스마다 다르게 부여됩니다. 상품 바코드가 없으면 검수자가 상품을 특정하지 못해 입고가 지연되고, 박스 라벨이 없으면 어느 예약의 물량인지 확인할 수 없어 반송될 수 있습니다. 상품에는 바코드를, 박스 겉면에는 라벨을 붙이는 것이 기본이고, 라벨에는 예약 번호와 박스 순번이 함께 표시됩니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 상품 바코드와 박스 라벨의 차이</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">상품 바코드</th>
+              <th scope="col">박스 라벨</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">붙이는 곳</th>
+              <td>개별 상품 또는 개별 포장</td>
+              <td>박스 겉면</td>
+            </tr>
+            <tr>
+              <th scope="row">값</th>
+              <td>상품마다 동일(GTIN)</td>
+              <td>박스마다 다름</td>
+            </tr>
+            <tr>
+              <th scope="row">역할</th>
+              <td>재고 식별</td>
+              <td>입고 예약·박스 연결</td>
+            </tr>
+            <tr>
+              <th scope="row">없으면</th>
+              <td>상품 특정 불가·검수 지연</td>
+              <td>예약 확인 불가·반송</td>
+            </tr>
+            <tr>
+              <th scope="row">수량</th>
+              <td>판매 단위마다 1장</td>
+              <td>박스마다 2장</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">코드 체계와 라벨 양식은 쿠팡 안내와 판매 도구에 따라 달라질 수 있습니다. 출력 전에 Wing의 최신 라벨 안내를 확인하십시오.</p>
+      </div>
+
+      <p>상품 바코드는 상품명·옵션과 함께 관리해야 합니다. 같은 상품인데 색상·사이즈별로 바코드를 따로 두면 재고가 SKU 단위로 정확히 나뉘지만, 하나로 통합하면 옵션별 재고가 뭉개집니다. 반대로 SKU마다 바코드를 새로 만들면 라벨 출력과 부착 작업이 늘어납니다. 옵션 6개 이하면 SKU별 바코드, 그 이상이면 상품 단위 바코드에 옵션을 붙이는 방식이 관리하기 쉽습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 스캔이 되는 최소 조건 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Scan</p>
+        <h2 id="s2-title">스캔이 되는 최소 조건</h2>
+        <p>검수자는 한 손에 스캐너를 들고 빠르게 훑습니다. 그 속도에서 읽히지 않으면 불량입니다.</p>
+      </div>
+
+      <div class="aeo">
+        바코드가 읽히려면 세 가지가 필요합니다. 첫째, 바와 여백의 대비입니다. 바코드 좌우에 최소 2mm의 흰 여백(quiet zone)이 없으면 시작과 끝을 구분하지 못합니다. 둘째, 인쇄 품질입니다. 잉크가 번지거나 흐리면 바의 굵기가 달라져 다른 값으로 읽힙니다. 셋째, 표면 상태입니다. 접히거나 구겨진 면, 반사되는 테이프 아래에 붙은 라벨은 스캐너 빛을 반사해 읽히지 않습니다. 라벨 크기를 줄여 여백을 잘라내는 것도 흔한 실수입니다. 출력 후에는 반드시 실제 스캐너나 휴대폰 카메라로 한 번 읽어 보십시오.
+      </div>
+
+      <ul class="checklist">
+        <li>좌우 여백 2mm 이상 확보 — 라벨 크기를 줄여 여백을 자르지 않습니다</li>
+        <li>인쇄 300dpi 이상 — 감열 프린터 헤드 청소 상태를 확인합니다</li>
+        <li>평평한 면에 부착 — 모서리·요철·봉제선을 피합니다</li>
+        <li>테이프 덮지 않기 — 반사되는 투명 테이프는 스캔을 막습니다</li>
+        <li>부착 후 1회 스캔 테스트 — 10장 중 1장씩 표본 확인</li>
+      </ul>
+
+      <p>감열지는 시간이 지나면 변색됩니다. 미리 1,000장을 인쇄해 두면 한 달 뒤 흐려져 다시 붙여야 합니다. 라벨은 입고 2~3일 전에 인쇄하고, 남은 라벨은 직사광선을 피해 보관하십시오. 열을 받으면 검게 변해 스캔이 안 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 반려로 이어지는 부착 불량 5유형 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Failures</p>
+        <h2 id="s3-title">반려로 이어지는 부착 불량 5유형</h2>
+        <p>검수에서 라벨 문제로 걸리는 방식은 다섯 가지로 거의 정리됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        라벨 부착 불량은 다섯 유형으로 나뉩니다. 첫째, 두 장을 겹쳐 붙여 아래 라벨이 비치는 경우입니다. 둘째, 박스 모서리에 걸쳐 붙여 접힌 경우입니다. 셋째, 테이프로 덮어 반사되는 경우입니다. 넷째, 라벨 크기가 규격과 달라 스캐너 인식 범위를 벗어난 경우입니다. 다섯째, 같은 박스에 다른 예약의 라벨이 함께 붙은 경우입니다. 이 다섯 가지는 모두 보내기 전 1분이면 확인할 수 있고, 걸리면 재포장과 재예약으로 3~7일이 사라집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 라벨 부착 불량 5유형과 수정법</caption>
+          <thead>
+            <tr>
+              <th scope="col">유형</th>
+              <th scope="col">검수에서 보이는 모습</th>
+              <th scope="col">수정법</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">겹침 부착</th>
+              <td>아래 라벨 바코드가 비침</td>
+              <td>새 라벨로 교체, 겹친 자국 제거</td>
+            </tr>
+            <tr>
+              <th scope="row">모서리 걸침</th>
+              <td>라벨이 접혀 일부가 안 읽힘</td>
+              <td>평평한 면 중앙에 재부착</td>
+            </tr>
+            <tr>
+              <th scope="row">테이프 반사</th>
+              <td>스캔 시 빛 반사</td>
+              <td>테이프 제거, 라벨만 부착</td>
+            </tr>
+            <tr>
+              <th scope="row">규격 외 크기</th>
+              <td>스캐너 인식 실패</td>
+              <td>규격 라벨로 재출력</td>
+            </tr>
+            <tr>
+              <th scope="row">다른 예약 라벨</th>
+              <td>예약 번호 불일치</td>
+              <td>해당 라벨 제거 후 재출력</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">반려 기준은 센터 검수 운영에 따라 다를 수 있습니다. 같은 유형이 두 번 반복되면 라벨 출력·부착 담당자를 지정해 한 곳에서 처리하십시오.</p>
+      </div>
+
+      <p>라벨 작업을 아르바이트나 가족에게 맡긴다면 ‘붙이는 방법’보다 ‘붙이면 안 되는 상태’를 먼저 알려 주십시오. 겹침·모서리·테이프 세 가지만 금지해도 반려의 대부분이 사라집니다. 작업 후에는 박스 10개 중 1개를 골라 스캔 테스트를 하는 규칙을 두면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 100개 기준 라벨 출력·검수 루틴 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Routine</p>
+        <h2 id="s4-title">100개 기준 라벨 출력·검수 루틴</h2>
+        <p>라벨은 한 번에 몰아서 인쇄하지 않습니다. 입고 단위로 나눠 인쇄하고 바로 붙입니다.</p>
+      </div>
+
+      <div class="aeo">
+        라벨 작업은 네 단계로 나눕니다. 입고 예약이 승인되면 필요한 수량만 출력하고, 출력한 라벨을 박스 수만큼 소분해 둡니다. 부착은 한 박스씩 끝내고 바로 스캔 테스트를 합니다. 마지막으로 박스마다 수량과 라벨이 맞는지 대조해 목록에 표시합니다. 100개 기준으로 출력 10분, 부착 30분, 스캔 테스트 10분이면 충분합니다. 이 순서를 지키면 라벨을 다시 붙이는 시간이 사라지고, 검수에서 걸릴 확률도 크게 줄어듭니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 100개 입고 기준 라벨 작업 시간</caption>
+          <thead>
+            <tr>
+              <th scope="col">단계</th>
+              <th scope="col">할 일</th>
+              <th scope="col">시간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">출력</th>
+              <td>예약 승인 후 박스 수만큼 출력</td>
+              <td>10분</td>
+            </tr>
+            <tr>
+              <th scope="row">소분</th>
+              <td>박스별로 라벨 2장씩 나눔</td>
+              <td>5분</td>
+            </tr>
+            <tr>
+              <th scope="row">부착</th>
+              <td>평평한 면 두 곳에 부착</td>
+              <td>30분</td>
+            </tr>
+            <tr>
+              <th scope="row">스캔 테스트</th>
+              <td>10장 중 1장 확인</td>
+              <td>10분</td>
+            </tr>
+            <tr>
+              <th scope="row">대조</th>
+              <td>박스 수량·라벨 번호 확인</td>
+              <td>5분</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">작업 시간은 100개·5박스 기준 예시입니다. 상품 크기와 라벨 재질에 따라 달라집니다.</p>
+      </div>
+
+      <p>라벨 출력은 가능하면 한 종류의 프린터로 통일하십시오. 사무실 프린터와 감열 프린터를 섞어 쓰면 인쇄 농도가 달라 스캔 실패가 생깁니다. 프린터를 바꿨다면 첫 10장을 반드시 테스트하십시오. 라벨 규격과 예약 절차는 <a href="blog-inbound-booking.html">41편 입고 예약</a>, 포장과 박스 구성은 <a href="blog-inbound-packaging.html">43편 입고 포장</a>에서 이어집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">라벨 반려를 없애는 5단계</h2>
+        <p>출력부터 부착까지 한 방향으로 흐르게 만들면 다시 붙이는 일이 사라집니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>상품별 바코드 값을 먼저 확정한다</h3>
+          <p>SKU마다 코드를 하나씩 정하고 표로 관리합니다. 옵션이 6개를 넘으면 상품 단위 코드와 옵션명을 함께 쓰는 방식이 관리하기 쉽습니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>예약 승인 후 필요한 수량만 출력한다</h3>
+          <p>미리 대량 인쇄하면 감열지가 변색됩니다. 입고 2~3일 전에 박스 수만큼만 출력합니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>평평한 면 두 곳에 붙인다</h3>
+          <p>모서리와 요철을 피하고, 서로 마주 보는 두 면에 붙입니다. 테이프는 덮지 않습니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>10장 중 1장 스캔 테스트한다</h3>
+          <p>실제 스캐너나 휴대폰 카메라로 읽어 봅니다. 읽히지 않으면 그 박스의 라벨을 전부 교체합니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>박스 수량과 라벨 번호를 대조한다</h3>
+          <p>박스마다 수량을 적고 예약 번호와 맞는지 확인합니다. 목록은 사진으로 남겨 두면 반려 시 근거가 됩니다.</p>
+          <span class="meta">5분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b42-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b42-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog42/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog42/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog42/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">라벨에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>라벨을 작게 출력해 여백을 자릅니다.</strong> 좌우 여백이 없으면 스캐너가 시작·끝을 구분하지 못합니다. 라벨 크기를 줄이지 말고 규격대로 출력하십시오.</li>
+        <li><strong>투명 테이프로 라벨을 덮습니다.</strong> 반사 때문에 스캔이 안 됩니다. 테이프가 필요하면 라벨 바깥쪽만 고정하십시오.</li>
+        <li><strong>라벨을 미리 대량 인쇄합니다.</strong> 감열지는 열과 빛에 변색됩니다. 입고 단위로 나눠 인쇄하고 남은 라벨은 서늘한 곳에 보관하십시오.</li>
+        <li><strong>부착 후 스캔 테스트를 생략합니다.</strong> 10장 중 1장만 읽어 봐도 대부분의 불량을 잡습니다. 테스트 없이 보내면 검수에서 3~7일을 잃습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">바코드·라벨, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 상품 바코드는 어디서 발급받나요?</h3>
+          <p>판매 도구나 상품 등록 화면에서 상품별 코드를 발급·확인할 수 있고, 별도 유통 코드를 쓰는 경우에는 그 값을 등록합니다. 중요한 것은 등록된 값과 실제 라벨의 값이 같은지입니다. 값이 다르면 검수에서 상품을 특정하지 못합니다. 출력 전에 상품 등록 화면의 코드와 라벨 파일을 나란히 놓고 대조하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 박스 라벨은 몇 장 붙여야 하나요?</h3>
+          <p>서로 마주 보는 두 면에 붙이는 것이 기본입니다. 한 면만 붙이면 쌓인 상태에서 바닥이나 옆면에 가려 스캔이 안 될 수 있습니다. 라벨 두 장은 같은 내용이어야 하고, 겹쳐 붙이지는 마십시오. 박스가 작아 두 면에 붙이기 어렵다면 평평한 넓은 면과 그 반대 면에 붙입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 라벨이 떨어지면 다시 붙여도 되나요?</h3>
+          <p>됩니다. 다만 떨어진 자국 위에 그대로 덮어 붙이면 아래 라벨이 비쳐 오독될 수 있으므로, 자국을 깨끗이 제거한 뒤 새 라벨을 붙이십시오. 박스가 훼손되어 라벨이 읽히지 않으면 박스를 교체하는 편이 빠릅니다. 재부착 후에는 반드시 스캔 테스트를 다시 하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 라벨 인쇄는 어디에 맡기면 좋나요?</h3>
+          <p>물량이 적으면 감열 프린터로 직접 출력하는 것이 가장 빠릅니다. 월 1,000장을 넘으면 인쇄 업체에 맡기는 편이 저렴하지만, 납기와 재질을 확인해야 합니다. 업체에 맡길 때는 여백과 인쇄 농도를 서면으로 지정하고, 첫 납품 10장을 스캔 테스트하십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>라벨은 예쁘게 붙이는 일이 아니라 스캔되게 붙이는 일입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog42/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog42/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">라벨 다음에 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">41</span>
+          <h3><a href="blog-inbound-booking.html">로켓그로스 입고 예약(ASN) — 5단계와 소요일</a></h3>
+          <p class="small">예약 3~7일·검수 1~4일, 500개 입고 예시, 변경 가능 범위와 반려 사유.</p>
+        </article>
+        <article class="card">
+          <span class="num">43</span>
+          <h3><a href="blog-inbound-packaging.html">로켓그로스 입고 포장 — 수량·완충·라벨 기준</a></h3>
+          <p class="small">1박스 1SKU, 20~30개·10kg 상한, 완충·테이프·라벨 6항목과 점검 3가지.</p>
+        </article>
+        <article class="card">
+          <span class="num">8</span>
+          <h3><a href="blog-inbound-rejection.html">로켓그로스 입고 검수 반려</a></h3>
+          <p class="small">반려 사유 10가지와 예방법, 재입고·반출 선택 기준, 보내기 전 30분 점검.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">입고 비용까지 넣어 마진을 확인하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 건당 순마진이 나옵니다. 라벨·포장·운송비도 원가에 넣어야 실제 남는 금액이 보입니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog42/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog42/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog42/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (50편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-06. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

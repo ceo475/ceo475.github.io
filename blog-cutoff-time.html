@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로켓그로스 출고 마감 — 당일 출고를 지키는 시간표</title>
+<meta name="description" content="로켓그로스에서 출고는 쿠팡이 하므로 판매자가 지킬 마감은 센터 도착·재고 반영·자체 창고 집하 세 가지입니다. 하루 시간표 예시와 마감을 놓쳤을 때의 영향, 윙 주문 당일 출고 기준을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-cutoff-time.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="로켓그로스 출고 마감 — 당일 출고를 지키는 시간표">
+<meta property="og:description" content="출고는 쿠팡이 하지만 마감은 판매자에게 있습니다. 센터 도착·재고 반영·집하 세 마감과 하루 시간표.">
+<meta property="og:url" content="https://ceo475.github.io/blog-cutoff-time.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로켓그로스 출고 마감 — 당일 출고를 지키는 시간표">
+<meta name="twitter:description" content="출고는 쿠팡이 하지만 마감은 판매자에게 있습니다. 센터 도착·재고 반영·집하 세 마감과 하루 시간표.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-cutoff-time.html#post",
+      "headline": "로켓그로스 출고 마감 — 당일 출고를 지키는 시간표",
+      "description": "로켓그로스에서 출고는 쿠팡이 하므로 판매자가 지킬 마감은 센터 도착·재고 반영·자체 창고 집하 세 가지입니다. 하루 시간표 예시와 마감을 놓쳤을 때의 영향, 윙 주문 당일 출고 기준을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "articleSection": "물류·입고·보관",
+      "keywords": [
+        "출고 마감 시간",
+        "로켓그로스 출고",
+        "쿠팡 당일 출고",
+        "택배 집하 마감",
+        "입고 도착 시간",
+        "윙 출고"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-cutoff-time.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "출고 마감"
+        },
+        {
+          "@type": "Thing",
+          "name": "입고 도착 시간"
+        },
+        {
+          "@type": "Thing",
+          "name": "택배 집하"
+        },
+        {
+          "@type": "Thing",
+          "name": "당일 출고"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-cutoff-time.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "출고 마감",
+          "item": "https://ceo475.github.io/blog-cutoff-time.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-cutoff-time.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "로켓그로스도 출고 마감 시간이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매자가 지키는 출고 마감은 없습니다. 출고와 배송은 쿠팡 센터가 처리합니다. 대신 센터 입고 도착 시간과 재고 반영 시점이 판매 시작을 좌우합니다. 자체 창고나 윙으로 함께 판매한다면 그때는 택배 집하 마감이 생깁니다. 어느 방식이든 마감 전에 포장과 전표가 끝나 있어야 한다는 원칙은 같습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "센터 도착이 늦으면 얼마나 밀리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "마감 후 도착하면 검수가 다음 날로 넘어가 재고 반영이 2~3일 늦어집니다. 금요일 마감 후에 도착하면 월요일 검수라 사흘 이상 밀릴 수 있습니다. 일 10개·마진 6,463원 기준 하루 손실이 6만 원대이므로, 하루 일찍 보내는 편이 훨씬 쌉니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "집하 마감을 놓친 주문은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "다음 날 출고로 넘어가 배송이 하루 늦어집니다. 당일 출고율이 낮아지면 노출에 불리해질 수 있으므로, 오후 늦게 들어온 주문은 다음 날 아침 가장 먼저 처리하십시오. 집하 시간이 늦은 택배사와 계약하는 것도 방법이지만, 단가가 높아질 수 있어 주문량과 함께 비교해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "혼자 운영하는데 시간표를 지킬 수 있을까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전부 지키려 하지 말고 포장을 오전으로 고정하는 것부터 시작하십시오. 마감 직전에 몰리는 일이 줄어드는 것만으로 지연의 절반이 사라집니다. 주문량이 많은 날은 라벨을 전날 출력해 두고, 집하 전표는 오후 2시에 한 번에 처리하는 식으로 묶으십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b48-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>출고 마감</span>
+      </nav>
+      <p class="hero-badge">블로그 48편 · 출고 마감</p>
+      <h1 id="b48-title">로켓그로스 출고 마감<span class="accent">당일 출고를 지키는 시간표</span></h1>
+      <p class="lead">로켓그로스에서 상품을 보내는 일은 쿠팡이 합니다. 그런데도 마감은 판매자에게 있습니다. 재고가 늦게 도착하고 늦게 반영되면 출고도 늦어집니다.</p>
+
+      <div class="answer-block">
+        <p><strong>로켓그로스에서 판매자가 지킬 마감은 도착·재고 반영·집하 세 가지입니다.</strong><br>
+        센터 도착 마감을 넘기면 검수가 다음 날로 밀려 판매 시작이 하루 늦어집니다.<br>
+        자체 창고를 함께 쓰면 택배 집하 마감이 하루 매출을 가르는 기준이 됩니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog48/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog48/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 10분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 판매자가 지키는 마감은 세 개입니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Three deadlines</p>
+        <h2 id="s1-title">판매자가 지키는 마감은 세 개입니다</h2>
+        <p>출고 자체는 쿠팡 책임입니다. 그러나 재고가 도착하고 반영되는 시간은 판매자가 정합니다.</p>
+      </div>
+
+      <div class="aeo">
+        로켓그로스에서 고객에게 가는 마지막 배송은 쿠팡이 처리하므로 판매자에게 택배 마감은 없습니다. 대신 세 가지 마감이 있습니다. 첫째, 예약한 날짜에 센터에 도착해야 하는 입고 도착 마감입니다. 둘째, 검수가 끝나 재고가 판매 가능 상태로 반영되는 시점입니다. 셋째, 자체 창고나 윙으로 함께 판매한다면 택배 집하 마감입니다. 이 세 가지를 놓치면 판매 가능 재고가 0이 되어, 판매 중지와 순위 하락으로 이어집니다. 마감은 쿠팡이 정한 시각이라기보다 내 운영 순서를 정하는 기준입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 판매자가 지키는 마감 3종과 하루 시간표(예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">마감</th>
+              <th scope="col">시간 예시</th>
+              <th scope="col">놓쳤을 때</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">센터 입고 도착</th>
+              <td>오후 2~4시</td>
+              <td>검수 다음 날, 판매 1일 지연</td>
+            </tr>
+            <tr>
+              <th scope="row">재고 반영 확인</th>
+              <td>오후 5시</td>
+              <td>광고 켜도 팔 수 없음</td>
+            </tr>
+            <tr>
+              <th scope="row">자체 창고 집하</th>
+              <td>오후 4시</td>
+              <td>다음 날 출고, 배송 지연</td>
+            </tr>
+            <tr>
+              <th scope="row">윙 주문 출고</th>
+              <td>오후 3시</td>
+              <td>당일 출고율 하락</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">시간은 센터·운송사별로 다릅니다. 예약 화면의 도착 가능 시간과 택배사 집하 시간을 직접 확인해 자기 시간표로 바꾸십시오.</p>
+      </div>
+
+      <p>마감을 ‘몇 시까지 보내면 된다’로 이해하면 계속 늦습니다. 실제로는 그 시간 전에 포장·라벨·전표가 끝나 있어야 합니다. 도착 마감이 오후 3시라면 포장은 오전에 끝나야 하고, 라벨은 전날 출력해 두어야 합니다. 마감에서 준비 시간을 역산해 하루 일정을 만드십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 센터 도착 마감이 판매 시작일을 정합니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Arrival</p>
+        <h2 id="s2-title">센터 도착 마감이 판매 시작일을 정합니다</h2>
+        <p>도착이 늦으면 검수가 밀리고, 검수가 밀리면 재고 반영이 밀립니다. 하루가 아니라 사흘이 밀릴 수도 있습니다.</p>
+      </div>
+
+      <div class="aeo">
+        센터 도착 마감은 예약할 때 정한 날짜와 시간입니다. 이 시간을 넘기면 당일 검수 대기열에 들어가지 못하고 다음 날로 넘어갑니다. 주말이 끼면 검수가 월요일로 밀려 재고 반영까지 사흘이 걸리는 경우도 있습니다. 따라서 ASN 예약은 도착 가능 시간이 넉넉한 날로 잡고, 운송사에는 한 시간 일찍 도착하도록 요청하는 편이 안전합니다. 도착 시간을 놓칠 위험이 크면 하루 전에 보내는 것이 낫습니다. 도착 마감과 검수 기간은 <a href="blog-inbound-booking.html">41편 입고 예약</a>의 표에 함께 정리되어 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 도착 마감을 놓쳤을 때 일정 변화</caption>
+          <thead>
+            <tr>
+              <th scope="col">상황</th>
+              <th scope="col">검수 시작</th>
+              <th scope="col">재고 반영</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">마감 전 도착</th>
+              <td>당일</td>
+              <td>1~2일 뒤</td>
+            </tr>
+            <tr>
+              <th scope="row">마감 후 도착</th>
+              <td>다음 날</td>
+              <td>2~3일 뒤</td>
+            </tr>
+            <tr>
+              <th scope="row">금요일 마감 후 도착</th>
+              <td>월요일</td>
+              <td>3~4일 뒤</td>
+            </tr>
+            <tr>
+              <th scope="row">연휴 전 마감 후 도착</th>
+              <td>연휴 후</td>
+              <td>4~7일 뒤</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">검수 기간은 물량에 따라 달라집니다. 행사 직전에는 하루 더 잡아 두십시오.</p>
+      </div>
+
+      <p>도착 마감을 지키는 가장 확실한 방법은 하루 일찍 보내는 것입니다. 하루 일찍 도착한 재고는 보관료가 하루 더 붙지만, 판매 하루를 잃는 것보다 쌉니다. 일 10개·마진 6,463원이면 하루 매출 손실이 6만 4,630원이고, 보관료 하루는 수백 원 수준입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 자체 창고와 윙 주문의 집하 마감 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Pickup</p>
+        <h2 id="s3-title">자체 창고와 윙 주문의 집하 마감</h2>
+        <p>병행 판매를 한다면 집하 마감이 하루 매출을 가릅니다. 이 시간은 택배사가 정합니다.</p>
+      </div>
+
+      <div class="aeo">
+        자체 창고에서 나가는 주문은 택배사 집하 시간에 맞춰야 합니다. 집하 마감이 오후 4시라면 3시 30분에는 전표 출력과 포장이 끝나 있어야 하고, 그 뒤에 들어온 주문은 다음 날 출고가 됩니다. 윙 주문의 당일 출고 기준도 같은 구조입니다. 오후 늦게 들어온 주문을 당일 출고로 처리하려면 오전에 포장을 미리 해 두거나, 집하 시간이 늦은 택배사와 계약해야 합니다. 집하 시간은 계약마다 다르므로 택배사에 서면으로 확인해 두십시오.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 집하 마감과 주문 처리 시간표(예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">시각</th>
+              <th scope="col">할 일</th>
+              <th scope="col">놓치면</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">09:00</th>
+              <td>밤사이 주문 확인·재고 차감</td>
+              <td>재고 중복 판매</td>
+            </tr>
+            <tr>
+              <th scope="row">11:00</th>
+              <td>포장·라벨 부착</td>
+              <td>집하 지연</td>
+            </tr>
+            <tr>
+              <th scope="row">15:00</th>
+              <td>전표 출력·송장 확인</td>
+              <td>출고 누락</td>
+            </tr>
+            <tr>
+              <th scope="row">15:30</th>
+              <td>집하 대기 준비</td>
+              <td>다음 날 출고</td>
+            </tr>
+            <tr>
+              <th scope="row">17:00</th>
+              <td>출고 결과·미출고 확인</td>
+              <td>지연 배송 민원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">집하 시간은 택배사·지역별로 다릅니다. 계약서와 담당 기사 확인으로 실제 시간을 적어 두십시오.</p>
+      </div>
+
+      <p>병행 판매에서 가장 흔한 사고는 재고 중복 판매입니다. 로켓그로스와 자체 창고가 같은 재고를 각각 팔면 한쪽은 출고할 수 없게 됩니다. 아침 첫 일과로 두 채널의 재고를 맞추고, 자체 창고 수량을 먼저 차감하십시오. 배분 규칙은 <a href="blog-own-warehouse-parallel.html">46편 자체 창고 병행</a>에 정리했습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 하루 시간표로 만들면 판단이 줄어듭니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Day plan</p>
+        <h2 id="s4-title">하루 시간표로 만들면 판단이 줄어듭니다</h2>
+        <p>매일 같은 시간에 같은 일을 하면 마감을 외우지 않아도 지켜집니다.</p>
+      </div>
+
+      <div class="aeo">
+        하루 시간표는 네 구간으로 나눕니다. 오전에는 주문과 재고를 확인해 품절·중복 판매를 막고, 점심 전에는 포장과 라벨을 끝냅니다. 오후 초에는 전표와 집하를 처리하고, 오후 늦게는 출고 결과와 재고 반영을 확인합니다. 여기에 주 1회 입고 예약 확인과 월 1회 정산 대사를 넣으면 운영이 반복됩니다. 시간표의 목적은 일을 빨리 하는 것이 아니라, 마감 직전에 몰리는 판단을 없애는 것입니다. 판단이 줄면 실수도 줄어듭니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 판매자 하루 운영 시간표</caption>
+          <thead>
+            <tr>
+              <th scope="col">시간대</th>
+              <th scope="col">일</th>
+              <th scope="col">주간·월간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">09:00~10:00</th>
+              <td>주문·재고 확인</td>
+              <td>월요일: 입고 예약 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">10:00~12:00</th>
+              <td>포장·라벨</td>
+              <td>수요일: 판매 속도 점검</td>
+            </tr>
+            <tr>
+              <th scope="row">13:00~15:00</th>
+              <td>전표·집하</td>
+              <td>금요일: 재고 실사(A등급)</td>
+            </tr>
+            <tr>
+              <th scope="row">16:00~17:00</th>
+              <td>출고 결과·반영 확인</td>
+              <td>월말: 정산 대사</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">운영 인력과 주문량에 맞춰 시간을 조정하십시오. 혼자 운영한다면 포장을 오전으로 고정하는 것만으로도 마감 지연이 줄어듭니다.</p>
+      </div>
+
+      <p>시간표를 만들었다면 사진이나 메모로 붙여 두십시오. 머릿속에 있는 순서는 바쁜 날 가장 먼저 사라집니다. 출고 마감과 입고 일정은 <a href="blog-inbound-lead-time.html">44편 입고 리드타임</a>의 역산표와 함께 보면 한 달 일정으로 연결됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">내 마감 시간표를 만드는 5단계</h2>
+        <p>센터와 택배사의 실제 시간을 먼저 확인하고, 거기서 준비 시간을 역산합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>센터 도착 가능 시간을 확인한다</h3>
+          <p>ASN 예약 화면에서 도착 가능 시간대를 확인해 내 센터의 마감을 적습니다. 주말·연휴 전은 더 이른 시간으로 잡습니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>택배 집하 시간을 확인한다</h3>
+          <p>담당 기사나 계약서로 집하 시간을 확인합니다. 지역과 계약에 따라 다르므로 서면으로 남깁니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>준비 시간을 역산한다</h3>
+          <p>도착 마감에서 운송 1시간, 포장 2시간, 라벨 1시간을 빼 오전 일정을 만듭니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>시간표를 네 구간으로 고정한다</h3>
+          <p>오전 재고 확인, 점심 전 포장, 오후 집하, 오후 늦게 확인으로 나눕니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>주 1회 마감 준수율을 본다</h3>
+          <p>마감을 놓친 날과 이유를 기록합니다. 같은 이유가 두 번 나오면 시간표를 바꿉니다.</p>
+          <span class="meta">10분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b48-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b48-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog48/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog48/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog48/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">출고 마감에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>로켓그로스는 쿠팡이 보내니 마감이 없다고 생각합니다.</strong> 출고는 쿠팡이 하지만 재고 도착과 반영은 판매자 몫입니다. 도착이 늦으면 판매 시작이 늦어집니다.</li>
+        <li><strong>마감 시간에 맞춰 움직입니다.</strong> 그때는 이미 포장과 전표가 끝나 있어야 합니다. 최소 2시간 전에 준비를 마치십시오.</li>
+        <li><strong>집하 시간을 기억에 의존합니다.</strong> 택배사·지역별로 다르고 계절에 따라 바뀝니다. 계약서와 담당 기사 확인으로 적어 두십시오.</li>
+        <li><strong>두 채널 재고를 아침에 맞추지 않습니다.</strong> 같은 재고를 두 번 팔면 한쪽은 출고할 수 없습니다. 첫 일과로 재고를 대조하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">출고 마감, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 로켓그로스도 출고 마감 시간이 있나요?</h3>
+          <p>판매자가 지키는 출고 마감은 없습니다. 출고와 배송은 쿠팡 센터가 처리합니다. 대신 센터 입고 도착 시간과 재고 반영 시점이 판매 시작을 좌우합니다. 자체 창고나 윙으로 함께 판매한다면 그때는 택배 집하 마감이 생깁니다. 어느 방식이든 마감 전에 포장과 전표가 끝나 있어야 한다는 원칙은 같습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 센터 도착이 늦으면 얼마나 밀리나요?</h3>
+          <p>마감 후 도착하면 검수가 다음 날로 넘어가 재고 반영이 2~3일 늦어집니다. 금요일 마감 후에 도착하면 월요일 검수라 사흘 이상 밀릴 수 있습니다. 일 10개·마진 6,463원 기준 하루 손실이 6만 원대이므로, 하루 일찍 보내는 편이 훨씬 쌉니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 집하 마감을 놓친 주문은 어떻게 되나요?</h3>
+          <p>다음 날 출고로 넘어가 배송이 하루 늦어집니다. 당일 출고율이 낮아지면 노출에 불리해질 수 있으므로, 오후 늦게 들어온 주문은 다음 날 아침 가장 먼저 처리하십시오. 집하 시간이 늦은 택배사와 계약하는 것도 방법이지만, 단가가 높아질 수 있어 주문량과 함께 비교해야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 혼자 운영하는데 시간표를 지킬 수 있을까요?</h3>
+          <p>전부 지키려 하지 말고 포장을 오전으로 고정하는 것부터 시작하십시오. 마감 직전에 몰리는 일이 줄어드는 것만으로 지연의 절반이 사라집니다. 주문량이 많은 날은 라벨을 전날 출력해 두고, 집하 전표는 오후 2시에 한 번에 처리하는 식으로 묶으십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>마감은 쿠팡이 정한 시각이 아니라 내 운영 순서가 만드는 기준입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog48/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog48/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">마감 다음에 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">41</span>
+          <h3><a href="blog-inbound-booking.html">로켓그로스 입고 예약(ASN) — 5단계와 소요일</a></h3>
+          <p class="small">예약 3~7일·검수 1~4일, 500개 입고 예시, 변경 가능 범위와 반려 사유.</p>
+        </article>
+        <article class="card">
+          <span class="num">46</span>
+          <h3><a href="blog-own-warehouse-parallel.html">로켓그로스와 자체 창고 병행 — 재고 배분 규칙</a></h3>
+          <p class="small">70대 30 배분, 물류비 2,255원 vs 3,100원, 재고 7일치 전환 절차.</p>
+        </article>
+        <article class="card">
+          <span class="num">44</span>
+          <h3><a href="blog-inbound-lead-time.html">로켓그로스 입고 리드타임 — 18일 역산법</a></h3>
+          <p class="small">5구간 합계 18일, 재주문점 250개·발주량 330개 계산, 시즌 40일 역산표.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">하루 손실을 숫자로 확인하십시오</h2>
+      <p>판매가·원가·수수료율·사이즈를 넣으면 건당 순마진이 나옵니다. 마감을 놓쳐 하루를 잃으면 그 마진이 그대로 사라집니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog48/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog48/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog48/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (50편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-06. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>
