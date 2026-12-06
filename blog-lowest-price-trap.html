@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 최저가 경쟁의 함정 — 단위당 가격 계산</title>
+<meta name="description" content="500ml 10,900원과 1,000ml 15,900원 중 어느 쪽이 싼지 단위당 가격으로 계산하고, 2,000원 인하 시 판매량이 37.5% 늘어야 본전이 되는 계산을 정리했습니다. 최저가 대신 구성·배송·신뢰로 이기는 세 가지 방법도 다룹니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-lowest-price-trap.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 최저가 경쟁의 함정 — 단위당 가격 계산">
+<meta property="og:description" content="최저가는 같은 단위에서만 비교됩니다. 단위당 가격 계산과 인하 후 필요 판매량, 구성으로 이기는 법.">
+<meta property="og:url" content="https://ceo475.github.io/blog-lowest-price-trap.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 최저가 경쟁의 함정 — 단위당 가격 계산">
+<meta name="twitter:description" content="최저가는 같은 단위에서만 비교됩니다. 단위당 가격 계산과 인하 후 필요 판매량, 구성으로 이기는 법.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-lowest-price-trap.html#post",
+      "headline": "쿠팡 최저가 경쟁의 함정 — 단위당 가격 계산",
+      "description": "500ml 10,900원과 1,000ml 15,900원 중 어느 쪽이 싼지 단위당 가격으로 계산하고, 2,000원 인하 시 판매량이 37.5% 늘어야 본전이 되는 계산을 정리했습니다. 최저가 대신 구성·배송·신뢰로 이기는 세 가지 방법도 다룹니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "articleSection": "광고/ROAS/매출",
+      "keywords": [
+        "쿠팡 최저가",
+        "단위당 가격",
+        "가격 경쟁",
+        "최저가 함정",
+        "100g당 가격",
+        "묶음 판매"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-lowest-price-trap.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "최저가 경쟁"
+        },
+        {
+          "@type": "Thing",
+          "name": "단위당 가격"
+        },
+        {
+          "@type": "Thing",
+          "name": "가격 인하 손익"
+        },
+        {
+          "@type": "Thing",
+          "name": "묶음 구성"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-lowest-price-trap.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "최저가 경쟁",
+          "item": "https://ceo475.github.io/blog-lowest-price-trap.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-lowest-price-trap.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "단위당 가격은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매가를 용량이나 수량으로 나눕니다. 500ml 10,900원은 1ml당 21.8원, 1,000ml 15,900원은 15.9원입니다. 100g·100매처럼 같은 단위로 환산해 비교해야 하며, 총액이 작다고 단위당 가격이 싼 것은 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가격을 내리면 얼마나 더 팔아야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기존 순마진을 인하 후 순마진으로 나눈 값에서 1을 빼면 됩니다. 순마진 6,463원 상품을 2,000원 내려 4,701원이 되면 37.5%를 더 팔아야 본전입니다. 1,000원 인하면 15.8%, 500원 인하면 7.3%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "최저가를 맞추지 않으면 노출이 안 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가격은 아이템위너를 정하는 요소 중 하나이고, 배송·재고·판매자 점수도 함께 반영됩니다. 최저가가 아니어도 출고가 빠르고 재고가 안정적이면 노출되는 경우가 있습니다. 다만 단위당 가격이 실제로 비싸면 불리하므로, 같은 단위로 환산해 비교한 뒤 결정하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가격을 내리지 않고 이길 방법이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구성·배송·신뢰 세 가지가 있습니다. 2개 묶음이나 대용량 리필로 단위당 가격을 낮추고, 출고 마감을 지켜 도착일을 앞당기고, 실사용 사진과 정확한 규격·반품 안내로 신뢰를 쌓는 방법입니다. 세 가지는 마진을 깎지 않으므로 오래 갑니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b62-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>최저가 경쟁</span>
+      </nav>
+      <p class="hero-badge">블로그 62편 · 최저가</p>
+      <h1 id="b62-title">쿠팡 최저가 경쟁<span class="accent">단위당 가격으로 판단하십시오</span></h1>
+      <p class="lead">최저가 경쟁은 이겨도 남는 것이 없을 때가 많습니다. 그 전에 같은 단위로 비교하고, 얼마나 더 팔아야 하는지 계산해야 합니다.</p>
+
+      <div class="answer-block">
+        <p><strong>최저가는 용량과 수량을 같은 단위로 환산한 다음에 꼭 비교해야 정확합니다.</strong><br>
+        2,000원을 내리면 판매량이 37.5% 이상 늘어야 겨우 본전이 됩니다.<br>
+        가격을 내리는 대신 구성·배송·신뢰 세 가지로 이기는 편이 오래 갑니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog62/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog62/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-07 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 최저가는 같은 단위에서만 비교됩니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Unit price</p>
+        <h2 id="s1-title">최저가는 같은 단위에서만 비교됩니다</h2>
+        <p>500ml 10,900원과 1,000ml 15,900원은 숫자만 보면 앞쪽이 싸 보입니다. 실제로는 반대입니다.</p>
+      </div>
+
+      <div class="aeo">
+        단위당 가격은 판매가를 용량이나 수량으로 나눠 계산합니다. 500ml에 10,900원이면 1ml당 21.8원, 1,000ml에 15,900원이면 1ml당 15.9원입니다. 숫자는 앞쪽이 작지만 단위당으로는 뒤쪽이 27% 쌉니다. 쿠팡은 판매가와 함께 단위당 가격을 비교 요소로 반영하는 것으로 안내되어 있어, 용량이 다른 상품을 같은 가격으로 올리면 불리해질 수 있습니다. 그래서 가격을 정할 때는 총액이 아니라 100ml·100g·1매 기준으로 먼저 계산하고, 그 값을 상품명과 상세페이지에 함께 적어야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 용량별 단위당 가격 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">상품</th>
+              <th scope="col">판매가</th>
+              <th scope="col">단위당 가격</th>
+              <th scope="col">실제로 싼 쪽</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">500ml</th>
+              <td>10,900원</td>
+              <td>21.8원/ml</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <th scope="row">1,000ml</th>
+              <td>15,900원</td>
+              <td>15.9원/ml</td>
+              <td>1,000ml</td>
+            </tr>
+            <tr>
+              <th scope="row">1,000ml(할인)</th>
+              <td>13,900원</td>
+              <td>13.9원/ml</td>
+              <td>1,000ml</td>
+            </tr>
+            <tr>
+              <th scope="row">100매</th>
+              <td>8,900원</td>
+              <td>89원/매</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <th scope="row">200매</th>
+              <td>15,900원</td>
+              <td>79.5원/매</td>
+              <td>200매</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">쿠팡의 단위당 가격 표시와 비교 기준은 카테고리·상품 유형에 따라 다르게 적용될 수 있습니다. 상품 등록 화면의 단위 가격 입력 항목을 확인하고, 표시 기준은 Wing 안내를 따르십시오.</p>
+      </div>
+
+      <p>이 계산을 하지 않으면 손님이 이탈한 이유를 가격으로 오해합니다. 용량이 두 배인 상품을 같은 가격에 올리면 단위당으로는 절반이므로, 내 상품이 비싸 보이는 것이 당연합니다. 반대로 단위당 가격이 유리한데도 총액이 커서 클릭이 안 나오는 경우도 있습니다.</p>
+
+      <p>단위당 가격 표시는 <a href="blog-keyword-seo-top10.html">4편 키워드 SEO</a>의 상품명 구성과 연결됩니다. 용량·수량을 상품명 앞부분에 두면 검색 결과에서 비교가 쉬워집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 2,000원을 내리면 37.5%를 더 팔아야 합니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Cut price</p>
+        <h2 id="s2-title">2,000원을 내리면 37.5%를 더 팔아야 합니다</h2>
+        <p>인하는 판매량을 늘리지만 마진을 깎습니다. 본전이 되는 증가율을 먼저 계산하십시오.</p>
+      </div>
+
+      <div class="aeo">
+        판가 15,000원, 원가 4,500원, 수수료 11.88%, 물류비 2,255원인 상품의 순마진은 6,463원입니다. 2,000원을 내려 13,000원이 되면 수수료가 줄어 순마진은 4,701원이 됩니다. 총이익이 같아지는 판매량 증가율은 6,463 ÷ 4,701 − 1로 37.5%입니다. 즉 2,000원을 내리면 판매량이 37.5% 이상 늘어야 본전이고, 그보다 덜 늘면 이익이 줄어듭니다. 1,000원 인하는 15.8%, 500원 인하는 7.3%가 본전선입니다. 인하 폭이 클수록 요구되는 판매량 증가가 급격히 커집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 인하 폭별 순마진과 필요 판매량 증가율</caption>
+          <thead>
+            <tr>
+              <th scope="col">판가</th>
+              <th scope="col">순마진</th>
+              <th scope="col">필요 판매량 증가</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">15,000원</th>
+              <td>6,463원</td>
+              <td>기준</td>
+            </tr>
+            <tr>
+              <th scope="row">14,500원</th>
+              <td>6,022원</td>
+              <td>+7.3%</td>
+            </tr>
+            <tr>
+              <th scope="row">14,000원</th>
+              <td>5,582원</td>
+              <td>+15.8%</td>
+            </tr>
+            <tr>
+              <th scope="row">13,000원</th>
+              <td>4,701원</td>
+              <td>+37.5%</td>
+            </tr>
+            <tr>
+              <th scope="row">12,000원</th>
+              <td>3,819원</td>
+              <td>+69.2%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">순마진은 원가 4,500원·수수료 11.88%·물류비 2,255원 기준 예시입니다. 반품률이 높은 상품은 인하 후 반품 손실도 커지므로 필요 증가율이 더 높아집니다.</p>
+      </div>
+
+      <p>표에서 12,000원까지 내리면 판매량이 69% 늘어야 본전입니다. 광고로 그만큼 늘리려면 광고비가 함께 늘어 실제로는 더 어려워집니다. 그래서 최저가 경쟁은 이겨도 이익이 남지 않는 경우가 많습니다.</p>
+
+      <p>인하를 결정하기 전에 <a href="blog-ads-bid-price.html">54편 손익분기 CPC</a>의 계산도 함께 보십시오. 판가가 내려가면 손익분기 CPC도 같이 낮아져 광고로 감당할 수 있는 클릭 단가가 줄어듭니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 가격 대신 이기는 세 가지 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Win differently</p>
+        <h2 id="s3-title">가격 대신 이기는 세 가지</h2>
+        <p>같은 가격에서 선택받는 이유는 가격이 아닐 때가 많습니다. 구성·배송·신뢰를 보십시오.</p>
+      </div>
+
+      <div class="aeo">
+        최저가 대신 이기는 방법은 세 가지입니다. 첫째 구성으로 단위당 가격을 낮춥니다. 2개 묶음이나 대용량 리필을 만들면 총액은 커져도 단위당 가격이 내려가 비교에서 유리해집니다. 둘째 배송 조건으로 이깁니다. 같은 가격이면 도착이 빠른 쪽이 선택받으므로 출고 마감과 재고를 관리합니다. 셋째 신뢰로 이깁니다. 실사용 사진, 정확한 규격, 반품 안내를 상세페이지에 넣으면 가격 차이를 상쇄할 수 있습니다. 세 가지는 가격을 내리지 않아도 되므로 마진을 지킵니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 최저가 대신 쓰는 세 가지 무기</caption>
+          <thead>
+            <tr>
+              <th scope="col">무기</th>
+              <th scope="col">방법</th>
+              <th scope="col">확인할 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">구성</th>
+              <td>2개 묶음·대용량 리필</td>
+              <td>단위당 가격, 반품 회수비</td>
+            </tr>
+            <tr>
+              <th scope="row">배송</th>
+              <td>출고 마감·재고 확보</td>
+              <td>도착 예정일, 품절률</td>
+            </tr>
+            <tr>
+              <th scope="row">신뢰</th>
+              <td>실사용 사진·규격·반품 안내</td>
+              <td>반품률, 리뷰 평점</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">묶음 상품은 반품 시 회수비와 재입고비가 늘어날 수 있으므로, 단위당 가격이 내려가도 순마진이 유지되는지 계산해야 합니다.</p>
+      </div>
+
+      <p>묶음이 항상 답은 아닙니다. 2개 묶음은 단위당 가격이 내려가지만, 한 개만 필요한 손님은 이탈합니다. 그래서 낱개와 묶음을 함께 올리고, 낱개는 정상가, 묶음은 단위당 할인으로 안내하는 방식이 낫습니다.</p>
+
+      <p>배송으로 이기려면 <a href="blog-cutoff-time.html">48편 출고 마감</a>의 세 마감을 지켜야 합니다. 도착 예정일이 하루만 빨라도 전환율이 달라지고, 이는 가격을 내리지 않고 얻는 이익입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 가격을 내리기 전에 확인할 네 줄 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Check</p>
+        <h2 id="s4-title">가격을 내리기 전에 확인할 네 줄</h2>
+        <p>인하는 마지막 카드입니다. 그 전에 확인할 숫자가 네 개 있습니다.</p>
+      </div>
+
+      <div class="aeo">
+        가격 인하를 결정하기 전에 네 줄을 확인합니다. 첫째 내 단위당 가격이 경쟁 상품보다 실제로 비싼지, 둘째 인하 후 필요 판매량 증가율을 현재 판매량으로 감당할 수 있는지, 셋째 반품률이 높아 인하 후 손실이 더 커지지는 않는지, 넷째 광고 손익분기 CPC가 인하 후에도 유지되는지입니다. 네 줄 중 하나라도 맞지 않으면 인하 대신 구성·배송·상세 개선으로 대응합니다. 인하는 되돌리기 어렵고, 한 번 내린 가격은 다시 올리기 어렵다는 점도 함께 기억해야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 인하 전 확인 4줄</caption>
+          <thead>
+            <tr>
+              <th scope="col">확인</th>
+              <th scope="col">계산</th>
+              <th scope="col">기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">단위당 가격</th>
+              <td>판가 ÷ 용량·수량</td>
+              <td>경쟁 상품과 같은 단위</td>
+            </tr>
+            <tr>
+              <th scope="row">필요 판매량</th>
+              <td>기존 마진 ÷ 인하 마진 − 1</td>
+              <td>현재 판매량으로 가능한지</td>
+            </tr>
+            <tr>
+              <th scope="row">반품 손실</th>
+              <td>반품률 × 건당 손실</td>
+              <td>인하 후에도 이익인지</td>
+            </tr>
+            <tr>
+              <th scope="row">광고</th>
+              <td>손익분기 CPC 재계산</td>
+              <td>인하 후 입찰가 유지 가능한지</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">네 줄은 순서대로 확인합니다. 단위당 가격이 실제로 비싸지 않다면 나머지 계산은 필요 없습니다.</p>
+      </div>
+
+      <p>특히 단위당 가격이 비싸지 않은데도 인하를 고민하는 경우가 많습니다. 이때는 가격이 아니라 사진·리뷰·배송이 원인입니다. <a href="blog-return-loss-prevention.html">3편 반품 손실</a>의 상세페이지 표기 점검으로 클릭 이후 이탈을 먼저 줄이십시오.</p>
+
+      <p>가격을 내렸다면 2주 뒤 판매량과 순이익을 함께 확인합니다. 판매량이 늘어도 순이익이 줄었으면 인하가 아니라 광고나 구성으로 되돌려야 합니다. 이 비교는 <a href="blog-price-increase.html">61편 판매가 인상</a>의 허용 폭 계산과 같은 방식입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">최저가 대응 5단계</h2>
+        <p>단위당 가격을 맞추고, 인하 대신 쓸 카드를 먼저 검토합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>같은 단위로 경쟁 가격을 비교한다</h3>
+          <p>내 상품과 경쟁 상품의 용량·수량을 100ml·100g·1매 기준으로 환산합니다. 총액 비교는 여기서 끝냅니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>내 단위당 가격이 비싼지 확인한다</h3>
+          <p>환산값이 경쟁보다 높을 때만 가격을 논의합니다. 같거나 낮으면 원인은 다른 곳입니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>인하 시 필요 판매량을 계산한다</h3>
+          <p>기존 마진 ÷ 인하 마진 − 1로 구합니다. 2,000원 인하면 37.5%입니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>구성·배송·신뢰 카드를 먼저 쓴다</h3>
+          <p>묶음·리필, 출고 마감, 실사용 사진을 점검합니다. 가격을 내리지 않고 전환율을 올릴 수 있습니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>2주 뒤 판매량과 순이익을 함께 본다</h3>
+          <p>판매량이 늘어도 순이익이 줄면 인하를 되돌립니다. 가격은 한 번 내리면 되돌리기 어렵습니다.</p>
+          <span class="meta">2주</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b62-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b62-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog62/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog62/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog62/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">최저가 경쟁에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>총액만 보고 가격을 정합니다.</strong> 용량이 다르면 총액 비교는 의미가 없습니다. 500ml 10,900원은 1,000ml 15,900원보다 단위당으로 비쌉니다.</li>
+        <li><strong>인하 후 필요 판매량을 계산하지 않습니다.</strong> 2,000원 인하는 판매량 37.5%가 본전선입니다. 그보다 덜 늘면 이익이 줄어듭니다.</li>
+        <li><strong>경쟁 상품을 한 개만 봅니다.</strong> 상위 5개를 같은 단위로 비교해야 내 위치가 보입니다. 하나를 기준으로 내리면 과도한 인하가 됩니다.</li>
+        <li><strong>가격을 내리고 광고를 그대로 둡니다.</strong> 판가가 내려가면 손익분기 CPC도 낮아집니다. 입찰가를 다시 계산하지 않으면 광고에서 손실이 납니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">최저가 경쟁, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 단위당 가격은 어떻게 계산하나요?</h3>
+          <p>판매가를 용량이나 수량으로 나눕니다. 500ml 10,900원은 1ml당 21.8원, 1,000ml 15,900원은 15.9원입니다. 100g·100매처럼 같은 단위로 환산해 비교해야 하며, 총액이 작다고 단위당 가격이 싼 것은 아닙니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 가격을 내리면 얼마나 더 팔아야 하나요?</h3>
+          <p>기존 순마진을 인하 후 순마진으로 나눈 값에서 1을 빼면 됩니다. 순마진 6,463원 상품을 2,000원 내려 4,701원이 되면 37.5%를 더 팔아야 본전입니다. 1,000원 인하면 15.8%, 500원 인하면 7.3%입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 최저가를 맞추지 않으면 노출이 안 되나요?</h3>
+          <p>가격은 아이템위너를 정하는 요소 중 하나이고, 배송·재고·판매자 점수도 함께 반영됩니다. 최저가가 아니어도 출고가 빠르고 재고가 안정적이면 노출되는 경우가 있습니다. 다만 단위당 가격이 실제로 비싸면 불리하므로, 같은 단위로 환산해 비교한 뒤 결정하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 가격을 내리지 않고 이길 방법이 있나요?</h3>
+          <p>구성·배송·신뢰 세 가지가 있습니다. 2개 묶음이나 대용량 리필로 단위당 가격을 낮추고, 출고 마감을 지켜 도착일을 앞당기고, 실사용 사진과 정확한 규격·반품 안내로 신뢰를 쌓는 방법입니다. 세 가지는 마진을 깎지 않으므로 오래 갑니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>최저가를 이겨도 남는 것이 없으면 이긴 것이 아닙니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog62/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog62/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">가격과 노출을 함께 보려면</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">5</span>
+          <h3><a href="blog-sourcing-channels.html">쿠팡 셀러 사입처 찾는 법</a></h3>
+          <p class="small">도매 플랫폼·도매상가·수입 세 갈래를 같은 조건표로 비교하고 사입 판정식으로 마진을 검산합니다.</p>
+        </article>
+        <article class="card">
+          <span class="num">24</span>
+          <h3><a href="blog-category-selection.html">쿠팡 카테고리 선택 기준</a></h3>
+          <p class="small">수수료 4~10.9% 차이 1,518원, 경쟁·인증 점수표와 변경 순서.</p>
+        </article>
+        <article class="card">
+          <span class="num">36</span>
+          <h3><a href="blog-fee-increase-response.html">쿠팡 수수료 인상 대응 — 마진 재계산 3단계</a></h3>
+          <p class="small">2%p 인상의 건당 438원·월 13만 원, 손익분기 판매가, 회수 카드 5개와 3주 판정.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">같은 단위로 바꾸면 판단이 쉬워집니다</h2>
+      <p>판매가·원가·수수료를 넣어 순마진을 구하고, 인하 전후 값을 비교해 필요 판매량을 확인하십시오. 가격을 내리기 전에 구성과 배송으로 해결할 수 있는지 먼저 보십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog62/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog62/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog62/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (62편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-07. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

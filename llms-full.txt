@@ -464,7 +464,7 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/guide-detail-page-ctr.html — 3편 상세페이지 3초 훅·7단
 - https://ceo475.github.io/guide-settlement-roas.html — 4편 정산서 누수 3곳·손익분기 ROAS
 - https://ceo475.github.io/calc.html — 무료 마진·손익분기 ROAS 계산기
-- https://ceo475.github.io/blog.html — 실전 블로그 허브(50편, 읽기 순서)
+- https://ceo475.github.io/blog.html — 실전 블로그 허브(62편, 읽기 순서)
 - https://ceo475.github.io/blog-rocketgrowth-vs-wing.html — 1편 로켓그로스 vs 윙
 - https://ceo475.github.io/blog-storage-fee-30days.html — 2편 30일 보관료·발주 공식
 - https://ceo475.github.io/blog-return-loss-prevention.html — 3편 반품·파손 손실
@@ -515,6 +515,18 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/blog-cutoff-time.html — 48편 로켓그로스 출고 마감
 - https://ceo475.github.io/blog-out-of-stock.html — 49편 쿠팡 품절 대응
 - https://ceo475.github.io/blog-multi-sku-inbound.html — 50편 다품종 소량 입고
+- https://ceo475.github.io/blog-perishable-inbound.html — 51편 신선·유통기한 입고
+- https://ceo475.github.io/blog-oversize-product.html — 52편 대형·중량 상품
+- https://ceo475.github.io/blog-inbound-allowed-items.html — 53편 입고 가능·불가 품목
+- https://ceo475.github.io/blog-ads-bid-price.html — 54편 광고 입찰가
+- https://ceo475.github.io/blog-ads-placement.html — 55편 광고 노출 위치
+- https://ceo475.github.io/blog-ads-budget-allocation.html — 56편 광고 예산 배분
+- https://ceo475.github.io/blog-ads-no-impressions.html — 57편 광고 소진 점검
+- https://ceo475.github.io/blog-ads-roas-drop.html — 58편 광고 ROAS 하락
+- https://ceo475.github.io/blog-ads-report.html — 59편 광고 리포트
+- https://ceo475.github.io/blog-ads-prohibited.html — 60편 광고 금지 키워드
+- https://ceo475.github.io/blog-price-increase.html — 61편 판매가 인상
+- https://ceo475.github.io/blog-lowest-price-trap.html — 62편 최저가 경쟁
 - https://ceo475.github.io/about.html — 운영자 경력·근거·운영 원칙
 - https://ceo475.github.io/llms.txt — 요약본
 - https://ceo475.github.io/sitemap.xml — 전체 URL 목록

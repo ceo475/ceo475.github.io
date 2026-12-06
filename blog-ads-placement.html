@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 광고 노출 위치 — 검색·카테고리 성과 비교</title>
+<meta name="description" content="검색 광고·카테고리 광고·자동 광고의 클릭률과 전환율 차이를 예시로 비교하고, 100만 원을 한 곳에 몰았을 때와 나눴을 때의 기대 매출을 계산했습니다. 위치별 리포트 분리와 이동 판단 기준을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-ads-placement.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 광고 노출 위치 — 검색·카테고리 성과 비교">
+<meta property="og:description" content="검색은 살 사람에게, 카테고리는 둘러보는 사람에게 닿습니다. 위치별 클릭률·전환율과 예산 배분 시나리오.">
+<meta property="og:url" content="https://ceo475.github.io/blog-ads-placement.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 광고 노출 위치 — 검색·카테고리 성과 비교">
+<meta name="twitter:description" content="검색은 살 사람에게, 카테고리는 둘러보는 사람에게 닿습니다. 위치별 클릭률·전환율과 예산 배분 시나리오.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-ads-placement.html#post",
+      "headline": "쿠팡 광고 노출 위치 — 검색·카테고리 성과 비교",
+      "description": "검색 광고·카테고리 광고·자동 광고의 클릭률과 전환율 차이를 예시로 비교하고, 100만 원을 한 곳에 몰았을 때와 나눴을 때의 기대 매출을 계산했습니다. 위치별 리포트 분리와 이동 판단 기준을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "articleSection": "광고/ROAS/매출",
+      "keywords": [
+        "쿠팡 광고 노출",
+        "쿠팡 검색 광고",
+        "쿠팡 카테고리 광고",
+        "쿠팡 자동 광고",
+        "광고 위치 성과",
+        "쿠팡 광고 비교"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-ads-placement.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "검색 광고"
+        },
+        {
+          "@type": "Thing",
+          "name": "카테고리 광고"
+        },
+        {
+          "@type": "Thing",
+          "name": "자동 광고"
+        },
+        {
+          "@type": "Thing",
+          "name": "위치별 성과 비교"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-ads-placement.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "광고 노출 위치",
+          "item": "https://ceo475.github.io/blog-ads-placement.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-ads-placement.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "검색 광고와 카테고리 광고 중 어디가 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "검색 광고는 구매 의도가 높아 전환율이 3% 안팎으로 높고, 카테고리 광고는 클릭 단가가 싸고 노출량이 많지만 전환율이 1.2% 안팎으로 낮습니다. 검색 수요가 있는 상품은 검색이, 아직 검색량이 없는 신상품은 카테고리가 먼저입니다. 위치별로 캠페인을 나눠 2주씩 비교한 뒤 예산을 옮기십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동 광고는 따로 돌려야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "처음 2~4주는 자동으로 키워드와 노출 지면을 수집하고, 성과가 좋은 키워드를 수동 캠페인으로 옮기는 방식이 일반적입니다. 자동은 단가 상한이 없으면 손익분기 CPC를 넘길 수 있으므로 일일 예산과 입찰가 상한을 함께 설정해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "노출은 많은데 클릭이 없으면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대표 이미지와 상품명, 가격이 원인입니다. 노출 위치보다 소재를 먼저 바꾸고, 같은 조건에서 1주일간 클릭률을 비교하십시오. 이미지 교체만으로 클릭률이 두 배가 되는 경우도 있지만, 반대로 상품명이 검색 의도와 맞지 않으면 이미지로는 해결되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카테고리 광고의 전환율이 낮으면 손해인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "클릭 단가가 싸면 낮은 전환율에서도 남을 수 있습니다. 예를 들어 CPC 180원, 전환율 1.2%면 건당 광고비 15,000원이고, 순마진 6,463원 상품에는 적자입니다. 같은 상품이라도 순마진이 20,000원이면 남습니다. 위치가 아니라 건당 이익으로 판단하십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b55-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>광고 노출 위치</span>
+      </nav>
+      <p class="hero-badge">블로그 55편 · 광고 노출</p>
+      <h1 id="b55-title">쿠팡 광고 노출 위치<span class="accent">검색과 카테고리 성과가 다릅니다</span></h1>
+      <p class="lead">같은 상품, 같은 예산이라도 어디에 노출되느냐에 따라 클릭 단가와 전환율이 달라집니다. 위치를 섞어 놓으면 원인도 섞입니다.</p>
+
+      <div class="answer-block">
+        <p><strong>검색 광고는 구매 의도가 높고, 카테고리 광고는 노출량이 훨씬 많은 편입니다.</strong><br>
+        검색은 전환율 3%, 카테고리는 1.2% 수준으로 다르게 나타나곤 합니다.<br>
+        위치별로 캠페인을 나눠서 운영해야 어느 자리가 남는지 제대로 계산됩니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog55/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog55/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-07 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 세 위치는 닿는 사람이 다릅니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Compare</p>
+        <h2 id="s1-title">세 위치는 닿는 사람이 다릅니다</h2>
+        <p>검색은 이미 찾는 사람, 카테고리는 아직 정하지 않은 사람, 자동은 알고리즘이 고른 자리입니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡 광고의 노출 위치는 크게 검색 광고, 카테고리(전시) 광고, 자동 광고로 나뉩니다. 검색 광고는 이용자가 입력한 키워드에 반응해 노출되므로 구매 의도가 높고, 클릭률 0.8~1.5%, 전환율 3% 안팎이 나오는 경우가 많습니다. 카테고리 광고는 상품을 둘러보는 화면에 노출되어 클릭률 0.3~0.6%, 전환율 1.2% 안팎으로 낮지만 클릭 단가가 싸고 노출량이 많습니다. 자동 광고는 노출 위치를 시스템이 정하므로 성과 변동이 크고, 초기 데이터 수집에 쓰입니다. 세 위치의 성과는 상품·카테고리·시즌에 따라 달라지므로 계정 리포트로 확인해야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 광고 위치별 성과 예시 (같은 상품·같은 기간 가정)</caption>
+          <thead>
+            <tr>
+              <th scope="col">위치</th>
+              <th scope="col">클릭률</th>
+              <th scope="col">전환율</th>
+              <th scope="col">클릭 단가</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">검색(키워드)</th>
+              <td>0.8~1.5%</td>
+              <td>약 3%</td>
+              <td>200~300원</td>
+            </tr>
+            <tr>
+              <th scope="row">카테고리(전시)</th>
+              <td>0.3~0.6%</td>
+              <td>약 1.2%</td>
+              <td>120~200원</td>
+            </tr>
+            <tr>
+              <th scope="row">자동</th>
+              <td>0.4~0.8%</td>
+              <td>약 1.8%</td>
+              <td>150~250원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">숫자는 국내 이커머스 광고의 일반적인 범위를 예시로 잡은 값이며, 쿠팡 계정의 실제 성과와 다를 수 있습니다. 노출 위치의 종류와 명칭은 광고 관리 화면의 최신 안내를 따르십시오.</p>
+      </div>
+
+      <p>검색 광고의 전환율이 높은 이유는 단순합니다. 그 키워드를 입력한 사람은 이미 그 상품을 사려고 검색했습니다. 반대로 카테고리 광고는 비교하려는 사람에게 닿기 때문에 클릭은 싸지만 구매까지 가는 비율이 낮습니다. 두 위치를 한 캠페인에 두면 평균값만 남아 어느 쪽이 남는지 알 수 없습니다.</p>
+
+      <p>그래서 캠페인은 위치별로 나눕니다. 나누면 <a href="blog-keyword-seo-top10.html">4편 키워드 SEO</a>에서 정리한 검색어와 카테고리 노출이 어떻게 다르게 작동하는지도 보입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 100만 원을 어디에 몰아야 하나 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Budget test</p>
+        <h2 id="s2-title">100만 원을 어디에 몰아야 하나</h2>
+        <p>같은 100만 원이라도 위치에 따라 클릭 수와 매출이 갈립니다. 세 안을 나란히 계산했습니다.</p>
+      </div>
+
+      <div class="aeo">
+        100만 원을 검색 광고에만 쓰면 클릭 단가 250원 기준 4,000클릭, 전환율 3%로 120건, 판가 15,000원이면 매출 180만 원에 ROAS 180%입니다. 카테고리 광고에만 쓰면 클릭 단가 180원 기준 5,555클릭, 전환율 1.2%로 약 67건, 매출 100만 원에 ROAS 100%입니다. 검색 60%·카테고리 30%·자동 10%로 나누면 예상 매출은 약 151만 원, ROAS 151%입니다. 이 예시에서는 검색 집중이 가장 높지만, 검색 키워드가 적은 신상품은 노출 자체가 생기지 않아 카테고리 광고가 필요합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 100만 원 예산 배분 3안의 기대 성과 (예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">배분</th>
+              <th scope="col">클릭</th>
+              <th scope="col">전환</th>
+              <th scope="col">매출·ROAS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">검색 100%</th>
+              <td>4,000</td>
+              <td>120건</td>
+              <td>180만 원 · 180%</td>
+            </tr>
+            <tr>
+              <th scope="row">카테고리 100%</th>
+              <td>5,555</td>
+              <td>67건</td>
+              <td>100만 원 · 100%</td>
+            </tr>
+            <tr>
+              <th scope="row">검색 60·카테고리 30·자동 10</th>
+              <td>약 4,800</td>
+              <td>약 101건</td>
+              <td>151만 원 · 151%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">클릭 단가와 전환율은 앞 표의 예시값을 적용해 계산했습니다. 실제 성과는 상품·경쟁·시즌에 따라 크게 달라지므로, 2주 단위로 위치별 리포트를 비교해 배분을 조정하십시오.</p>
+      </div>
+
+      <p>표를 그대로 따라 하면 안 되는 이유는 상품 단계 때문입니다. 검색량이 있는 상품은 검색 광고가 효율적이지만, 새 카테고리에 들어간 신상품은 검색 수요가 아직 없어 클릭이 생기지 않습니다. 이때는 카테고리 광고로 노출과 판매 이력을 만들고, 검색량이 생기면 검색 광고로 옮깁니다.</p>
+
+      <p>광고비 손익은 <a href="blog-ads-bid-price.html">54편 손익분기 CPC</a>의 기준으로 다시 확인해야 합니다. ROAS 180%가 남는지 아닌지는 상품의 순마진율에 달려 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 리포트는 위치별로 나눠야 원인이 보입니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Report</p>
+        <h2 id="s3-title">리포트는 위치별로 나눠야 원인이 보입니다</h2>
+        <p>합산 리포트는 매출이 준 이유를 알려주지 않습니다. 위치·키워드·상품 세 단위로 나눕니다.</p>
+      </div>
+
+      <div class="aeo">
+        광고 리포트는 노출 위치, 키워드, 상품 세 단위로 나눠 봅니다. 위치 단위에서는 클릭률과 전환율을 비교해 어느 자리가 효율이 낮은지 찾고, 키워드 단위에서는 전환 0건 키워드를 분리하며, 상품 단위에서는 같은 위치에서 상품별 ROAS를 비교합니다. 노출 점유율은 내 광고가 해당 지면에서 얼마나 노출되었는지를 보여 주므로, 노출이 낮으면 입찰가나 예산을, 전환율이 낮으면 상세페이지와 가격을 점검합니다. 세 단위를 섞어 보면 평균값만 남아 조정할 지점을 찾기 어렵습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 증상별로 먼저 볼 지표</caption>
+          <thead>
+            <tr>
+              <th scope="col">증상</th>
+              <th scope="col">먼저 볼 지표</th>
+              <th scope="col">조정</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">노출이 적다</th>
+              <td>노출 점유율·입찰가</td>
+              <td>입찰가·예산 상향, 키워드 추가</td>
+            </tr>
+            <tr>
+              <th scope="row">클릭이 적다</th>
+              <td>클릭률·대표 이미지</td>
+              <td>이미지·상품명·가격 점검</td>
+            </tr>
+            <tr>
+              <th scope="row">클릭은 많은데 안 팔린다</th>
+              <td>전환율·상세페이지</td>
+              <td>상세·리뷰·배송 조건</td>
+            </tr>
+            <tr>
+              <th scope="row">팔리는데 손해다</th>
+              <td>CPC·순마진</td>
+              <td>입찰가 인하 또는 판가 조정</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">지표 정의와 계산 방식은 광고 관리 화면의 기준을 따릅니다. 플랫폼이 바뀌면 명칭이 달라질 수 있으므로 같은 이름의 지표라도 정의를 확인하십시오.</p>
+      </div>
+
+      <p>이 표는 <a href="blog-ads-report.html">59편 광고 리포트</a>의 여섯 지표와 같은 순서입니다. 위치별 리포트를 이 순서로 읽으면 어느 자리를 줄이고 어느 자리를 늘릴지 한 줄로 결정됩니다.</p>
+
+      <p>한 가지 더, 위치를 옮길 때는 최소 2주를 두십시오. 3일 데이터로 카테고리를 끄면 학습이 끝나기 전에 판단하게 되고, 다시 켜면 처음부터 시작합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 언제 위치를 옮겨야 하나 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Switch</p>
+        <h2 id="s4-title">언제 위치를 옮겨야 하나</h2>
+        <p>위치 이동은 성과가 나쁠 때가 아니라, 다른 자리에서 더 남을 근거가 생겼을 때 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        노출 위치를 바꾸는 판단은 세 가지 신호로 합니다. 첫째, 검색 키워드의 2주 클릭이 100회 미만이면 검색 수요 자체가 적으므로 카테고리 광고로 노출을 만들 차례입니다. 둘째, 카테고리 광고의 전환율이 0.8% 아래로 3주 이어지면 상품·가격 문제이므로 위치를 바꿔도 해결되지 않습니다. 셋째, 검색 광고의 CPC가 손익분기의 120%를 넘고 전환율이 오르지 않으면 자동 광고나 카테고리로 일부를 옮겨 단가를 낮춥니다. 위치를 바꾼 뒤에는 2주간 같은 지표를 비교해야 효과를 알 수 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 위치 이동 판단 기준</caption>
+          <thead>
+            <tr>
+              <th scope="col">신호</th>
+              <th scope="col">해석</th>
+              <th scope="col">행동</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">검색 클릭 2주 100회 미만</th>
+              <td>검색 수요 부족</td>
+              <td>카테고리 광고로 노출 확보</td>
+            </tr>
+            <tr>
+              <th scope="row">카테고리 전환율 0.8% 미만 3주</th>
+              <td>상품·가격 문제</td>
+              <td>위치 유지, 상세·가격 수정</td>
+            </tr>
+            <tr>
+              <th scope="row">검색 CPC > 손익분기×1.2</th>
+              <td>단가 상승</td>
+              <td>자동·카테고리로 30% 이동</td>
+            </tr>
+            <tr>
+              <th scope="row">카테고리 ROAS > 검색 ROAS 2주</th>
+              <td>카테고리 효율 우위</td>
+              <td>카테고리 예산 20% 증액</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">기준값은 운용 예시입니다. 계정의 평균 CPC와 전환율에 맞춰 숫자를 바꿔 쓰고, 이동은 한 번에 30%를 넘기지 않는 편이 안전합니다.</p>
+      </div>
+
+      <p>위치를 옮겨도 전환율이 오르지 않으면 상품 페이지가 원인입니다. <a href="blog-return-loss-prevention.html">3편 반품 손실</a>의 상세페이지 표기 점검처럼 사진·치수·배송 문구를 먼저 손보십시오. 광고는 사람을 데려오는 일이고, 파는 일은 페이지가 합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">노출 위치 점검 5단계</h2>
+        <p>지금 어디에 얼마를 쓰고 있는지부터 확인합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>캠페인을 위치별로 분리한다</h3>
+          <p>검색·카테고리·자동이 한 캠페인에 섞여 있으면 먼저 나눕니다. 나누지 않으면 성과를 비교할 수 없습니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>위치별 클릭률·전환율·CPC를 표로 만든다</h3>
+          <p>최근 2주 데이터를 세 줄로 정리합니다. 클릭 30회 미만 위치는 판단 보류로 표시합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>손익분기 CPC와 비교한다</h3>
+          <p>54편 공식으로 상품별 손익분기 CPC를 구해 위치별 CPC와 나란히 놓습니다. 넘는 위치가 적자 후보입니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>한 번에 30% 이내로 예산을 옮긴다</h3>
+          <p>효율이 높은 위치로 20~30%만 이동하고 2주간 유지합니다. 한 번에 다 옮기면 비교 기준이 사라집니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>2주 뒤 같은 표로 다시 비교한다</h3>
+          <p>같은 지표를 같은 조건에서 비교합니다. 전환율이 그대로면 위치가 아니라 상품 페이지를 고칩니다.</p>
+          <span class="meta">2주</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b55-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b55-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog55/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog55/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog55/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">노출 위치에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>모든 위치를 한 캠페인에 둡니다.</strong> 평균값만 남아 어느 자리가 남는지 알 수 없습니다. 위치별로 나눠야 조정 지점이 보입니다.</li>
+        <li><strong>카테고리 전환율이 낮다고 바로 끕니다.</strong> 카테고리는 원래 전환율이 낮고 단가도 쌉니다. 클릭당 이익으로 비교해야 하며, 신상품은 노출 자체가 필요합니다.</li>
+        <li><strong>3일 데이터로 위치를 바꿉니다.</strong> 학습과 표본이 부족합니다. 최소 2주, 클릭 100회 이상을 모아 비교하십시오.</li>
+        <li><strong>위치만 바꾸고 페이지는 그대로 둡니다.</strong> 전환율이 낮은 원인이 상세페이지·가격·리뷰이면 위치를 바꿔도 그대로입니다. 페이지를 먼저 점검하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">광고 노출 위치, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 검색 광고와 카테고리 광고 중 어디가 유리한가요?</h3>
+          <p>검색 광고는 구매 의도가 높아 전환율이 3% 안팎으로 높고, 카테고리 광고는 클릭 단가가 싸고 노출량이 많지만 전환율이 1.2% 안팎으로 낮습니다. 검색 수요가 있는 상품은 검색이, 아직 검색량이 없는 신상품은 카테고리가 먼저입니다. 위치별로 캠페인을 나눠 2주씩 비교한 뒤 예산을 옮기십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 자동 광고는 따로 돌려야 하나요?</h3>
+          <p>처음 2~4주는 자동으로 키워드와 노출 지면을 수집하고, 성과가 좋은 키워드를 수동 캠페인으로 옮기는 방식이 일반적입니다. 자동은 단가 상한이 없으면 손익분기 CPC를 넘길 수 있으므로 일일 예산과 입찰가 상한을 함께 설정해야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 노출은 많은데 클릭이 없으면 어떻게 하나요?</h3>
+          <p>대표 이미지와 상품명, 가격이 원인입니다. 노출 위치보다 소재를 먼저 바꾸고, 같은 조건에서 1주일간 클릭률을 비교하십시오. 이미지 교체만으로 클릭률이 두 배가 되는 경우도 있지만, 반대로 상품명이 검색 의도와 맞지 않으면 이미지로는 해결되지 않습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 카테고리 광고의 전환율이 낮으면 손해인가요?</h3>
+          <p>클릭 단가가 싸면 낮은 전환율에서도 남을 수 있습니다. 예를 들어 CPC 180원, 전환율 1.2%면 건당 광고비 15,000원이고, 순마진 6,463원 상품에는 적자입니다. 같은 상품이라도 순마진이 20,000원이면 남습니다. 위치가 아니라 건당 이익으로 판단하십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>노출 위치는 자리가 아니라 사는 사람의 종류입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog55/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog55/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">광고를 더 세밀하게 보려면</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">9</span>
+          <h3><a href="blog-ads-auto-vs-manual.html">쿠팡 광고 자동입찰 vs 수동입찰</a></h3>
+          <p class="small">상품 단계별 선택 기준과 손익분기 CPC 계산, 광고 지표 4개 진단 순서.</p>
+        </article>
+        <article class="card">
+          <span class="num">33</span>
+          <h3><a href="blog-ad-cost-tax.html">쿠팡 광고비 세무 — 증빙과 손익분기 ROAS</a></h3>
+          <p class="small">월 100만 원의 부가세 9만 원, 청구서·카드 대조, 마진율별 손익분기 ROAS 표.</p>
+        </article>
+        <article class="card">
+          <span class="num">10</span>
+          <h3><a href="blog-review-first-30.html">쿠팡 신규 상품 리뷰 첫 30개</a></h3>
+          <p class="small">구매확정·배송·포장을 고쳐 리뷰를 만드는 4주 계획과 정책에 맞는 요청 문구.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">위치별로 나눠야 어디가 남는지 보입니다</h2>
+      <p>판매가·원가·수수료를 넣어 건당 순마진을 구하고, 위치별 CPC와 전환율을 그 옆에 놓아 보십시오. 남는 자리에 예산을 모으면 됩니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog55/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog55/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog55/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (62편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-07. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

@@ -116,6 +116,18 @@ Allow: /blog-lg-shipping-fee.html
 Allow: /blog-cutoff-time.html
 Allow: /blog-out-of-stock.html
 Allow: /blog-multi-sku-inbound.html
+Allow: /blog-perishable-inbound.html
+Allow: /blog-oversize-product.html
+Allow: /blog-inbound-allowed-items.html
+Allow: /blog-ads-bid-price.html
+Allow: /blog-ads-placement.html
+Allow: /blog-ads-budget-allocation.html
+Allow: /blog-ads-no-impressions.html
+Allow: /blog-ads-roas-drop.html
+Allow: /blog-ads-report.html
+Allow: /blog-ads-prohibited.html
+Allow: /blog-price-increase.html
+Allow: /blog-lowest-price-trap.html
 
 # Sitemap
 Sitemap: https://ceo475.github.io/sitemap.xml

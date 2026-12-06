@@ -145,7 +145,7 @@ A. 1:1 세팅 대행은 크몽에서 99,000원 정액으로 상시 판매합니�
 - 대상 키워드: 쿠팡 정산서 보는 법 / 손익분기 ROAS 계산 / 쿠팡 광고 적자
 - 내용: 정산서 다섯 줄 대조, 누수 3곳(부가세 ×1.1·80cm·30일 보관료) 월 39만 3,000원, 손익분기 ROAS 공식과 컷라인 표, 물류비 과다 청구 되찾기, 월 10분 결산 루틴
 
-## 실전 블로그 50편 (2026-12-06 공개)
+## 실전 블로그 62편 (2026-12-07 공개)
 
 허브: https://ceo475.github.io/blog.html — 판매 방식·보관료·반품·키워드에 사입·수수료·입고·광고·리뷰·지재권·세무·AI, 단가 협상·랜딩코스트·시즌 발주와 수수료·세무·물류·재고까지 쉰 편 허브
 
@@ -293,7 +293,7 @@ A. 1:1 세팅 대행은 크몽에서 99,000원 정액으로 상시 판매합니�
 
 - [판매 페이지](https://ceo475.github.io/): 1:1 세팅 대행(99,000원)과 전자책(39,000원), 4대 비용·부가세 계산, 진행 5단계, FAQ
 - [실전 가이드 허브](https://ceo475.github.io/guides.html): 수수료·소싱·상세페이지·정산 ROAS 4편의 읽기 순서와 상황별 시작점
-- [실전 블로그 허브](https://ceo475.github.io/blog.html): 로켓그로스 vs 윙·보관료·반품·키워드에 사입·광고·지재권·AI, 수수료·정산·세무 12편과 인건비·정산 대사·물류 입고·재고 12편을 더한 50편의 읽기 순서
+- [실전 블로그 허브](https://ceo475.github.io/blog.html): 로켓그로스 vs 윙·보관료·반품·키워드에 사입·광고·지재권·AI, 수수료·정산·세무 12편, 인건비·정산 대사·물류 입고·재고 12편, 신선·대형·입고 품목·광고·가격 12편을 더한 62편의 읽기 순서
 - [1편 로켓그로스 vs 윙](https://ceo475.github.io/blog-rocketgrowth-vs-wing.html): 수수료 동일, 물류비·정산·노출 차이
 - [2편 30일 보관료](https://ceo475.github.io/blog-storage-fee-30days.html): CBM×일수 계산, 발주·회전율 공식
 - [3편 반품·파손](https://ceo475.github.io/blog-return-loss-prevention.html): 반품 1건 3,500원, 포장·표기 실무
@@ -344,6 +344,18 @@ A. 1:1 세팅 대행은 크몽에서 99,000원 정액으로 상시 판매합니�
 - [48편 로켓그로스 출고 마감](https://ceo475.github.io/blog-cutoff-time.html): 도착·재고 반영·집하 세 마감
 - [49편 쿠팡 품절 대응](https://ceo475.github.io/blog-out-of-stock.html): 품절 14일 손실 90만 원, 재입고 후 7일
 - [50편 다품종 소량 입고](https://ceo475.github.io/blog-multi-sku-inbound.html): 30SKU·300개, 박스 30개·라벨 60장
+- [51편 신선·유통기한 입고](https://ceo475.github.io/blog-perishable-inbound.html): 잔여 소비기한 60%·27%, 반송·폐기 비용, 발주 상한 역산
+- [52편 대형·중량 상품](https://ceo475.github.io/blog-oversize-product.html): 사이즈 구간별 순마진 7,369원~2,474원, 부피중량 12kg, 인상액 3,058원
+- [53편 입고 가능·불가 품목](https://ceo475.github.io/blog-inbound-allowed-items.html): 3분류, 조건부 품목 인증 서류, 반송·폐기 비용, 윙 대체 경로
+- [54편 광고 입찰가](https://ceo475.github.io/blog-ads-bid-price.html): 손익분기 CPC 194원, 전환율별 표, 100클릭 손익, 3일 조정
+- [55편 광고 노출 위치](https://ceo475.github.io/blog-ads-placement.html): 검색·카테고리·자동 비교, 100만 원 배분 3안, 이동 판단
+- [56편 광고 예산 배분](https://ceo475.github.io/blog-ads-budget-allocation.html): 효자 60·신상품 30·테스트 10, 블렌디드 ROAS 235%, 증액·감액 규칙
+- [57편 광고 소진 점검](https://ceo475.github.io/blog-ads-no-impressions.html): 노출·클릭·과금 단계, 일곱 가지 원인, 입찰가별 노출 변화
+- [58편 광고 ROAS 하락](https://ceo475.github.io/blog-ads-roas-drop.html): 전환율 × 객단가 ÷ CPC 분해, 증상 조합 진단, 3·7·14일 창
+- [59편 광고 리포트](https://ceo475.github.io/blog-ads-report.html): 지표 6개 정의, 세 상품 판정, 주간 10분 점검표
+- [60편 광고 금지 키워드](https://ceo475.github.io/blog-ads-prohibited.html): 반려 6유형과 대체 문구, 반려 3일 손실, 재심 점검 4곳
+- [61편 판매가 인상](https://ceo475.github.io/blog-price-increase.html): 원가 600원 → 681원, 허용 판매량 12%, 올릴 다섯 신호
+- [62편 최저가 경쟁](https://ceo475.github.io/blog-lowest-price-trap.html): 단위당 가격 21.8원 vs 15.9원, 2,000원 인하 시 37.5% 필요
 - [1편 수수료·입출고비·배송비](https://ceo475.github.io/guide-rocketgrowth-fees.html): 4~10.9% 요율, 6단계 사이즈표, 80cm 공식
 - [2편 소싱 5단계](https://ceo475.github.io/guide-sourcing-checklist.html): 원가율 50%·순마진 22%·건당 4,000원 판정
 - [3편 상세페이지 7단](https://ceo475.github.io/guide-detail-page-ctr.html): 3초 훅, 리뷰 역설계, 금지어 치환

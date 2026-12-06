@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대형·중량 상품 로켓그로스 — 사이즈별 판정</title>
+<meta name="description" content="포장 후 세 변 합 80cm·2kg를 넘으면 물류비 구간이 바뀝니다. 20,000원 상품을 극소형 2,255원에서 특대 7,150원까지 계산해 순마진이 7,369원에서 2,474원으로 줄어드는 표, 부피중량 12kg 계산, 판가 인상 필요액 3,100원을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-oversize-product.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="대형·중량 상품 로켓그로스 — 사이즈별 판정">
+<meta property="og:description" content="같은 상품도 포장 크기에 따라 물류비가 세 배가 됩니다. 사이즈 구간별 순마진과 부피중량·인상액 계산.">
+<meta property="og:url" content="https://ceo475.github.io/blog-oversize-product.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대형·중량 상품 로켓그로스 — 사이즈별 판정">
+<meta name="twitter:description" content="같은 상품도 포장 크기에 따라 물류비가 세 배가 됩니다. 사이즈 구간별 순마진과 부피중량·인상액 계산.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-oversize-product.html#post",
+      "headline": "대형·중량 상품 로켓그로스 — 사이즈별 판정",
+      "description": "포장 후 세 변 합 80cm·2kg를 넘으면 물류비 구간이 바뀝니다. 20,000원 상품을 극소형 2,255원에서 특대 7,150원까지 계산해 순마진이 7,369원에서 2,474원으로 줄어드는 표, 부피중량 12kg 계산, 판가 인상 필요액 3,100원을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "articleSection": "물류/입고/보관",
+      "keywords": [
+        "대형 상품 물류",
+        "로켓그로스 사이즈",
+        "쿠팡 부피중량",
+        "중량 상품 배송비",
+        "로켓그로스 물류비 구간",
+        "80cm 초과"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-oversize-product.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "대형·중량 상품"
+        },
+        {
+          "@type": "Thing",
+          "name": "사이즈 구간"
+        },
+        {
+          "@type": "Thing",
+          "name": "부피중량"
+        },
+        {
+          "@type": "Thing",
+          "name": "판가 인상 계산"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-oversize-product.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "대형 상품",
+          "item": "https://ceo475.github.io/blog-oversize-product.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-oversize-product.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "세 변 합 80cm는 어떻게 재나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "포장을 마친 상태의 가로·세로·높이를 더한 값입니다. 상품 자체가 아니라 박스와 완충재, 라벨을 포함한 크기로 재야 하며, 접히거나 눌린 부분이 있으면 펴서 잽니다. 80cm를 조금 넘으면 구간이 올라가므로 여유를 1~2cm 남기지 말고 실측값으로 판단하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부피중량과 실중량 중 무엇으로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "둘 중 큰 값을 기준으로 합니다. 부피중량은 가로 × 세로 × 높이 ÷ 6,000으로 계산하고, 60 × 40 × 30cm 박스는 12kg입니다. 실중량이 4kg이어도 12kg으로 계산되므로, 가볍고 큰 상품은 박스 크기를 줄이는 것이 물류비를 낮추는 가장 빠른 방법입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "물류비가 오르면 판가를 얼마나 올려야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "물류비 차액을 0.8812로 나눈 만큼 올립니다. 판매수수료 10.8%에 부가세를 반영한 11.88%를 빼면 판가의 88.12%가 남기 때문입니다. 극소형에서 대형으로 바뀌어 2,695원이 오르면 3,058원을 올려 23,100원으로 맞춰야 같은 순마진이 유지됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "대형 상품은 로켓그로스가 불리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "물류비 구간이 높아 마진율이 낮아지는 것은 사실이지만, 노출과 배송 경쟁력이 필요한 상품이면 여전히 선택할 수 있습니다. 다만 마진율 15% 아래로 내려가면 광고비와 반품을 넣는 순간 적자가 되므로, 윙(판매자배송) 계약 단가와 비교해 유리한 쪽을 고르십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b52-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>대형 상품</span>
+      </nav>
+      <p class="hero-badge">블로그 52편 · 대형·중량</p>
+      <h1 id="b52-title">대형·중량 상품 로켓그로스<span class="accent">사이즈 구간이 마진을 가릅니다</span></h1>
+      <p class="lead">대형 상품은 판매가보다 포장 치수가 먼저 마진을 결정합니다. 세 변 합과 중량을 모르면 물류비가 얼마인지도 모릅니다.</p>
+
+      <div class="answer-block">
+        <p><strong>로켓그로스 물류비는 포장 후 세 변 합과 중량으로 구간이 정해지니 실측하십시오.</strong><br>
+        20,000원 상품은 극소형에서 특대로 가면 순마진이 3분의 1로 줄어듭니다.<br>
+        구간이 오르면 물류비 차액을 0.8812로 나눈 만큼 판가를 올려야 합니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog52/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog52/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-07 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 물류비는 치수 구간으로 정해집니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Size brackets</p>
+        <h2 id="s1-title">물류비는 치수 구간으로 정해집니다</h2>
+        <p>상품의 실제 크기가 아니라 포장 후 크기입니다. 박스와 완충재를 넣은 뒤 재야 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        로켓그로스 물류비는 포장 후 세 변의 합과 중량으로 구간을 나눠 적용합니다. 극소형은 세 변 합 80cm·2kg 이하를 기준으로 하고, 이를 넘으면 소형·중형·대형·특대 순으로 단가가 올라갑니다. 20,000원 상품에 판매수수료 10.8%와 부가세를 반영한 2,376원, 원가 8,000원을 적용하고 물류비를 구간별로 넣으면 순마진은 극소형 7,369원, 소형 6,764원, 중형 6,104원, 대형 4,674원, 특대 2,474원이 됩니다. 같은 상품이라도 포장을 어떻게 하느냐에 따라 마진이 3분의 1까지 줄어들 수 있으므로, 발주 전에 포장 치수와 중량을 실측해야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 포장 치수 구간별 순마진 — 판가 20,000원·원가 8,000원·수수료 11.88%</caption>
+          <thead>
+            <tr>
+              <th scope="col">구간</th>
+              <th scope="col">물류비(부가세 포함)</th>
+              <th scope="col">건당 순마진</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">극소형(세 변 합 80cm·2kg 이하)</th>
+              <td>2,255원</td>
+              <td>7,369원 (36.8%)</td>
+            </tr>
+            <tr>
+              <th scope="row">소형</th>
+              <td>2,860원</td>
+              <td>6,764원 (33.8%)</td>
+            </tr>
+            <tr>
+              <th scope="row">중형</th>
+              <td>3,520원</td>
+              <td>6,104원 (30.5%)</td>
+            </tr>
+            <tr>
+              <th scope="row">대형</th>
+              <td>4,950원</td>
+              <td>4,674원 (23.4%)</td>
+            </tr>
+            <tr>
+              <th scope="row">특대</th>
+              <td>7,150원</td>
+              <td>2,474원 (12.4%)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">물류비 단가와 구간 경계는 2026년 11월 공개 요율을 계산 예시로 옮긴 값입니다. 실제 적용 단가는 상품 유형·계약·프로모션에 따라 달라지므로 발주 전 Wing 요금 안내로 확인해야 합니다.</p>
+      </div>
+
+      <p>표에서 눈여겨볼 것은 특대입니다. 판가의 35.8%가 물류비로 나가고, 여기에 광고비와 반품이 붙으면 남는 것이 거의 없습니다. 대형·중량 상품을 로켓그로스로 보낼지 판단하는 기준은 세 변 합 80cm와 2kg, 그리고 이 표의 마진율입니다.</p>
+
+      <p>같은 상품을 <a href="blog-lg-shipping-fee.html">47편 배송비 구조</a>처럼 윙(판매자배송)으로 보내면 택배사 계약 단가를 씁니다. 3,000~3,500원대 계약이면 중형 구간보다 유리할 수 있으므로, 두 방식을 같은 표에 놓고 비교해야 합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 부피중량이 실중량보다 클 때가 문제입니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Volumetric weight</p>
+        <h2 id="s2-title">부피중량이 실중량보다 클 때가 문제입니다</h2>
+        <p>가벼워도 부피가 크면 무거운 상품으로 계산됩니다. 택배·물류 모두 같은 원리입니다.</p>
+      </div>
+
+      <div class="aeo">
+        부피중량은 가로 × 세로 × 높이를 6,000으로 나눠 계산합니다. 60 × 40 × 30cm 박스는 72,000을 6,000으로 나눈 12kg이 부피중량이고, 실제 무게가 4kg이어도 청구 기준은 12kg이 됩니다. 이 상품은 세 변 합이 130cm로 극소형 기준 80cm를 크게 넘고, 중량 기준 2kg도 넘습니다. 부피를 줄이는 가장 빠른 방법은 완충재를 줄이는 것이 아니라 박스 자체를 줄이는 것이며, 60 × 40 × 20cm로 높이만 10cm 줄여도 부피중량은 8kg이 됩니다. 포장 설계 단계에서 부피중량을 계산하면 구간을 한 단계 낮출 수 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 박스 치수별 부피중량과 세 변 합</caption>
+          <thead>
+            <tr>
+              <th scope="col">박스(cm)</th>
+              <th scope="col">부피중량(÷6,000)</th>
+              <th scope="col">세 변 합</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">60 × 40 × 30</th>
+              <td>12.0kg</td>
+              <td>130cm</td>
+            </tr>
+            <tr>
+              <th scope="row">60 × 40 × 20</th>
+              <td>8.0kg</td>
+              <td>120cm</td>
+            </tr>
+            <tr>
+              <th scope="row">50 × 35 × 25</th>
+              <td>7.3kg</td>
+              <td>110cm</td>
+            </tr>
+            <tr>
+              <th scope="row">40 × 30 × 20</th>
+              <td>4.0kg</td>
+              <td>90cm</td>
+            </tr>
+            <tr>
+              <th scope="row">35 × 25 × 20</th>
+              <td>2.9kg</td>
+              <td>80cm</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">부피중량 나눗값 6,000은 일반 택배 기준 예시입니다. 항공·해상 운송과 일부 물류 계약은 5,000이나 다른 계수를 쓰므로, 수입 운송이면 운송사 기준을 따로 확인하십시오.</p>
+      </div>
+
+      <p>부피를 줄이면 완충이 부족해져 파손률이 오릅니다. 그래서 순서는 이렇습니다. ① 내용물을 눕혀 담을 수 있는지 본다 ② 박스 여유를 2~3cm로 줄인다 ③ 남는 공간만 완충재로 채운다. 완충재를 먼저 넣고 박스를 고르면 부피가 늘어 구간이 올라갑니다.</p>
+
+      <p>파손 위험이 큰 상품은 <a href="blog-inbound-packaging.html">43편 입고 포장</a>의 완충 기준을 함께 보십시오. 1박스 1SKU와 20~30개 상한을 지키면 검수 반려도 줄어듭니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 구간이 올랐다면 판가에 얼마를 얹어야 하나 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Price adjustment</p>
+        <h2 id="s3-title">구간이 올랐다면 판가에 얼마를 얹어야 하나</h2>
+        <p>물류비 차액을 그대로 올리면 남는 금액이 줄어듭니다. 수수료가 함께 오르기 때문입니다.</p>
+      </div>
+
+      <div class="aeo">
+        물류비가 오르면 판가 인상액은 차액을 수수료를 뺀 비율로 나눠 계산합니다. 판매수수료 10.8%에 부가세를 반영한 11.88%를 빼면 판가의 88.12%가 원가·물류비·마진으로 남습니다. 대형 구간으로 바뀌어 물류비가 2,255원에서 4,950원으로 2,695원 오르면, 2,695 ÷ 0.8812로 3,058원을 올려야 같은 순마진이 유지됩니다. 20,000원 상품은 23,100원이 되어야 하고, 23,000원으로 맞추면 88원이 매 건 줄어듭니다. 인상 후에는 아이템위너 가격 경쟁이 다시 시작되므로, 가격 대신 구성이나 묶음으로 흡수할 수 있는지 먼저 검토하십시오.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 물류비 구간 상승 시 필요한 판가 인상액</caption>
+          <thead>
+            <tr>
+              <th scope="col">변화</th>
+              <th scope="col">물류비 차액</th>
+              <th scope="col">필요 인상액(÷0.8812)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">극소형 → 소형</th>
+              <td>605원</td>
+              <td>687원</td>
+            </tr>
+            <tr>
+              <th scope="row">소형 → 중형</th>
+              <td>660원</td>
+              <td>749원</td>
+            </tr>
+            <tr>
+              <th scope="row">중형 → 대형</th>
+              <td>1,430원</td>
+              <td>1,623원</td>
+            </tr>
+            <tr>
+              <th scope="row">극소형 → 대형</th>
+              <td>2,695원</td>
+              <td>3,058원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">계산은 판매수수료 10.8%·부가세 10%를 반영한 11.88% 기준입니다. 카테고리 수수료율이 다르면 나눗값이 달라지므로, 실제 요율을 넣어 다시 계산하십시오.</p>
+      </div>
+
+      <p>인상이 어려운 상품은 구성으로 흡수합니다. 낱개 2개를 묶어 38,000원에 팔면 건당 물류비가 절반이 되고, 소비자는 단가가 낮아 보입니다. 다만 묶음 판매는 반품 시 회수비와 재입고비가 함께 늘어나므로, <a href="blog-return-loss-prevention.html">3편 반품 손실</a>의 계산을 같이 넣어야 합니다.</p>
+
+      <p>가격을 올릴 때는 <a href="blog-fee-increase-response.html">36편 수수료 인상 대응</a>의 회수 카드처럼 인상 폭과 시점을 나눠 적용하십시오. 한 번에 3,000원을 올리는 것보다 구성 변경과 함께 두 단계로 나누는 편이 판매량 충격이 작습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 대형 상품은 반품에서 한 번 더 잃습니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Risk</p>
+        <h2 id="s4-title">대형 상품은 반품에서 한 번 더 잃습니다</h2>
+        <p>물류비가 큰 상품은 반품 회수비와 재판매 손실도 큽니다. 반품률 1%p의 무게가 다릅니다.</p>
+      </div>
+
+      <div class="aeo">
+        대형 상품의 반품 비용은 회수 운임, 재입고비, 검수·재포장비, 재판매 불가 손실 네 가지로 구성됩니다. 회수 운임은 일반적으로 판매 물류비보다 크고, 파손이면 상품 원가까지 손실입니다. 판가 20,000원·순마진 4,674원 상품의 반품률이 5%에서 7%로 오르면 100건 기준 반품이 2건 늘어나고, 건당 손실 6,000원이면 12,000원이 사라집니다. 이는 순마진 2.6건분에 해당합니다. 대형 상품은 반품률을 1%p 낮추는 일이 판가를 500원 올리는 일보다 남는 금액이 클 수 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 4. 대형 상품 반품 1건의 손실 구성 (예시 가정)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">금액</th>
+              <th scope="col">비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">회수 운임</th>
+              <td>4,000~6,000원</td>
+              <td>크기·중량에 따라 상승</td>
+            </tr>
+            <tr>
+              <th scope="row">재입고·검수</th>
+              <td>800~1,500원</td>
+              <td>재포장 포함</td>
+            </tr>
+            <tr>
+              <th scope="row">재판매 불가</th>
+              <td>원가 전액</td>
+              <td>파손·구성품 누락 시</td>
+            </tr>
+            <tr>
+              <th scope="row">재고 보관</th>
+              <td>보관료 일할</td>
+              <td>재판매 대기 기간</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">금액은 계산 구조를 보여 주기 위한 예시입니다. 실제 반품 회수비는 계약과 상품 크기에 따라 다르고, 월 무료 처리 한도를 넘으면 건별로 부과됩니다.</p>
+      </div>
+
+      <p>반품을 줄이는 방법은 상세페이지의 치수·중량 표기입니다. 실측값과 배송 예정 박스 크기를 함께 적으면 '생각보다 크다'는 반품이 줄어듭니다. 조립이 필요한 상품은 조립 후 크기도 적어야 합니다.</p>
+
+      <p>또 하나는 출고 전 검수입니다. 대형 상품은 한 번 반품되면 왕복 운임이 순마진을 넘는 경우가 많으므로, <a href="blog-inbound-packaging.html">43편 포장</a>의 라벨·완충 점검을 출고 단계에서 한 번 더 하는 편이 쌉니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">대형·중량 상품 판정 5단계</h2>
+        <p>발주 전에 포장 후 치수와 부피중량을 재고, 구간별 마진을 비교합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>포장 후 세 변 합과 중량을 실측한다</h3>
+          <p>박스에 완충재와 라벨까지 붙인 상태로 가로·세로·높이와 무게를 잽니다. 상품 크기로 재면 구간을 잘못 잡습니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>부피중량을 계산한다</h3>
+          <p>가로 × 세로 × 높이 ÷ 6,000으로 부피중량을 구하고 실중량과 비교해 큰 값을 씁니다. 60×40×30이면 12kg입니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>구간별 순마진을 표로 만든다</h3>
+          <p>판가·원가·수수료 11.88%를 고정하고 물류비만 바꿔 다섯 줄을 계산합니다. 마진율 15% 아래 구간은 판정 대상입니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>필요 인상액을 계산해 본다</h3>
+          <p>물류비 차액을 0.8812로 나눠 인상액을 구합니다. 인상이 어려우면 묶음·구성 변경으로 흡수할 수 있는지 봅니다.</p>
+          <span class="meta">15분</span>
+        </li>
+        <li>
+          <h3>포장을 한 단계 줄일 수 있는지 확인한다</h3>
+          <p>박스 높이를 10cm 줄이면 부피중량이 4kg 줄어드는 경우가 많습니다. 완충 기준을 지키면서 줄일 수 있는지 검토합니다.</p>
+          <span class="meta">1일</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b52-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b52-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog52/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog52/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog52/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">대형 상품에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>상품 크기로 물류비를 계산합니다.</strong> 기준은 포장 후 치수입니다. 박스와 완충재를 넣으면 세 변 합이 10~20cm 늘어 구간이 바뀌는 경우가 흔합니다.</li>
+        <li><strong>부피중량을 무시합니다.</strong> 가벼워도 부피가 크면 무거운 상품으로 계산됩니다. 60×40×30 박스는 실중량 4kg이어도 12kg 기준입니다.</li>
+        <li><strong>물류비 차액만큼만 올립니다.</strong> 판가를 올리면 수수료도 함께 오릅니다. 차액을 0.8812로 나눠야 같은 순마진이 유지됩니다.</li>
+        <li><strong>반품 비용을 계산에서 뺍니다.</strong> 대형 상품은 반품 1건에 회수 운임과 재판매 손실이 붙어 순마진 몇 건분이 사라집니다. 반품률을 마진표에 넣어야 합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">대형·중량 상품, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 세 변 합 80cm는 어떻게 재나요?</h3>
+          <p>포장을 마친 상태의 가로·세로·높이를 더한 값입니다. 상품 자체가 아니라 박스와 완충재, 라벨을 포함한 크기로 재야 하며, 접히거나 눌린 부분이 있으면 펴서 잽니다. 80cm를 조금 넘으면 구간이 올라가므로 여유를 1~2cm 남기지 말고 실측값으로 판단하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 부피중량과 실중량 중 무엇으로 계산하나요?</h3>
+          <p>둘 중 큰 값을 기준으로 합니다. 부피중량은 가로 × 세로 × 높이 ÷ 6,000으로 계산하고, 60 × 40 × 30cm 박스는 12kg입니다. 실중량이 4kg이어도 12kg으로 계산되므로, 가볍고 큰 상품은 박스 크기를 줄이는 것이 물류비를 낮추는 가장 빠른 방법입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 물류비가 오르면 판가를 얼마나 올려야 하나요?</h3>
+          <p>물류비 차액을 0.8812로 나눈 만큼 올립니다. 판매수수료 10.8%에 부가세를 반영한 11.88%를 빼면 판가의 88.12%가 남기 때문입니다. 극소형에서 대형으로 바뀌어 2,695원이 오르면 3,058원을 올려 23,100원으로 맞춰야 같은 순마진이 유지됩니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 대형 상품은 로켓그로스가 불리한가요?</h3>
+          <p>물류비 구간이 높아 마진율이 낮아지는 것은 사실이지만, 노출과 배송 경쟁력이 필요한 상품이면 여전히 선택할 수 있습니다. 다만 마진율 15% 아래로 내려가면 광고비와 반품을 넣는 순간 적자가 되므로, 윙(판매자배송) 계약 단가와 비교해 유리한 쪽을 고르십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>대형 상품의 마진은 판매가가 아니라 박스 치수에서 결정됩니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog52/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog52/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">포장과 배송비를 더 보려면</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">43</span>
+          <h3><a href="blog-inbound-packaging.html">로켓그로스 입고 포장 — 수량·완충·라벨 기준</a></h3>
+          <p class="small">1박스 1SKU, 20~30개·10kg 상한, 완충·테이프·라벨 6항목과 점검 3가지.</p>
+        </article>
+        <article class="card">
+          <span class="num">47</span>
+          <h3><a href="blog-lg-shipping-fee.html">로켓그로스 배송비 청구 구조 — 누가 얼마를 내나</a></h3>
+          <p class="small">배송 실행과 비용 부담의 분리, 사이즈 구간, 무료배송·반품 배송비 계산.</p>
+        </article>
+        <article class="card">
+          <span class="num">45</span>
+          <h3><a href="blog-stock-count.html">로켓그로스 재고 실사 — 오차 줄이는 월간 루틴</a></h3>
+          <p class="small">오차 3%의 비용 16만 원, ABC 주기표, 오차 5원인과 30분 실사표.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">포장 후 치수로 다시 계산해 보십시오</h2>
+      <p>판매가·원가·수수료율과 사이즈 구간을 넣으면 물류비를 반영한 순마진이 나옵니다. 구간을 한 단계 낮출 수 있는지, 판가를 얼마 올려야 하는지 같은 화면에서 확인하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog52/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog52/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog52/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (62편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-07. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>
