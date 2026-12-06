@@ -11,6 +11,53 @@
 <link rel="canonical" href="https://ceo475.github.io/calc.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+/* 2026-12-06 전환 동선 개선 — 결과 직후 카드·복사 후 후속 링크·모바일 바 */
+.calc-next {
+  margin: 14px 0 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 180, 90, .55);
+  background: linear-gradient(160deg, #16233a 0%, #0d1420 100%);
+  color: #dbe4ee;
+}
+.calc-next .cn-label {
+  margin: 0 0 6px;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--gold-400);
+}
+.calc-next p {
+  margin: 0 0 12px;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: #c3d0e0;
+}
+.calc-next p b { color: #fff; }
+.calc-next .btn { width: 100%; }
+.copy-next {
+  display: block;
+  margin: 10px 0 0;
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--orange-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mobile-bar.mb-calc { gap: 8px; }
+.mobile-bar.mb-calc .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: .82rem;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+@media (max-width: 360px) {
+  .mobile-bar.mb-calc .btn { font-size: .75rem; }
+}
+</style>
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -157,10 +204,10 @@
       </ul>
 
       <div class="hero-cta">
-        <a class="btn btn-gold btn-lg" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p">🎁 무료 10쪽 맛보기 PDF (0원)</a>
-        <a class="btn btn-outline btn-lg" href="#calc">🧮 바로 계산해 보기</a>
+        <a class="btn btn-gold btn-lg" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p-hero">🎁 무료 10쪽 PDF 받기</a>
+        <a class="btn btn-outline btn-lg" href="#calc" data-goatcounter-click="calc/jump-to-form">🧮 바로 계산해 보기</a>
       </div>
-      <p class="hero-note">결제·회원가입 없이 PDF로 바로 받습니다. 계산 결과는 서버로 보내지 않습니다.</p>
+      <p class="hero-note">결제·회원가입 없이 PDF로 바로 받습니다. 계산기가 못 잡는 <strong>보관료·반품 회수비·월 이용료</strong>까지 10쪽으로 정리했습니다.</p>
     </div>
   </section>
 
@@ -252,6 +299,12 @@
             <small id="verdictSmall"></small>
           </div>
 
+          <div class="calc-next">
+            <p class="cn-label">이 결과에 빠진 3곳</p>
+            <p>방금 계산은 <b>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원</b>을 빼고 낸 값입니다. 이 3곳에서 새는 돈을 막는 자가점검표와 80cm 경계 방어 5단계를 <b>10쪽</b>으로 정리했습니다.</p>
+            <a class="btn btn-gold" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p-result">🎁 무료 10쪽 점검표 바로 받기</a>
+          </div>
+
           <div class="calc">
             <dl>
               <div class="row"><dt>판매가</dt><dd id="rPrice">15,000원</dd></div>
@@ -295,6 +348,7 @@
             <button type="button" class="btn btn-primary btn-sm" id="copyBtn">📋 계산 결과 복사하기</button>
             <span class="copy-msg" id="copyMsg" role="status" aria-live="polite"></span>
           </div>
+          <a class="copy-next" id="copyNext" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p-copy" hidden>결과를 붙여 넣었으면, 이 계산에 빠진 정산서 누수 3곳도 확인하세요 → 무료 10쪽 PDF</a>
         </div>
       </div>
 
@@ -302,7 +356,7 @@
       <aside class="convert-box" aria-labelledby="calc-sample-title">
         <div>
           <p class="cb-eyebrow">무료 · 10쪽</p>
-          <h2 id="calc-sample-title">계산은 맞았는데 정산서에서 또 새는 3곳</h2>
+          <h2 id="calc-sample-title">방금 계산에 빠진 3곳 — 정산서에서 또 새는 돈</h2>
           <p>이 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 순서대로 점검하는 자가점검표와, 수수료·물류 계산 공식 38개를 10쪽으로 정리했습니다.</p>
           <ul>
             <li>정산서 누수 3곳 자가점검표 — 어느 줄을 먼저 볼지</li>
@@ -312,7 +366,7 @@
           <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다. 개인정보를 받지 않습니다.</p>
         </div>
         <div class="cb-actions">
-          <a class="btn btn-gold btn-lg" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-gold btn-lg" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p">🎁 무료 10쪽 점검표 받기 (0원)</a>
           <a class="btn btn-outline btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="calc/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
           <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="calc/kmong" rel="noopener">1:1 세팅 대행 99,000원</a>
         </div>
@@ -494,14 +548,14 @@
 
         <article class="card">
           <span class="num">3</span>
-          <h3>무료 맛보기 PDF 10쪽</h3>
+          <h3>무료 점검표 PDF 10쪽</h3>
           <p class="price-line">0원<small>결제·회원가입 없이 바로 다운로드</small></p>
           <ul>
             <li>수수료·마진 계산 5단계</li>
             <li>80cm 방어 체크리스트</li>
             <li>복붙 프롬프트 3종</li>
           </ul>
-          <a class="btn btn-gold" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" data-goatcounter-click="calc/free-sample-10p" download>무료 PDF 받기</a>
+          <a class="btn btn-gold" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" data-goatcounter-click="calc/free-sample-10p-next" download>무료 PDF 받기</a>
         </article>
       </div>
       <p class="table-note" style="margin-top:16px">수익을 보장하지 않습니다. 계산 구조·문장·세팅을 제공하고, 결과는 상품과 시장과 실행에 따라 달라집니다.</p>
@@ -547,7 +601,7 @@
       <h2 id="final-title">이번 달 광고, 손익분기 위에서 돌고 있습니까</h2>
       <p>숫자를 한 번 넣어 보면 광고를 끄거나 줄일지, 포장을 줄일지가 바로 정해집니다.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold btn-lg" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" data-goatcounter-click="calc/free-sample-10p" download>🎁 무료 맛보기 PDF (10쪽) 받기</a>
+        <a class="btn btn-gold btn-lg" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" data-goatcounter-click="calc/free-sample-10p-final" download>🎁 무료 10쪽 점검표 받기</a>
         <a class="btn btn-primary btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="calc/kmong" rel="noopener">1:1 세팅 99,000원</a>
         <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="calc/r4kou" rel="noopener">3종 풀패키지 69,000원</a>
       </div>
@@ -584,7 +638,7 @@
       <div>
         <h2>상품</h2>
         <ul>
-          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p-footer">🎁 무료 10쪽 점검표 PDF</a></li>
           <li><a href="calc.html" data-goatcounter-click="calc/entry">🧮 무료 마진·ROAS 계산기</a></li>
           <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 실전 가이드 4편 — 수수료·소싱·상세페이지·정산</a></li>
           <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 실전 블로그 4편 — 로켓그로스 vs 윙·보관료·반품·SEO</a></li>
@@ -611,9 +665,9 @@
   </div>
 </footer>
 
-<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
-  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
-  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="calc/kmong" rel="noopener">신청하기</a>
+<div class="mobile-bar mb-calc" role="complementary" aria-label="모바일 무료 PDF·상담 바">
+  <a class="btn btn-gold btn-sm" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p-bar">🎁 무료 10쪽 PDF</a>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="calc/kmong" rel="noopener">1:1 세팅 99,000원</a>
 </div>
 
 <script>
@@ -846,6 +900,7 @@
     var text = buildShareText(state || compute());
     copyText(text, function () {
       copyMsg.textContent = "복사됐습니다. 오픈채팅방에 붙여 넣으세요.";
+      el("copyNext").hidden = false;
       if (window.goatcounter && window.goatcounter.count) {
         window.goatcounter.count({ path: "calc/copy-result", title: "계산 결과 복사", event: true });
       }
