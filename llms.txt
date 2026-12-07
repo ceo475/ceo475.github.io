@@ -145,7 +145,7 @@ A. 1:1 세팅 대행은 크몽에서 99,000원 정액으로 상시 판매합니�
 - 대상 키워드: 쿠팡 정산서 보는 법 / 손익분기 ROAS 계산 / 쿠팡 광고 적자
 - 내용: 정산서 다섯 줄 대조, 누수 3곳(부가세 ×1.1·80cm·30일 보관료) 월 39만 3,000원, 손익분기 ROAS 공식과 컷라인 표, 물류비 과다 청구 되찾기, 월 10분 결산 루틴
 
-## 실전 블로그 62편 (2026-12-07 공개)
+## 실전 블로그 74편 (2026-12-08 공개)
 
 허브: https://ceo475.github.io/blog.html — 판매 방식·보관료·반품·키워드에 사입·수수료·입고·광고·리뷰·지재권·세무·AI, 단가 협상·랜딩코스트·시즌 발주와 수수료·세무·물류·재고까지 쉰 편 허브
 
@@ -289,11 +289,59 @@ A. 1:1 세팅 대행은 크몽에서 99,000원 정액으로 상시 판매합니�
 38) 반품 배송비는 누가 내나 — 사유별 부담 — https://ceo475.github.io/blog-return-shipping-cost.html
 - 내용: 사유별 부담 주체, 회수비 월 20건 무료, 반품률 5% 월 8만 7,500원, 사유 코드 집계
 
+63) 쿠팡 기획전·특가 참여 — 신청 조건과 준비물 — https://ceo475.github.io/blog-promotion-event.html
+- 대상 키워드: 쿠팡 기획전 / 쿠팡 무료노출 프로모션 / 쿠팡 판매자 특가
+- 내용: 판매자 특가·특별 기획전 구좌 차이, 반려·조기종료 7사유, 제안가 9,800원→8,800원 시 마진 1,881원→1,000원, 운영 30일·검수 1~7일, 준비물 5가지
+
+64) 쿠팡 매출 급감 원인 7가지 — 진단 순서 — https://ceo475.github.io/blog-sales-drop.html
+- 대상 키워드: 쿠팡 매출 급감 / 쿠팡 노출 하락 / 쿠팡 전환율 하락
+- 내용: 매출=노출×클릭률×전환율×객단가 분해(30만→18만 원, 0.8×0.9×0.85=0.612), 원인 7가지 표, 3·7·14일 판단 창, 회복 순서
+
+65) 쿠팡 재구매율 — 주기 상품 설계 — https://ceo475.github.io/blog-repeat-purchase.html
+- 대상 키워드: 쿠팡 재구매 / 주기 상품 / 쿠팡 고객 획득비
+- 내용: 획득비 5,000원과 1회 1,881원·3회 5,643원 회수 계산, 30·60·90일 소모 주기표, 접점 4곳, 재구매를 끊는 네 가지
+
+66) 장바구니 이탈 — 배송비와 옵션에서 갈린다 — https://ceo475.github.io/blog-cart-abandon.html
+- 대상 키워드: 쿠팡 장바구니 / 쿠팡 배송비 표기 / 쿠팡 옵션 설정
+- 내용: 이탈 지점 4단계 원인표, 배송비·도착일 문구 수정 예, 옵션 14개→6개 정리, 점검 5단계
+
+67) 쿠팡 상품평 이미지·영상 유도 — 부탁 문구와 타이밍 — https://ceo475.github.io/blog-review-photo.html
+- 대상 키워드: 쿠팡 상품평 이미지 / 쿠팡 리뷰 이벤트 / 쿠팡 포토리뷰
+- 내용: 리뷰 이벤트 조건(사진 1장 또는 영상 1건+50자, 별점 무관), 1건당 2,200원, 권장·비권장 문구표, 시점별 요청
+
+68) 쿠팡 부정 리뷰 대응 — 삭제 요청과 공개 답변 — https://ceo475.github.io/blog-negative-review.html
+- 대상 키워드: 쿠팡 악성 리뷰 / 쿠팡 리뷰 삭제 / 쿠팡 상품평 신고
+- 내용: 삭제 요청 대상 구분표, 증빙·접수 5단계, 답변 3문장 예시, 사유별 수정 표
+
+69) 쿠팡 리뷰 요청 문구 — 과하지 않게 쓰는 법 — https://ceo475.github.io/blog-review-request.html
+- 대상 키워드: 쿠팡 리뷰 요청 / 쿠팡 포장 카드
+- 내용: 안전한 범위와 금지 표현, 상황별 문구표, 요청 시점·횟수표(2회 원칙), 사용 안내로 불만 줄이기
+
+70) 쿠팡 상세페이지 이미지 규격 — 사이즈·용량·순서 — https://ceo475.github.io/blog-detail-image-spec.html
+- 대상 키워드: 쿠팡 상세페이지 이미지 / 쿠팡 대표 이미지 사이즈
+- 내용: 대표 1000×1000px·최소 500px·10MB·추가 9장, 상세 가로 780px(통용 기준), 7단 순서표, 용량 줄이는 순서
+
+71) 쿠팡 썸네일 클릭률 — 3초 안에 고르게 하는 법 — https://ceo475.github.io/blog-thumbnail-ctr.html
+- 대상 키워드: 쿠팡 썸네일 / 쿠팡 클릭률
+- 내용: 통과·탈락 기준표, 금지 요소, 클릭률 2.1%→2.6% 시 노출 1만 회당 매출 14,700원 차이, 카테고리별 연출
+
+72) 상세페이지 배송·교환 고지 — 분쟁 막는 표기 — https://ceo475.github.io/blog-detail-notice-copy.html
+- 대상 키워드: 교환 안내 문구 / 쿠팡 반품 고지
+- 내용: 다섯 고지 항목표, 모호한 문구 수정 예, 분쟁 3패턴, 반품률 1.5%p 감소 시 월 26,250원
+
+73) 쿠팡 상품 등록 속성 — 검색 필터에 잡히는 법 — https://ceo475.github.io/blog-product-attributes.html
+- 대상 키워드: 쿠팡 상품 등록 속성 / 쿠팡 검색 필터
+- 내용: 검색어·속성·옵션 역할 차이, 자주 비는 여섯 속성, 단위·표기 규칙, 필터 점검 3가지
+
+74) 쿠팡 상세페이지 A/B 테스트 — 실험 설계 — https://ceo475.github.io/blog-ab-test.html
+- 대상 키워드: 쿠팡 A/B 테스트 / 쿠팡 전환율 실험
+- 내용: 순차 실험 설계표 5칸, 클릭 규모별 판정표(400~800회), 실패 패턴 4가지, 변수별 실험 순서
+
 ## 사이트 문서
 
 - [판매 페이지](https://ceo475.github.io/): 1:1 세팅 대행(99,000원)과 전자책(39,000원), 4대 비용·부가세 계산, 진행 5단계, FAQ
 - [실전 가이드 허브](https://ceo475.github.io/guides.html): 수수료·소싱·상세페이지·정산 ROAS 4편의 읽기 순서와 상황별 시작점
-- [실전 블로그 허브](https://ceo475.github.io/blog.html): 로켓그로스 vs 윙·보관료·반품·키워드에 사입·광고·지재권·AI, 수수료·정산·세무 12편, 인건비·정산 대사·물류 입고·재고 12편, 신선·대형·입고 품목·광고·가격 12편을 더한 62편의 읽기 순서
+- [실전 블로그 허브](https://ceo475.github.io/blog.html): 로켓그로스 vs 윙·보관료·반품·키워드에 사입·광고·지재권·AI, 수수료·정산·세무 12편, 인건비·정산 대사·물류 입고·재고 12편, 신선·대형·입고 품목·광고·가격 12편과 기획전·매출·재구매·장바구니·리뷰·상세페이지 12편을 더한 74편의 읽기 순서
 - [1편 로켓그로스 vs 윙](https://ceo475.github.io/blog-rocketgrowth-vs-wing.html): 수수료 동일, 물류비·정산·노출 차이
 - [2편 30일 보관료](https://ceo475.github.io/blog-storage-fee-30days.html): CBM×일수 계산, 발주·회전율 공식
 - [3편 반품·파손](https://ceo475.github.io/blog-return-loss-prevention.html): 반품 1건 3,500원, 포장·표기 실무
@@ -356,6 +404,18 @@ A. 1:1 세팅 대행은 크몽에서 99,000원 정액으로 상시 판매합니�
 - [60편 광고 금지 키워드](https://ceo475.github.io/blog-ads-prohibited.html): 반려 6유형과 대체 문구, 반려 3일 손실, 재심 점검 4곳
 - [61편 판매가 인상](https://ceo475.github.io/blog-price-increase.html): 원가 600원 → 681원, 허용 판매량 12%, 올릴 다섯 신호
 - [62편 최저가 경쟁](https://ceo475.github.io/blog-lowest-price-trap.html): 단위당 가격 21.8원 vs 15.9원, 2,000원 인하 시 37.5% 필요
+- [63편 기획전·특가](https://ceo475.github.io/blog-promotion-event.html): 판매자 특가·특별 기획전, 반려 7사유, 제안가 정산표
+- [64편 매출 급감](https://ceo475.github.io/blog-sales-drop.html): 노출·클릭·전환 분해, 원인 7가지, 3·7·14일 창
+- [65편 재구매율](https://ceo475.github.io/blog-repeat-purchase.html): 3회 구매에 획득비 회수, 소모 주기표, 접점 4곳
+- [66편 장바구니 이탈](https://ceo475.github.io/blog-cart-abandon.html): 배송비·옵션·도착일 세 지점, 옵션 6~8개
+- [67편 상품평 이미지](https://ceo475.github.io/blog-review-photo.html): 리뷰 이벤트 2,200원, 문구표, 시점별 요청
+- [68편 부정 리뷰](https://ceo475.github.io/blog-negative-review.html): 삭제 대상 구분, 접수 5단계, 답변 3문장
+- [69편 리뷰 요청](https://ceo475.github.io/blog-review-request.html): 상황별 문구, 요청 2회 원칙, 금지 표현
+- [70편 이미지 규격](https://ceo475.github.io/blog-detail-image-spec.html): 대표 1000px·상세 780px, 7단 순서, 용량
+- [71편 썸네일](https://ceo475.github.io/blog-thumbnail-ctr.html): 통과·탈락 기준, 클릭률 0.5%p의 매출 환산
+- [72편 배송·교환 고지](https://ceo475.github.io/blog-detail-notice-copy.html): 다섯 항목, 문구 수정 예, 분쟁 3패턴
+- [73편 등록 속성](https://ceo475.github.io/blog-product-attributes.html): 여섯 속성, 단위 규칙, 필터 점검
+- [74편 A/B 테스트](https://ceo475.github.io/blog-ab-test.html): 설계표 5칸, 표본 표, 실패 패턴 4가지
 - [1편 수수료·입출고비·배송비](https://ceo475.github.io/guide-rocketgrowth-fees.html): 4~10.9% 요율, 6단계 사이즈표, 80cm 공식
 - [2편 소싱 5단계](https://ceo475.github.io/guide-sourcing-checklist.html): 원가율 50%·순마진 22%·건당 4,000원 판정
 - [3편 상세페이지 7단](https://ceo475.github.io/guide-detail-page-ctr.html): 3초 훅, 리뷰 역설계, 금지어 치환

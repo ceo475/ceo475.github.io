@@ -128,6 +128,18 @@ Allow: /blog-ads-report.html
 Allow: /blog-ads-prohibited.html
 Allow: /blog-price-increase.html
 Allow: /blog-lowest-price-trap.html
+Allow: /blog-promotion-event.html
+Allow: /blog-sales-drop.html
+Allow: /blog-repeat-purchase.html
+Allow: /blog-cart-abandon.html
+Allow: /blog-review-photo.html
+Allow: /blog-negative-review.html
+Allow: /blog-review-request.html
+Allow: /blog-detail-image-spec.html
+Allow: /blog-thumbnail-ctr.html
+Allow: /blog-detail-notice-copy.html
+Allow: /blog-product-attributes.html
+Allow: /blog-ab-test.html
 
 # Sitemap
 Sitemap: https://ceo475.github.io/sitemap.xml

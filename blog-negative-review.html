@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 부정 리뷰 대응 — 삭제 요청과 공개 답변</title>
+<meta name="description" content="부정 리뷰를 삭제 요청할 수 있는 경우와 아닌 경우, 신고·문의 절차 5단계, 공개 답변 3문장 구조와 예시 문구, 사유 코드 집계로 재발을 막는 표를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-negative-review.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 부정 리뷰 대응 — 삭제 요청과 공개 답변">
+<meta property="og:description" content="모든 부정 리뷰가 삭제 대상은 아닙니다. 삭제 요청 기준, 신고 절차, 공개 답변 문구, 재발 방지 집계.">
+<meta property="og:url" content="https://ceo475.github.io/blog-negative-review.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 부정 리뷰 대응 — 삭제 요청과 공개 답변">
+<meta name="twitter:description" content="모든 부정 리뷰가 삭제 대상은 아닙니다. 삭제 요청 기준, 신고 절차, 공개 답변 문구, 재발 방지 집계.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-negative-review.html#post",
+      "headline": "쿠팡 부정 리뷰 대응 — 삭제 요청과 공개 답변",
+      "description": "부정 리뷰를 삭제 요청할 수 있는 경우와 아닌 경우, 신고·문의 절차 5단계, 공개 답변 3문장 구조와 예시 문구, 사유 코드 집계로 재발을 막는 표를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "articleSection": "상세페이지/CTR/리뷰",
+      "keywords": [
+        "쿠팡 악성 리뷰",
+        "쿠팡 부정 리뷰",
+        "쿠팡 리뷰 삭제",
+        "쿠팡 상품평 신고",
+        "쿠팡 판매자 답변",
+        "쿠팡 리뷰 대응"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-negative-review.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 상품평 정책"
+        },
+        {
+          "@type": "Thing",
+          "name": "리뷰 삭제 요청"
+        },
+        {
+          "@type": "Thing",
+          "name": "판매자 답변"
+        },
+        {
+          "@type": "Thing",
+          "name": "반품 사유 분석"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-negative-review.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "부정 리뷰",
+          "item": "https://ceo475.github.io/blog-negative-review.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-negative-review.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡 리뷰 삭제는 어떻게 요청하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "리뷰 전체 화면 캡처와 문제 문구 확대, 작성일·상품명, 주문번호, 사유를 준비해 Wing 고객센터 문의로 접수합니다. 삭제나 노출 제한 여부는 쿠팡 검토로 결정되며, 판매자가 결과를 보장할 수는 없습니다. 접수 번호를 기록하고 처리 결과가 나올 때까지 같은 리뷰에 반복 요청하지 마십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "별점 1점 리뷰도 삭제할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "별점이 낮다는 이유만으로는 삭제되지 않습니다. 실제 구매·사용 경험에 근거한 평가이기 때문입니다. 허위 구매, 상품과 무관한 내용, 욕설·비방, 개인정보 노출, 광고성 문구가 포함된 경우에만 삭제나 노출 제한 요청 대상이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "판매자 답변은 어디에 다나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상품평에 판매자 답변을 다는 기능이 있는 경우 그 경로로 답합니다. 답변은 리뷰 작성자뿐 아니라 다음 구매자에게 보이므로, 감정적 문장보다 사실 확인과 조치 내용을 쓰는 편이 신뢰를 높입니다. 개인정보와 보상 조건은 공개 답변에 쓰지 마십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부정 리뷰가 계속 늘어납니다. 무엇부터 고쳐야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 달치 부정 리뷰를 파손, 사이즈·색상, 사용법, 배송, 구성품 누락으로 나눠 세십시오. 비율이 가장 높은 사유 하나를 골라 상세페이지나 포장 중 한 곳만 고치고, 다음 달 같은 사유의 비율이 줄었는지 비교하면 됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b68-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>부정 리뷰</span>
+      </nav>
+      <p class="hero-badge">블로그 68편 · 부정 리뷰</p>
+      <h1 id="b68-title">쿠팡 부정 리뷰 대응<span class="accent">삭제 요청과 공개 답변을 나눠 쓰십시오</span></h1>
+      <p class="lead">부정 리뷰를 모두 지울 수는 없습니다. 지울 수 있는 것과 답으로 푸는 것을 나누면, 남은 리뷰가 오히려 신뢰가 됩니다.</p>
+
+      <div class="answer-block">
+        <p><strong>허위·광고성·개인정보·상품 무관 리뷰만 삭제 요청 대상이고 단순 불만은 아닙니다.</strong><br>
+        삭제 요청에는 주문번호·화면 캡처·사유를 붙여야 하고, 처리까지 며칠이 걸립니다.<br>
+        공개 답변은 사실 확인·조치·연락처 세 문장으로 쓰고, 반박과 책임 전가는 넣지 마십시오.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog68/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog68/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-08 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 지울 수 있는 리뷰와 답으로 푸는 리뷰 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What can be removed</p>
+        <h2 id="s1-title">지울 수 있는 리뷰와 답으로 푸는 리뷰</h2>
+        <p>불만이 담긴 리뷰는 삭제 대상이 아닙니다. 삭제 요청이 받아들여지는 것은 내용의 형식이 문제일 때입니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡 상품평에서 삭제나 노출 제한을 요청할 수 있는 경우는 내용이 실제 구매 경험이 아니거나, 상품과 무관하거나, 욕설·비방·개인정보 노출·광고성 문구가 포함된 경우입니다. 특정 판매자 상품에 우호적인 글을 반복 게시해 경제적 이해관계가 의심되는 경우도 제한 대상으로 안내되어 있습니다. 반대로 상품이 기대와 달랐다, 배송이 늦었다, 사이즈가 작다 같은 불만은 실제 사용 경험에 근거한 평가이므로 삭제 대상이 아닙니다. 이 구분을 하지 않고 모든 부정 리뷰에 삭제를 요청하면 요청 자체가 반복 신고로 처리될 수 있습니다. 먼저 리뷰가 '사실과 다른 주장'인지 '불편에 대한 평가'인지 나누고, 후자라면 공개 답변과 상세페이지 수정으로 푸는 것이 순서입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 리뷰 유형별 대응 방향</caption>
+          <thead>
+            <tr>
+              <th scope="col">리뷰 내용</th>
+              <th scope="col">삭제 요청</th>
+              <th scope="col">대응</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">실제 구매하지 않은 것으로 보이는 리뷰</th>
+              <td>가능</td>
+              <td>주문 이력 확인 후 신고</td>
+            </tr>
+            <tr>
+              <th scope="row">상품과 무관한 광고·홍보 문구</th>
+              <td>가능</td>
+              <td>캡처와 사유를 붙여 신고</td>
+            </tr>
+            <tr>
+              <th scope="row">개인정보·욕설·비방</th>
+              <td>가능</td>
+              <td>해당 문구 캡처 후 신고</td>
+            </tr>
+            <tr>
+              <th scope="row">사이즈·색상이 기대와 다름</th>
+              <td>대상 아님</td>
+              <td>상세 표기 수정, 공개 답변</td>
+            </tr>
+            <tr>
+              <th scope="row">배송이 늦음</th>
+              <td>대상 아님</td>
+              <td>출고·배송 안내 수정, 답변</td>
+            </tr>
+            <tr>
+              <th scope="row">사용법을 몰라 생긴 불편</th>
+              <td>대상 아님</td>
+              <td>사용 가이드 보완, 답변</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">삭제·노출 제한 여부는 쿠팡의 검토로 결정됩니다. 판매자가 판단해 요청할 수는 있지만 결과를 보장할 수는 없습니다.</p>
+      </div>
+
+      <p>표의 아래 세 줄이 실제로 더 많습니다. 이 리뷰들은 지울 수 없고, 지우려 해서도 안 됩니다. 대신 그 문장이 반복되지 않게 상세페이지와 포장을 고치면, 다음 고객은 같은 불편을 겪지 않습니다. 부정 리뷰는 무료로 받은 상품 개선 보고서입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 삭제 요청 절차는 증빙에서 갈립니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Procedure</p>
+        <h2 id="s2-title">삭제 요청 절차는 증빙에서 갈립니다</h2>
+        <p>'지워 주세요'만 보내면 처리되지 않습니다. 어떤 리뷰의 어떤 부분이 왜 문제인지 보여 줘야 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        삭제나 노출 제한을 요청할 때는 리뷰 화면 캡처, 주문번호, 문제가 되는 문구, 해당 사유 네 가지를 함께 준비합니다. 캡처에는 리뷰 작성일과 상품명이 보이게 하고, 개인정보가 노출된 리뷰라면 해당 부분을 표시합니다. 요청은 Wing 고객센터의 문의 경로로 보내고, 접수 번호를 기록합니다. 처리까지는 검토 기간이 걸리므로 그동안 같은 리뷰에 반복 요청을 보내지 않습니다. 결과가 받아들여지지 않았다면 사유를 확인해 추가 증빙이 가능한지 판단하고, 불가능하면 공개 답변으로 전환합니다. 이 과정에서 리뷰 작성자에게 직접 연락하거나 보상을 조건으로 삭제를 요청하는 방식은 피해야 합니다.
+      </div>
+
+      <ul class="checklist">
+        <li><strong>1. 사실 확인</strong> — 주문 이력, 배송 기록, 상품 상태를 먼저 확인합니다.</li>
+        <li><strong>2. 증빙 준비</strong> — 리뷰 캡처(작성일·상품명 포함), 주문번호, 문제 문구 표시.</li>
+        <li><strong>3. 문의 접수</strong> — Wing 고객센터 문의로 사유와 증빙을 함께 보내고 접수 번호를 적습니다.</li>
+        <li><strong>4. 결과 확인</strong> — 처리 결과와 사유를 확인하고, 반복 요청은 하지 않습니다.</li>
+        <li><strong>5. 전환</strong> — 삭제가 어려우면 공개 답변과 상세 수정으로 넘어갑니다.</li>
+      </ul>
+
+      <p>증빙에서 가장 자주 빠지는 것이 작성일과 상품명입니다. 캡처를 잘라내다 보면 어느 상품의 어느 리뷰인지 알 수 없게 되고, 그러면 검토 자체가 어려워집니다. 화면 전체를 한 장, 문제 문구를 확대한 것을 한 장, 이렇게 두 장이면 충분합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 공개 답변은 세 문장이면 충분합니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Public reply</p>
+        <h2 id="s3-title">공개 답변은 세 문장이면 충분합니다</h2>
+        <p>답변을 읽는 사람은 리뷰 작성자가 아니라 다음 구매자입니다. 그 사람에게 '이 판매자는 문제를 처리한다'를 보여 주면 됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        공개 답변은 사실 확인, 조치, 연락처 안내 세 문장으로 구성합니다. 첫 문장은 불편을 인정하고 어떤 상황이었는지 사실만 적습니다. 둘째 문장은 지금 무엇을 바꿨는지 구체적으로 적습니다(포장 보강, 표기 수정, 사용 안내 추가). 셋째 문장은 추가 문의를 받을 경로를 안내합니다. 이 구조를 지키면 감정적 대응 없이도 신뢰가 남습니다. 반대로 '고객님의 사용법이 잘못되었습니다', '저희는 문제가 없습니다' 같은 반박, 다른 고객과 비교하는 문장, 보상으로 삭제를 요청하는 문장은 넣지 않습니다. 답변은 리뷰에 답하는 동시에 상세페이지의 신뢰도를 올리는 콘텐츠가 됩니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 공개 답변 문구 예시</caption>
+          <thead>
+            <tr>
+              <th scope="col">상황</th>
+              <th scope="col">답변 예시</th>
+              <th scope="col">피할 표현</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">파손</th>
+              <td>포장이 부족해 불편을 드렸습니다. 완충재를 두 겹으로 바꾸고 검수 사진을 남기고 있습니다. 교환은 주문 문의로 알려 주시면 바로 처리하겠습니다.</td>
+              <td>고객님이 거칠게 다루신 것 같습니다</td>
+            </tr>
+            <tr>
+              <th scope="row">사이즈</th>
+              <td>표기와 실측이 달라 혼란을 드렸습니다. 상세에 실측 치수와 비교 사진을 추가했습니다. 교환은 주문 문의로 안내드리겠습니다.</td>
+              <td>그 정도는 정상 범위입니다</td>
+            </tr>
+            <tr>
+              <th scope="row">사용법</th>
+              <td>사용이 어려우셨다면 죄송합니다. 첫 사용 3단계를 상세 상단에 넣었습니다. 추가 안내는 문의로 보내드리겠습니다.</td>
+              <td>설명서를 읽지 않으신 것 같습니다</td>
+            </tr>
+            <tr>
+              <th scope="row">배송 지연</th>
+              <td>출고가 늦어 기다리시게 했습니다. 출고 마감 시간을 조정했고, 지연 시 먼저 안내드리도록 하겠습니다. 문의 주시면 확인해 드리겠습니다.</td>
+              <td>택배사 문제입니다</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">답변 문구는 예시입니다. 실제 답변에는 개인정보(주소·연락처)와 보상 조건을 넣지 말고, 사실관계가 확인된 내용만 쓰십시오.</p>
+      </div>
+
+      <p>답변은 하루 안에 다는 것이 좋습니다. 리뷰가 올라온 뒤 사흘이 지나면 작성자도 다음 구매자도 답변을 기대하지 않습니다. 다만 사실 확인이 필요한 경우에는 '확인 중'이라는 한 줄을 먼저 남기고, 확인 후 조치 문장을 덧붙이는 방식이 낫습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 같은 리뷰가 다시 달리지 않게 집계합니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Prevention</p>
+        <h2 id="s4-title">같은 리뷰가 다시 달리지 않게 집계합니다</h2>
+        <p>부정 리뷰는 사유별로 세면 상세페이지 수정 목록이 됩니다. 한 달에 한 번, 네 칸만 세면 됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        재발 방지는 리뷰를 사유 코드로 나눠 세는 데서 시작합니다. 파손, 사이즈·색상 불일치, 사용법, 배송 지연, 구성품 누락 다섯 가지로 나누고, 각 사유가 전체 부정 리뷰에서 차지하는 비율과 해당 SKU를 함께 적습니다. 비율이 20%를 넘는 사유는 상세페이지·포장·출고 중 어디서 고칠지 정해 한 달 안에 반영합니다. 예를 들어 파손이 20%를 넘으면 포장재를 바꾸고, 사이즈 불일치가 20%를 넘으면 실측 표와 비교 사진을 추가합니다. 반영한 뒤 다음 달 리뷰에서 같은 사유의 비율이 줄었는지 확인하면, 어떤 수정이 실제로 효과 있었는지 남습니다. 이 기록이 쌓이면 반품률과 평점이 함께 움직입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 부정 리뷰 사유별 수정 위치</caption>
+          <thead>
+            <tr>
+              <th scope="col">사유</th>
+              <th scope="col">확인할 기록</th>
+              <th scope="col">수정 위치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">파손</th>
+              <td>반품 사진, 검수 기록</td>
+              <td>포장재·완충·검수 사진</td>
+            </tr>
+            <tr>
+              <th scope="row">사이즈·색상 불일치</th>
+              <td>실측 치수, 촬영 조명</td>
+              <td>상세 실측표·비교 사진</td>
+            </tr>
+            <tr>
+              <th scope="row">사용법</th>
+              <td>문의 내용 반복</td>
+              <td>첫 사용 3단계 안내</td>
+            </tr>
+            <tr>
+              <th scope="row">배송 지연</th>
+              <td>출고 시간대, 마감 초과</td>
+              <td>출고 마감·입고 예약</td>
+            </tr>
+            <tr>
+              <th scope="row">구성품 누락</th>
+              <td>포장 체크리스트</td>
+              <td>구성 확인·밀봉</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">사유 분류는 예시입니다. 카테고리 특성에 맞춰 항목을 조정하고, 매달 같은 기준으로 세어야 비교가 됩니다.</p>
+      </div>
+
+      <p>이 집계는 세무·회계가 아니라 운영 기록입니다. 리뷰 사유와 반품 사유를 같은 코드로 맞춰 두면 한 표로 관리할 수 있고, 반품 회수비·재입고비 같은 비용도 함께 보입니다. 반품 비용 구조는 <a href="blog-return-loss-prevention.html">3편 반품·파손 손실</a>에, 정산서에서 반품 차감을 대조하는 방법은 <a href="blog-settlement-reconciliation.html">40편 정산서 대사</a>에 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">부정 리뷰 대응 5단계</h2>
+        <p>삭제 대상인지 먼저 나누고, 아니면 답과 수정으로 풉니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>리뷰가 사실과 다른 주장인지 확인한다</h3>
+          <p>주문 이력과 배송 기록, 상품 상태를 확인해 실제 구매·사용 경험에 근거한 평가인지 판단합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>삭제 요청 대상이면 증빙을 만든다</h3>
+          <p>리뷰 전체 화면과 문제 문구 확대, 작성일·상품명, 주문번호를 준비합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>Wing 고객센터로 접수한다</h3>
+          <p>사유와 증빙을 함께 보내고 접수 번호를 기록합니다. 처리 결과가 나올 때까지 반복 요청하지 않습니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>공개 답변을 세 문장으로 단다</h3>
+          <p>사실 확인·조치·연락처 순서로 쓰고, 반박과 책임 전가는 넣지 않습니다. 하루 안에 답니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>사유를 집계해 상세·포장을 고친다</h3>
+          <p>한 달 단위로 사유 비율을 세고 20%가 넘는 항목 하나를 골라 반영한 뒤 다음 달에 비교합니다.</p>
+          <span class="meta">30일</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b68-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b68-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog68/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog68/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog68/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">부정 리뷰 대응에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>모든 부정 리뷰에 삭제를 요청합니다.</strong> 실제 사용 경험에 근거한 불만은 삭제 대상이 아닙니다. 허위·광고성·개인정보·상품 무관 리뷰만 요청하고, 나머지는 답변으로 푸십시오.</li>
+        <li><strong>리뷰 작성자에게 직접 연락합니다.</strong> 보상을 조건으로 삭제를 요청하면 정책과 법의 문제가 됩니다. 공개 답변과 문의 창구 안내로만 대응하십시오.</li>
+        <li><strong>답변에서 반박합니다.</strong> '사용법이 잘못됐다', '정상 범위' 같은 문장은 다음 구매자에게 책임 회피로 읽힙니다. 사실 확인·조치·연락처 세 문장만 쓰십시오.</li>
+        <li><strong>리뷰를 지우는 데서 끝냅니다.</strong> 같은 사유가 다시 달립니다. 사유별로 세어 상세·포장·출고 중 한 곳을 고치고 다음 달에 비교하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">부정 리뷰, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡 리뷰 삭제는 어떻게 요청하나요?</h3>
+          <p>리뷰 전체 화면 캡처와 문제 문구 확대, 작성일·상품명, 주문번호, 사유를 준비해 Wing 고객센터 문의로 접수합니다. 삭제나 노출 제한 여부는 쿠팡 검토로 결정되며, 판매자가 결과를 보장할 수는 없습니다. 접수 번호를 기록하고 처리 결과가 나올 때까지 같은 리뷰에 반복 요청하지 마십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 별점 1점 리뷰도 삭제할 수 있나요?</h3>
+          <p>별점이 낮다는 이유만으로는 삭제되지 않습니다. 실제 구매·사용 경험에 근거한 평가이기 때문입니다. 허위 구매, 상품과 무관한 내용, 욕설·비방, 개인정보 노출, 광고성 문구가 포함된 경우에만 삭제나 노출 제한 요청 대상이 됩니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 판매자 답변은 어디에 다나요?</h3>
+          <p>상품평에 판매자 답변을 다는 기능이 있는 경우 그 경로로 답합니다. 답변은 리뷰 작성자뿐 아니라 다음 구매자에게 보이므로, 감정적 문장보다 사실 확인과 조치 내용을 쓰는 편이 신뢰를 높입니다. 개인정보와 보상 조건은 공개 답변에 쓰지 마십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 부정 리뷰가 계속 늘어납니다. 무엇부터 고쳐야 하나요?</h3>
+          <p>한 달치 부정 리뷰를 파손, 사이즈·색상, 사용법, 배송, 구성품 누락으로 나눠 세십시오. 비율이 가장 높은 사유 하나를 골라 상세페이지나 포장 중 한 곳만 고치고, 다음 달 같은 사유의 비율이 줄었는지 비교하면 됩니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>부정 리뷰는 지우는 대상이 아니라 다음 수정 목록입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog68/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog68/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">리뷰 대응과 함께 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">69</span>
+          <h3><a href="blog-review-request.html">쿠팡 리뷰 요청 문구 — 과하지 않게</a></h3>
+          <p class="small">상황별 문구 예시, 요청 2회 원칙, 금지 표현, 사용 안내로 불만 줄이기.</p>
+        </article>
+        <article class="card">
+          <span class="num">67</span>
+          <h3><a href="blog-review-photo.html">쿠팡 상품평 이미지·영상 — 부탁 문구와 타이밍</a></h3>
+          <p class="small">리뷰 이벤트 조건·비용(2,200원), 권장·비권장 문구표, 시점별 요청, 사진 비율 목표.</p>
+        </article>
+        <article class="card">
+          <span class="num">38</span>
+          <h3><a href="blog-return-shipping-cost.html">반품 배송비는 누가 내나 — 사유별 정리</a></h3>
+          <p class="small">사유별 부담 주체, 회수비 월 20건 무료, 반품률 5%의 월 8만 7,500원, 사유 코드 집계.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">반품 사유와 리뷰 사유를 같은 코드로 묶으십시오</h2>
+      <p>판매가·원가·수수료율을 넣으면 반품 1건이 남기는 손실이 보입니다. 그 숫자에 사유별 건수를 곱하면 어디부터 고칠지 정해집니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog68/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog68/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog68/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (74편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-08. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

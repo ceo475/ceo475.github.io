@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 재구매율 올리는 법 — 주기 상품 설계</title>
+<meta name="description" content="재구매율을 계산하고 소모 주기별로 상품과 구성을 설계하는 법. 첫 구매 마진 1,881원과 고객 획득비 5,000원 예시로 2회·3회 구매의 회수 시점을 계산하고, 재구매 접점 4곳과 주기 설계표를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-repeat-purchase.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 재구매율 올리는 법 — 주기 상품 설계">
+<meta property="og:description" content="신규 고객 한 명을 3회 구매 고객으로 바꾸는 설계. 소모 주기 표와 고객 획득비 회수 계산, 접점 4곳.">
+<meta property="og:url" content="https://ceo475.github.io/blog-repeat-purchase.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 재구매율 올리는 법 — 주기 상품 설계">
+<meta name="twitter:description" content="신규 고객 한 명을 3회 구매 고객으로 바꾸는 설계. 소모 주기 표와 고객 획득비 회수 계산, 접점 4곳.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-repeat-purchase.html#post",
+      "headline": "쿠팡 재구매율 올리는 법 — 주기 상품 설계",
+      "description": "재구매율을 계산하고 소모 주기별로 상품과 구성을 설계하는 법. 첫 구매 마진 1,881원과 고객 획득비 5,000원 예시로 2회·3회 구매의 회수 시점을 계산하고, 재구매 접점 4곳과 주기 설계표를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "articleSection": "광고/ROAS/매출",
+      "keywords": [
+        "쿠팡 재구매",
+        "쿠팡 재구매율",
+        "쿠팡 단골 고객",
+        "주기 상품",
+        "쿠팡 리필 상품",
+        "쿠팡 고객 획득비"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-repeat-purchase.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 재구매율"
+        },
+        {
+          "@type": "Thing",
+          "name": "소모 주기 설계"
+        },
+        {
+          "@type": "Thing",
+          "name": "고객 획득비 회수"
+        },
+        {
+          "@type": "Thing",
+          "name": "재구매 접점"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-repeat-purchase.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "재구매율",
+          "item": "https://ceo475.github.io/blog-repeat-purchase.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-repeat-purchase.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "재구매율은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일정 기간 안에 두 번 이상 구매한 고객 수를 전체 구매 고객 수로 나눕니다. 한 달 구매 고객 1,000명 중 180명이 두 번째 구매를 했다면 18%입니다. 쿠팡 판매 데이터에서 고객 단위 집계가 어렵다면 같은 주문자·배송지 기준 최근 90일 주문으로 근사치를 만들어 추세를 비교하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "재구매를 부탁하는 문구는 어디까지 괜찮나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사용 팁과 교체 시점을 알려 주는 안내는 괜찮습니다. 다만 후기 작성이나 별점을 조건으로 혜택을 주는 방식은 쿠팡 상품평 정책과 표시광고법상 표시 의무에 걸릴 수 있으므로, 대가를 걸기 전에 Wing 정책을 확인해야 합니다. 쿠팡이 운영하는 리뷰 이벤트를 쓰는 편이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "리필 상품을 따로 등록해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 상품의 옵션으로 두면 검색과 리뷰가 한 곳에 모여 유리하고, 별도 상품으로 두면 각각의 검색 키워드를 가질 수 있습니다. 리필이 주력이 될 만큼 판매가 크다면 별도 상품으로, 보조 구성이라면 옵션으로 두는 편이 관리하기 쉽습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "재구매율을 올리면 광고비를 줄여도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "재구매 고객의 구매가 일정 비중을 넘으면 신규 고객 획득에 쓰는 광고비를 줄일 수 있습니다. 다만 재구매 고객만으로 매출이 유지되려면 이탈 고객을 계속 대체해야 하므로, 광고를 끄기보다 예산을 신규와 재구매 유지로 나눠 배분하는 편이 안전합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b65-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>재구매율</span>
+      </nav>
+      <p class="hero-badge">블로그 65편 · 재구매율</p>
+      <h1 id="b65-title">쿠팡 재구매율<span class="accent">주기 상품으로 설계하십시오</span></h1>
+      <p class="lead">신규 고객을 한 명 더 데려오는 비용보다, 지난달 산 고객이 다시 사게 만드는 비용이 쌉니다. 문제는 대부분 상품이 '한 번 사면 끝'으로 설계되어 있다는 점입니다.</p>
+
+      <div class="answer-block">
+        <p><strong>재구매율은 기간 안에 두 번 이상 산 고객 비율이고, 이 숫자가 광고비 회수를 결정합니다.</strong><br>
+        건당 마진 1,881원 상품은 3회 구매가 쌓여야 고객 획득비 5,000원을 회수합니다.<br>
+        같은 상품을 다시 팔기보다 30·60·90일 소모 주기에 맞춰 용량과 구성을 먼저 설계하십시오.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog65/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog65/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-08 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 재구매율은 광고비 회수 속도입니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Repeat rate</p>
+        <h2 id="s1-title">재구매율은 광고비 회수 속도입니다</h2>
+        <p>재구매율이 낮으면 광고는 매달 신규 고객을 새로 사는 구조가 됩니다. 높으면 같은 광고비가 두 번, 세 번 일합니다.</p>
+      </div>
+
+      <div class="aeo">
+        재구매율은 일정 기간 안에 두 번 이상 구매한 고객 수를 전체 구매 고객 수로 나눈 값입니다. 한 달에 구매 고객 1,000명 중 180명이 두 번째 구매를 했다면 재구매율은 18%입니다. 이 숫자가 중요한 이유는 고객 획득비 회수 시점이 여기에 달려 있기 때문입니다. 예를 들어 광고비 30만 원으로 신규 고객 60명을 데려왔다면 고객 한 명당 획득비는 5,000원이고, 건당 마진이 1,881원이면 첫 구매로는 1,881원만 회수됩니다. 같은 고객이 두 번 사면 3,762원, 세 번 사면 5,643원이 되어 그때서야 획득비를 넘깁니다. 즉 재구매율 18%인 상품은 신규 고객 5명 중 1명이 세 번 사야 광고가 본전이 되는 구조이므로, 재구매 설계 없이 광고만 늘리면 매달 같은 돈을 새로 쓰게 됩니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 구매 횟수별 누적 마진과 고객 획득비 회수 (건당 마진 1,881원 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">구매 횟수</th>
+              <th scope="col">누적 마진</th>
+              <th scope="col">획득비 5,000원 회수</th>
+              <th scope="col">누적 판매액</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1회</th>
+              <td>1,881원</td>
+              <td>미회수(−3,119원)</td>
+              <td>9,800원</td>
+            </tr>
+            <tr>
+              <th scope="row">2회</th>
+              <td>3,762원</td>
+              <td>미회수(−1,238원)</td>
+              <td>19,600원</td>
+            </tr>
+            <tr>
+              <th scope="row">3회</th>
+              <td>5,643원</td>
+              <td>회수(+643원)</td>
+              <td>29,400원</td>
+            </tr>
+            <tr>
+              <th scope="row">4회</th>
+              <td>7,524원</td>
+              <td>회수(+2,524원)</td>
+              <td>39,200원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">판매가 9,800원, 원가 4,500원, 물류 2,255원, 수수료 10.8% 가정의 계산 예시입니다. 실제 마진과 획득비는 카테고리·광고 방식·할인에 따라 다릅니다.</p>
+      </div>
+
+      <p>표의 마지막 줄이 핵심입니다. 세 번 사는 고객 한 명은 신규 고객 두 명보다 남는 금액이 큽니다. 그래서 재구매율을 18%에서 25%로 올리는 일이 광고 예산을 30% 늘리는 일보다 나은 경우가 많습니다. 재구매율을 올리려면 먼저 '이 상품을 몇 일에 한 번 쓰는 물건인가'를 정해야 합니다.</p>
+
+      <p>재구매율은 Wing의 판매 데이터만으로는 고객 단위로 바로 나오지 않을 수 있습니다. 그럴 때는 같은 주문자·같은 배송지 기준으로 최근 90일 주문을 묶어 근사치를 만들고, 추세만 비교해도 충분합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 소모 주기를 먼저 정하고 용량을 맞춥니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Consumption cycle</p>
+        <h2 id="s2-title">소모 주기를 먼저 정하고 용량을 맞춥니다</h2>
+        <p>재구매는 상품이 떨어질 때 일어납니다. 떨어지는 날을 모르면 부탁할 시점도 모릅니다.</p>
+      </div>
+
+      <div class="aeo">
+        재구매 설계의 출발은 소모 주기입니다. 커피·필터·물티슈처럼 30일 안에 떨어지는 상품은 1개월 구성이, 세제·샴푸·화장품처럼 60일 전후로 떨어지는 상품은 2개월 구성이 맞습니다. 90일 이상 가는 상품은 재구매보다 추가 구매(업셀)나 계절 상품으로 설계하는 편이 낫습니다. 용량은 고객이 실제로 쓰는 기간을 기준으로 정하고, 1+1이나 리필 구성은 '한 번 사면 두 번 쓸 양'이 되어 재구매 간격을 늘립니다. 반대로 너무 작은 용량은 배송비 비중을 높여 건당 마진을 깎습니다. 같은 상품군에서 30일 구성과 60일 구성을 함께 두고, 고객이 쓰는 속도에 맞춰 고르게 하는 방식이 재구매율과 마진을 동시에 지키는 방법입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 소모 주기별 상품 예시와 권장 구성</caption>
+          <thead>
+            <tr>
+              <th scope="col">소모 주기</th>
+              <th scope="col">상품 예시</th>
+              <th scope="col">권장 구성</th>
+              <th scope="col">재구매 신호</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">30일 이내</th>
+              <td>커피 원두, 정수 필터, 물티슈</td>
+              <td>1개월분 단일 구성</td>
+              <td>구매 후 3주</td>
+            </tr>
+            <tr>
+              <th scope="row">30~60일</th>
+              <td>세제, 샴푸, 스킨케어</td>
+              <td>2개월분 또는 리필 2입</td>
+              <td>구매 후 5주</td>
+            </tr>
+            <tr>
+              <th scope="row">60~90일</th>
+              <td>주방 소모품, 반려동물 패드</td>
+              <td>대용량 1개 또는 2팩</td>
+              <td>구매 후 8주</td>
+            </tr>
+            <tr>
+              <th scope="row">90일 이상</th>
+              <td>계절 가전, 수납용품</td>
+              <td>추가 구매·업셀 설계</td>
+              <td>시즌 시작 2주 전</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">소모 주기는 사용량에 따라 달라지는 가정입니다. 상품평의 '며칠 썼다'는 문장을 모아 실제 주기를 확인하면 더 정확해집니다.</p>
+      </div>
+
+      <p>구성을 정할 때 흔히 하는 실수는 큰 용량만 남기는 것입니다. 6개월치 대용량은 건당 마진이 좋아 보이지만, 고객이 다시 살 날이 6개월 뒤로 밀립니다. 2개월치를 두 번 파는 편이 같은 기간 매출은 비슷하고 재구매 접점은 세 배로 늘어납니다. 대용량은 '가족용'처럼 실제로 빨리 쓰는 고객에게만 두는 것이 맞습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 재구매를 만드는 접점은 네 곳입니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Touchpoints</p>
+        <h2 id="s3-title">재구매를 만드는 접점은 네 곳입니다</h2>
+        <p>고객은 상품이 떨어질 때 내 상품을 기억하지 못합니다. 기억하게 만드는 자리를 상품 안에 넣어야 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        재구매 접점은 포장 동봉물, 상세페이지 하단, 배송 완료 후 안내, 후속 상품 네 곳입니다. 포장 동봉물은 사용 팁과 함께 '다 쓰실 때쯤 다시 찾아주시면 같은 구성으로 보내드린다'는 한 줄을 넣는 정도면 충분하고, 리뷰 대가나 별점을 조건으로 걸면 정책에 걸립니다. 상세페이지 하단에는 소모 주기와 보관법을 적어 고객이 스스로 교체 시점을 알게 합니다. 배송 완료 후 안내는 쿠팡 주문 연락처로 문자를 보내는 방식이 아니라, 주문·배송 알림 안에서 해결되는 범위로 설계해야 합니다. 후속 상품은 리필·교체 부품처럼 같은 문제를 이어서 해결하는 구성으로 두고, 상세페이지에서 함께 묶어 보여 주십시오.
+      </div>
+
+      <ul class="checklist">
+        <li><strong>포장 동봉</strong> — 사용 팁 3줄과 교체 시점 안내. 리뷰 대가·별점 조건은 넣지 않습니다.</li>
+        <li><strong>상세페이지 하단</strong> — 소모 주기, 보관법, 리필 구성 링크.</li>
+        <li><strong>배송 완료 안내</strong> — 쿠팡 알림 범위 안에서 사용법·문의 창구만 안내합니다.</li>
+        <li><strong>후속 상품</strong> — 리필·부품·세트 구성으로 같은 문제를 이어서 해결합니다.</li>
+      </ul>
+
+      <p>접점 문구는 짧아야 합니다. 포장 카드에 다섯 줄이 넘으면 읽히지 않고, 상세페이지 하단도 스크롤 끝에서 두 줄이 한계입니다. '한 통에 약 30일, 다 드시면 같은 구성으로 다시 찾아주세요'처럼 기간과 행동을 한 문장에 넣는 방식이 가장 잘 작동합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 재구매를 끊는 네 가지를 먼저 없앱니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Churn</p>
+        <h2 id="s4-title">재구매를 끊는 네 가지를 먼저 없앱니다</h2>
+        <p>재구매율을 올리는 일의 절반은 새 고객을 만드는 것이 아니라, 두 번째 구매를 막는 원인을 지우는 것입니다.</p>
+      </div>
+
+      <div class="aeo">
+        재구매를 끊는 대표 원인은 품절, 가격 인상, 구성 변경, 배송 지연입니다. 고객이 두 번째 구매를 하려는 시점에 품절이면 그 수요는 다른 상품으로 넘어가고, 가격을 올렸다면 같은 구성으로 다시 사기 어렵습니다. 구성이나 용량을 조용히 바꾸는 것도 재구매를 끊습니다. 상품평에 '전보다 적어졌다'는 문장이 쌓이면 신규 고객의 전환율까지 떨어집니다. 배송 지연은 한 번으로도 재구매를 막기 때문에, 재고와 출고 일정을 먼저 안정시킨 뒤에 재구매 캠페인을 시작해야 합니다. 이 네 가지가 정리되지 않은 상태에서 재구매 유도 문구를 넣으면, 두 번째 구매를 결심한 고객이 마지막 단계에서 이탈합니다.
+      </div>
+
+      <p>가격 인상은 특히 조심해야 합니다. 원가가 올라 판매가를 올려야 한다면, 기존 고객이 같은 구성으로 인상 전 가격에 사도록 기간을 두거나, 용량을 늘려 단위당 가격을 유지하는 방식이 재구매를 지킵니다. 인상 폭과 허용 판매량 감소 계산은 <a href="blog-price-increase.html">61편 판매가 인상</a>에 정리해 두었습니다.</p>
+
+      <p>품절은 재입고 예약으로 미리 막습니다. 판매 속도와 리드타임을 알고 있으면 품절 전에 다음 입고를 걸 수 있고, 그 사이 대체 옵션을 열어 두면 고객이 다른 상품으로 넘어가지 않습니다. 재입고 시점 계산은 <a href="blog-inbound-lead-time.html">44편 리드타임</a>의 다섯 구간을 그대로 쓰면 됩니다.</p>
+
+      <p>마지막으로 재구매율은 한 달 단위로 봐야 합니다. 30일 소모 상품이면 30일, 60일 상품이면 60일이 지나야 두 번째 구매가 나타나므로, 캠페인을 시작한 주에 판정하면 대부분 실패로 보입니다. 설계한 주기의 두 배 되는 시점에 비교하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">재구매 설계 5단계</h2>
+        <p>주기를 정하고, 구성을 맞추고, 접점을 넣습니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>최근 90일 주문을 고객 단위로 묶는다</h3>
+          <p>같은 주문자·배송지 기준으로 구매 횟수를 세어 재구매율과 평균 구매 간격을 구합니다. 추세만 비교해도 충분합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>소모 주기를 정한다</h3>
+          <p>상품평의 사용 기간 문장과 실제 구매 간격을 맞춰 30·60·90일 중 하나로 정합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>용량과 구성을 다시 짠다</h3>
+          <p>정한 주기에 맞춰 1개월분·2개월분·리필 구성을 만들고, 대용량은 실제로 빨리 쓰는 고객에게만 남깁니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>접점 네 곳에 문구를 넣는다</h3>
+          <p>포장 카드, 상세페이지 하단, 배송 안내, 후속 상품에 기간과 다음 행동을 한 문장씩 넣습니다.</p>
+          <span class="meta">2일</span>
+        </li>
+        <li>
+          <h3>주기의 두 배 시점에 비교한다</h3>
+          <p>캠페인 전후 재구매율과 객단가를 비교하고, 끊긴 고객의 사유(품절·가격·구성)를 확인합니다.</p>
+          <span class="meta">60일</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b65-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b65-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog65/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog65/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog65/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">재구매 설계에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>큰 용량만 남깁니다.</strong> 6개월치 대용량은 재구매 간격을 6개월로 밀어냅니다. 2개월치를 두 번 파는 편이 접점과 매출 모두 유리합니다.</li>
+        <li><strong>리뷰 대가로 재구매를 부탁합니다.</strong> 후기 조건으로 혜택을 걸면 쿠팡 상품평 정책과 표시광고법 문제가 생깁니다. 재구매 유도는 사용 팁과 교체 시점 안내로 하는 편이 안전합니다.</li>
+        <li><strong>가격을 올리고 그대로 둡니다.</strong> 같은 구성으로 갑자기 오르면 재구매가 끊깁니다. 기간을 두거나 용량을 늘려 단위당 가격을 유지하십시오.</li>
+        <li><strong>시작한 주에 효과를 판정합니다.</strong> 30일 소모 상품의 두 번째 구매는 30일 뒤에 나타납니다. 설계한 주기의 두 배 시점에 비교해야 결과가 보입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">재구매율, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 재구매율은 어떻게 계산하나요?</h3>
+          <p>일정 기간 안에 두 번 이상 구매한 고객 수를 전체 구매 고객 수로 나눕니다. 한 달 구매 고객 1,000명 중 180명이 두 번째 구매를 했다면 18%입니다. 쿠팡 판매 데이터에서 고객 단위 집계가 어렵다면 같은 주문자·배송지 기준 최근 90일 주문으로 근사치를 만들어 추세를 비교하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 재구매를 부탁하는 문구는 어디까지 괜찮나요?</h3>
+          <p>사용 팁과 교체 시점을 알려 주는 안내는 괜찮습니다. 다만 후기 작성이나 별점을 조건으로 혜택을 주는 방식은 쿠팡 상품평 정책과 표시광고법상 표시 의무에 걸릴 수 있으므로, 대가를 걸기 전에 Wing 정책을 확인해야 합니다. 쿠팡이 운영하는 리뷰 이벤트를 쓰는 편이 안전합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 리필 상품을 따로 등록해야 하나요?</h3>
+          <p>같은 상품의 옵션으로 두면 검색과 리뷰가 한 곳에 모여 유리하고, 별도 상품으로 두면 각각의 검색 키워드를 가질 수 있습니다. 리필이 주력이 될 만큼 판매가 크다면 별도 상품으로, 보조 구성이라면 옵션으로 두는 편이 관리하기 쉽습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 재구매율을 올리면 광고비를 줄여도 되나요?</h3>
+          <p>재구매 고객의 구매가 일정 비중을 넘으면 신규 고객 획득에 쓰는 광고비를 줄일 수 있습니다. 다만 재구매 고객만으로 매출이 유지되려면 이탈 고객을 계속 대체해야 하므로, 광고를 끄기보다 예산을 신규와 재구매 유지로 나눠 배분하는 편이 안전합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>재구매는 부탁이 아니라 주기 설계에서 나옵니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog65/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog65/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">재구매와 함께 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">49</span>
+          <h3><a href="blog-out-of-stock.html">쿠팡 품절 대응 — 재고 0이 순위에 미치는 영향</a></h3>
+          <p class="small">품절 14일 손실 90만 원, 재고일수별 대응표, 재입고 후 7일 회복 루틴.</p>
+        </article>
+        <article class="card">
+          <span class="num">61</span>
+          <h3><a href="blog-price-increase.html">쿠팡 판매가 인상 — 얼마나 올릴까</a></h3>
+          <p class="small">원가 600원 → 681원 공식, 1,000원 인상 허용 감소율 12%, 올릴 다섯 신호.</p>
+        </article>
+        <article class="card">
+          <span class="num">62</span>
+          <h3><a href="blog-lowest-price-trap.html">쿠팡 최저가 경쟁 — 단위당 가격 계산</a></h3>
+          <p class="small">21.8원 vs 15.9원 계산, 2,000원 인하 시 37.5% 필요, 구성·배송·신뢰로 이기기.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">내 상품의 재구매 간격부터 계산하십시오</h2>
+      <p>판매가·원가·수수료율을 넣으면 건당 마진이 나옵니다. 그 숫자에 구매 횟수를 곱하면 고객 한 명이 남기는 금액과 광고비 회수 시점이 보입니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog65/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog65/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog65/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (74편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-08. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

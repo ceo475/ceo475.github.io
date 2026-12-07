@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장바구니 이탈 — 배송비와 옵션에서 갈린다</title>
+<meta name="description" content="장바구니에 담고 결제하지 않는 이유는 마지막 화면에서 갈립니다. 이탈 지점별 원인표, 배송비 표기 수정 예시, 옵션 수와 기본값 정리, 도착일 안내, 점검 5단계를 계산 예시와 함께 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-cart-abandon.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="장바구니 이탈 — 배송비와 옵션에서 갈린다">
+<meta property="og:description" content="담았는데 사지 않는 이유는 대부분 결제 화면에 있습니다. 배송비·옵션·도착일 세 곳을 고치는 순서.">
+<meta property="og:url" content="https://ceo475.github.io/blog-cart-abandon.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="장바구니 이탈 — 배송비와 옵션에서 갈린다">
+<meta name="twitter:description" content="담았는데 사지 않는 이유는 대부분 결제 화면에 있습니다. 배송비·옵션·도착일 세 곳을 고치는 순서.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-cart-abandon.html#post",
+      "headline": "장바구니 이탈 — 배송비와 옵션에서 갈린다",
+      "description": "장바구니에 담고 결제하지 않는 이유는 마지막 화면에서 갈립니다. 이탈 지점별 원인표, 배송비 표기 수정 예시, 옵션 수와 기본값 정리, 도착일 안내, 점검 5단계를 계산 예시와 함께 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "articleSection": "광고/ROAS/매출",
+      "keywords": [
+        "쿠팡 장바구니",
+        "쿠팡 장바구니 이탈",
+        "쿠팡 배송비 표기",
+        "쿠팡 옵션 설정",
+        "쿠팡 구매 전환율",
+        "쿠팡 무료배송 조건"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-cart-abandon.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 장바구니 이탈"
+        },
+        {
+          "@type": "Thing",
+          "name": "배송비 표기"
+        },
+        {
+          "@type": "Thing",
+          "name": "옵션 구조"
+        },
+        {
+          "@type": "Thing",
+          "name": "구매 전환율"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-cart-abandon.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "장바구니 이탈",
+          "item": "https://ceo475.github.io/blog-cart-abandon.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-cart-abandon.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "장바구니 이탈률은 어떻게 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쿠팡에서 장바구니 단계별 수치를 모두 볼 수 있는 것은 아니므로, 판매 수량과 상품 조회 지표, 문의·상품평의 단어를 함께 보며 근사치를 만듭니다. 같은 기간의 조회 대비 판매 비율을 추세로 비교하고, 문의에서 반복되는 단어를 사유로 분류하면 어느 지점을 고쳐야 하는지 좁혀집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배송비를 무료로 바꾸면 이탈이 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "조건을 명확히 적는 것만으로도 오해로 인한 이탈이 줄어듭니다. 무료배송으로 바꾸려면 건당 물류비 2,255원(극소형 기준)이 마진에서 빠지므로, 판매가를 올리거나 묶음 판매로 단가를 맞춰야 합니다. 계산기로 무료배송 전후 마진을 먼저 비교하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "옵션이 많으면 노출에 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "옵션 수 자체가 노출을 올리지는 않습니다. 다만 옵션명에 색상·사이즈·용량 단위가 들어가면 검색과 필터에 잡히기 쉬워집니다. 옵션을 늘리는 대신 판매되는 조합의 옵션명을 정확히 쓰고, 등록 속성을 함께 채우는 편이 효과적입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도착일이 늦어 이탈이 많습니다. 어떻게 줄이나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "출고 소요일과 배송 기간을 나눠 정확히 적고, 출고 마감 시간을 지켜 하루를 줄입니다. 재고가 부족해 지연되는 경우라면 다음 입고 예정일을 상세에 표시하고, 로켓그로스 입고 예약을 앞당겨 재고를 확보하십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b66-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>장바구니 이탈</span>
+      </nav>
+      <p class="hero-badge">블로그 66편 · 장바구니 이탈</p>
+      <h1 id="b66-title">장바구니 이탈<span class="accent">배송비와 옵션에서 갈립니다</span></h1>
+      <p class="lead">장바구니에 담는 것은 관심의 표시이고, 결제는 조건의 확인입니다. 담은 사람이 마지막 화면에서 멈추면 상품이 아니라 조건이 문제입니다.</p>
+
+      <div class="answer-block">
+        <p><strong>장바구니 이탈은 상품이 아니라 결제 직전 배송비·옵션·도착일에서 갈립니다.</strong><br>
+        배송비 조건은 제안가가 아니라 판매가 기준이라, 두 숫자를 같이 적어야 오해가 없습니다.<br>
+        옵션은 6~8개로 줄이고 품절 옵션은 숨기며, 도착 예정일은 상세 상단에 쓰십시오.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog66/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog66/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-08 업데이트 · 읽는 시간 약 10분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 이탈은 결제 직전 세 화면에서 갈립니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Where it breaks</p>
+        <h2 id="s1-title">이탈은 결제 직전 세 화면에서 갈립니다</h2>
+        <p>담기 → 옵션 선택 → 결제의 각 단계마다 멈추는 이유가 다릅니다. 단계별로 나눠야 고칠 곳이 보입니다.</p>
+      </div>
+
+      <div class="aeo">
+        장바구니 이탈은 상품 상세를 떠나는 것과 다릅니다. 담은 뒤에도 옵션 선택 화면, 배송비·도착일 확인 화면, 결제 수단 화면에서 각각 멈출 수 있고, 각 단계의 원인이 다릅니다. 예를 들어 장바구니 1,000건 중 결제 620건이라면 이탈은 380건이고, 그중 배송비 조건을 오해한 경우 120건, 옵션 선택이 어려운 경우 90건, 도착일이 늦어 이탈한 경우 80건, 나머지 90건이 기타라고 가정해 볼 수 있습니다. 이렇게 나누면 배송비 문구 한 줄을 고치는 일이 120건에 영향을 준다는 것을 알 수 있습니다. 다만 쿠팡에서 장바구니 단계별 수치를 모두 볼 수 있는 것은 아니므로, 문의·상품평·광고 지표에서 같은 신호를 모아 근사치를 만드는 편이 현실적입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 이탈 지점별 원인과 수정 위치</caption>
+          <thead>
+            <tr>
+              <th scope="col">이탈 지점</th>
+              <th scope="col">고객이 보는 것</th>
+              <th scope="col">흔한 원인</th>
+              <th scope="col">수정 위치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">옵션 선택</th>
+              <td>옵션 수, 품절 표시, 기본값</td>
+              <td>옵션 과다, 품절 옵션 노출</td>
+              <td>옵션 구조 정리</td>
+            </tr>
+            <tr>
+              <th scope="row">배송비 확인</th>
+              <td>무료배송 조건, 도서산간</td>
+              <td>조건 오해, 판매가와 제안가 혼동</td>
+              <td>상세 상단·결제 안내 문구</td>
+            </tr>
+            <tr>
+              <th scope="row">도착일 확인</th>
+              <td>출고 소요일, 도착 예정</td>
+              <td>배송 안내 누락</td>
+              <td>상세 상단 배송 문구</td>
+            </tr>
+            <tr>
+              <th scope="row">결제 수단</th>
+              <td>쿠폰 적용, 카드</td>
+              <td>쿠폰 적용 지점 오해</td>
+              <td>쿠폰 안내 문구</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">이탈 사유 분포는 이해를 돕기 위한 가정 예시입니다. 실제 비중은 카테고리·가격대·배송 방식에 따라 크게 다릅니다.</p>
+      </div>
+
+      <p>이 표에서 가장 고치기 쉬운 칸은 배송비와 도착일입니다. 둘 다 상세페이지 문구만 바꿔도 오해가 줄어들고, 재고·가격을 건드리지 않아 되돌리기도 쉽습니다. 반대로 옵션 구조는 한 번 바꾸면 판매 이력이 섞이므로 신중해야 합니다.</p>
+
+      <p>문의와 상품평에 단서가 남습니다. '배송비가 붙어서 그만뒀다', '사이즈를 몰라서 못 골랐다' 같은 문장이 반복되면 그것이 이탈 사유입니다. 상품평은 <a href="blog-review-first-30.html">10편 리뷰 첫 30개</a>의 분류표로 사유를 나눠 세면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 배송비는 조건과 기준 가격을 같이 적습니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Shipping cost</p>
+        <h2 id="s2-title">배송비는 조건과 기준 가격을 같이 적습니다</h2>
+        <p>'무료배송'만 크게 쓰면 조건이 작게 보입니다. 고객은 결제 화면에서 조건을 처음 발견하고, 그때 멈춥니다.</p>
+      </div>
+
+      <div class="aeo">
+        배송비 오해는 대부분 문구가 아니라 기준 가격에서 생깁니다. 무료배송 조건은 상품의 판매가를 기준으로 판단되고, 프로모션 제안가는 그 판단에 쓰이지 않습니다. 그래서 기획전에서 제안가를 무료배송 기준선 위로 잡아도 판매가가 아래라면 조건을 못 맞춥니다. 상세페이지에는 '무료배송 기준'과 '현재 판매가', '도서산간 추가 배송비' 세 가지를 같은 블록에 적어 두는 편이 안전합니다. 조건부 무료배송이라면 '2개 이상 구매 시 무료'처럼 조건을 숫자로 쓰고, 장바구니에서 조건이 채워졌는지 확인할 수 있게 안내합니다. 문구를 정리한 뒤에는 실제 주문 흐름을 모바일로 한 번 따라가며 결제 화면의 표시와 상세 문구가 같은지 대조해야 합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 배송비 표기 — 문제가 되는 문구와 수정 예시</caption>
+          <thead>
+            <tr>
+              <th scope="col">표기</th>
+              <th scope="col">고객이 받는 인상</th>
+              <th scope="col">수정 예시</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">무료배송</th>
+              <td>모든 조건에서 무료로 오해</td>
+              <td>판매가 19,800원 이상 무료배송(현재 19,800원)</td>
+            </tr>
+            <tr>
+              <th scope="row">조건부 무료</th>
+              <td>조건이 결제에서야 보임</td>
+              <td>2개 이상 구매 시 무료, 1개는 배송비 3,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">도서산간 별도</th>
+              <td>문구가 하단에만 있음</td>
+              <td>상단 배송 안내에 도서산간 추가 3,000원 명시</td>
+            </tr>
+            <tr>
+              <th scope="row">출고 1~2일</th>
+              <td>도착일을 하루로 오해</td>
+              <td>출고 1일 + 배송 1~2일, 평일 기준</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">배송비 금액과 조건은 상품·계약·지역에 따라 다릅니다. 위 금액은 문구 구조를 보여 주기 위한 예시이며, 실제 조건은 Wing 배송 설정과 최신 안내로 확인하십시오.</p>
+      </div>
+
+      <p>같은 원칙이 기획전에도 적용됩니다. 프로모션은 무료배송 상품만 지원되고, 배송비 조건 판단은 제안가가 아니라 판매가로 합니다. 기획전을 신청하면서 배송비 문구를 그대로 두면, 승인은 받았는데 결제 화면에서 조건이 달라 보이는 상황이 생깁니다. <a href="blog-promotion-event.html">63편 기획전·특가</a>의 준비물 목록에 이 항목을 넣어 두십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 옵션은 여섯 개에서 여덟 개로 줄입니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Options</p>
+        <h2 id="s3-title">옵션은 여섯 개에서 여덟 개로 줄입니다</h2>
+        <p>옵션이 많으면 고객이 고르는 데 시간이 걸리고, 품절 옵션이 섞이면 아예 포기합니다. 선택은 쉽게, 정보는 위에.</p>
+      </div>
+
+      <div class="aeo">
+        옵션 구조는 선택 수, 이름, 기본값, 품절 표시 네 가지로 정리합니다. 한 상품의 옵션이 6~8개를 넘으면 고객이 비교에 시간을 쓰다 이탈하므로, 실제 판매가 몰리는 조합만 남기고 나머지는 별도 상품으로 분리합니다. 옵션명은 '색상-사이즈'처럼 순서를 고정하고 단위를 붙여 씁니다. 기본값은 판매 비중이 가장 높은 조합으로 두되, 고객이 선택하지 않은 상태로 결제되지 않도록 확인이 필요한 구조인지 점검합니다. 품절 옵션은 숨기거나 '일시 품절'로 표시해, 고를 수 없는 옵션 때문에 이탈하지 않게 합니다. 옵션을 줄이면 리뷰가 한 곳에 모이고 검색 필터도 단순해져, 이탈과 노출 두 가지가 함께 좋아집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 옵션 구조 정리 전후</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">정리 전</th>
+              <th scope="col">정리 후</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">옵션 수</th>
+              <td>14개(색상 7 × 사이즈 2)</td>
+              <td>6개(판매 상위 3색 × 2사이즈)</td>
+            </tr>
+            <tr>
+              <th scope="row">옵션명</th>
+              <td>빨강, L, 대형 등 혼용</td>
+              <td>색상-사이즈 순서 고정, 단위 표기</td>
+            </tr>
+            <tr>
+              <th scope="row">품절 처리</th>
+              <td>품절 옵션 그대로 노출</td>
+              <td>숨김 또는 일시 품절 표시</td>
+            </tr>
+            <tr>
+              <th scope="row">리뷰</th>
+              <td>옵션별로 흩어짐</td>
+              <td>한 상품에 누적</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">옵션 수 권장 범위는 상품 유형과 카테고리 가이드에 따라 다릅니다. 정리 전후 판매량을 같은 기간으로 비교해 판단하십시오.</p>
+      </div>
+
+      <p>옵션을 줄일 때는 판매 이력을 먼저 봅니다. 90일 동안 한 번도 팔리지 않은 옵션은 수요가 없는 것이므로 과감히 정리하고, 대신 그 조합을 원하는 고객을 위해 별도 상품이나 문의 안내를 남깁니다. 반대로 판매 상위 조합을 없애면 기존 고객이 이탈하니, 상위 80%를 차지하는 조합은 그대로 두십시오.</p>
+
+      <p>옵션명은 검색과 필터에도 영향을 줍니다. 색상·사이즈·용량 단위를 통일하면 속성 필터에 잡히기 쉬워집니다. 등록 속성과 옵션의 역할 구분은 <a href="blog-product-attributes.html">73편 상품 등록 속성</a>에서 이어집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 도착 예정일과 재고를 먼저 보여 줍니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Arrival date</p>
+        <h2 id="s4-title">도착 예정일과 재고를 먼저 보여 줍니다</h2>
+        <p>배송이 늦다는 사실보다, 늦는 줄 모르고 주문하는 것이 문제입니다. 도착일은 상세 상단에 씁니다.</p>
+      </div>
+
+      <div class="aeo">
+        도착일 안내는 출고 소요일과 배송 기간을 나눠 적는 방식이 정확합니다. 예를 들어 출고 1일에 배송 1~2일이면 평일 기준 2~3일이 걸린다고 쓰고, 주말·공휴일이 끼면 하루에서 이틀이 더 붙는다는 점을 함께 표시합니다. 로켓그로스 상품은 출고 소요일이 자동으로 1일로 잡히지만, 판매자배송 상품은 설정값이 그대로 노출되므로 실제 출고 가능 시간과 맞는지 확인해야 합니다. 재고가 얼마 남지 않은 상품은 '잔여 수량'을 적는 것보다 '다음 입고 예정일'을 적는 편이 이탈을 줄입니다. 도착일 문구를 상세 상단과 배송 안내 두 곳에 같은 내용으로 넣고, 프로모션 기간처럼 조건이 달라지는 때에는 그 기간에만 다른 문구를 쓰십시오.
+      </div>
+
+      <p>도착일을 줄이는 일은 문구보다 운영입니다. 출고 마감 시간을 지키면 하루가 줄고, 재고가 있으면 품절로 인한 지연이 사라집니다. 하루 안에 출고하는 운영표는 <a href="blog-cutoff-time.html">48편 출고 마감</a>에, 재고가 떨어질 때의 대응은 <a href="blog-out-of-stock.html">49편 품절 대응</a>에 있습니다.</p>
+
+      <p>마지막으로 결제 화면과 상세 문구를 대조하십시오. 상세에서 '무료배송'이라고 썼는데 결제 화면에 배송비가 뜨면, 그 한 건은 이탈이 아니라 반품이나 문의로 돌아옵니다. 문구를 바꾼 날 모바일로 주문 흐름을 끝까지 따라가 확인하는 습관이면 충분합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">장바구니 이탈 점검 5단계</h2>
+        <p>단계별로 나누고, 문구부터 고칩니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>담기와 결제 사이 단계를 나눈다</h3>
+          <p>옵션 선택, 배송비 확인, 도착일 확인, 결제 수단 네 단계로 나누고 각 단계에서 멈출 만한 조건을 적습니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>문의·상품평에서 이탈 사유를 센다</h3>
+          <p>'배송비', '사이즈', '늦음' 같은 단어가 반복되는지 확인해 사유를 세 가지로 분류합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>배송비·도착일 문구를 고친다</h3>
+          <p>무료배송 조건, 현재 판매가, 도서산간, 출고·배송 기간을 상세 상단 한 블록에 넣습니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>옵션을 6~8개로 정리한다</h3>
+          <p>판매 상위 조합만 남기고 품절 옵션은 숨깁니다. 옵션명 순서와 단위를 통일합니다.</p>
+          <span class="meta">1일</span>
+        </li>
+        <li>
+          <h3>7일 뒤 전환율과 문의를 비교한다</h3>
+          <p>같은 요일 기준으로 구매 전환과 배송 문의 건수를 비교하고, 남은 이탈 사유를 기록합니다.</p>
+          <span class="meta">7일</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b66-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b66-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog66/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog66/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog66/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">장바구니 이탈에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>'무료배송'만 크게 씁니다.</strong> 조건이 결제 화면에서야 보이면 그 자리에서 멈춥니다. 기준 가격과 현재 판매가, 도서산간 조건을 같은 블록에 숫자로 적으십시오.</li>
+        <li><strong>옵션을 많이 두면 선택이 늘어난다고 봅니다.</strong> 14개 옵션은 고르는 시간을 늘리고 리뷰를 흩어지게 합니다. 판매 상위 조합 6~8개로 줄이고 나머지는 별도 상품으로 분리하십시오.</li>
+        <li><strong>품절 옵션을 그대로 둡니다.</strong> 고를 수 없는 옵션이 보이면 고객은 상품 자체를 의심합니다. 숨기거나 일시 품절로 표시하십시오.</li>
+        <li><strong>도착일을 배송 안내에만 씁니다.</strong> 고객은 상세 상단에서 결정합니다. 출고 소요일과 배송 기간을 나눠 상단에 적고, 프로모션 기간에는 그 기간 문구로 바꾸십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">장바구니 이탈, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 장바구니 이탈률은 어떻게 확인하나요?</h3>
+          <p>쿠팡에서 장바구니 단계별 수치를 모두 볼 수 있는 것은 아니므로, 판매 수량과 상품 조회 지표, 문의·상품평의 단어를 함께 보며 근사치를 만듭니다. 같은 기간의 조회 대비 판매 비율을 추세로 비교하고, 문의에서 반복되는 단어를 사유로 분류하면 어느 지점을 고쳐야 하는지 좁혀집니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 배송비를 무료로 바꾸면 이탈이 줄어드나요?</h3>
+          <p>조건을 명확히 적는 것만으로도 오해로 인한 이탈이 줄어듭니다. 무료배송으로 바꾸려면 건당 물류비 2,255원(극소형 기준)이 마진에서 빠지므로, 판매가를 올리거나 묶음 판매로 단가를 맞춰야 합니다. 계산기로 무료배송 전후 마진을 먼저 비교하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 옵션이 많으면 노출에 유리한가요?</h3>
+          <p>옵션 수 자체가 노출을 올리지는 않습니다. 다만 옵션명에 색상·사이즈·용량 단위가 들어가면 검색과 필터에 잡히기 쉬워집니다. 옵션을 늘리는 대신 판매되는 조합의 옵션명을 정확히 쓰고, 등록 속성을 함께 채우는 편이 효과적입니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 도착일이 늦어 이탈이 많습니다. 어떻게 줄이나요?</h3>
+          <p>출고 소요일과 배송 기간을 나눠 정확히 적고, 출고 마감 시간을 지켜 하루를 줄입니다. 재고가 부족해 지연되는 경우라면 다음 입고 예정일을 상세에 표시하고, 로켓그로스 입고 예약을 앞당겨 재고를 확보하십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>담은 사람이 멈추는 자리는 상품이 아니라 조건입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog66/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog66/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">전환율과 함께 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">67</span>
+          <h3><a href="blog-review-photo.html">쿠팡 상품평 이미지·영상 — 부탁 문구와 타이밍</a></h3>
+          <p class="small">리뷰 이벤트 조건·비용(2,200원), 권장·비권장 문구표, 시점별 요청, 사진 비율 목표.</p>
+        </article>
+        <article class="card">
+          <span class="num">72</span>
+          <h3><a href="blog-detail-notice-copy.html">상세페이지 배송·교환 고지 — 분쟁 막는 표기</a></h3>
+          <p class="small">다섯 항목 표, 모호한 문구 수정 예, 분쟁 3패턴, 위치·글자 크기.</p>
+        </article>
+        <article class="card">
+          <span class="num">68</span>
+          <h3><a href="blog-negative-review.html">쿠팡 부정 리뷰 대응 — 삭제 요청과 공개 답변</a></h3>
+          <p class="small">삭제 대상 구분표, 증빙·접수 절차 5단계, 답변 3문장 예시, 사유별 수정 표.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">배송비를 바꾸기 전에 마진부터 확인하십시오</h2>
+      <p>무료배송으로 바꾸면 건당 물류비가 그대로 빠집니다. 판매가·원가·수수료율을 넣어 무료배송 전후 순마진을 비교한 뒤 결정하십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog66/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog66/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog66/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (74편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-08. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>
