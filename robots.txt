@@ -165,5 +165,11 @@ Allow: /blog-ai-ad-report.html
 Allow: /blog-ai-review-analysis.html
 Allow: /blog-ai-stock-alert.html
 Allow: /blog-ai-settlement-sheet.html
+Allow: /blog-ai-detail-copy.html
+Allow: /blog-ai-price-monitor.html
+Allow: /blog-ai-daily-routine.html
+Allow: /blog-ai-cs-template.html
+Allow: /blog-ai-sales-dashboard.html
+Allow: /blog-ai-30day-roadmap.html
 # Sitemap
 Sitemap: https://ceo475.github.io/sitemap.xml

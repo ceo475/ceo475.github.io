@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상세페이지 문구 AI 생성 — 금지어까지 검수</title>
+<meta name="description" content="상세페이지 문구를 AI로 만드는 순서입니다. 일곱 단 구조, 입력 다섯 가지, 금지어 네 묶음과 대체 문구, 출력 형식 프롬프트, 검수 다섯 칸, 2주 비교 설계를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-ai-detail-copy.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="상세페이지 문구 AI 생성 — 금지어까지 검수">
+<meta property="og:description" content="문구는 일곱 칸을 채우는 일입니다. 입력 5종과 금지어 4묶음, 검수 5칸을 갖추면 초안 30분이 5분이 됩니다.">
+<meta property="og:url" content="https://ceo475.github.io/blog-ai-detail-copy.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="상세페이지 문구 AI 생성 — 금지어까지 검수">
+<meta name="twitter:description" content="문구는 일곱 칸을 채우는 일입니다. 입력 5종과 금지어 4묶음, 검수 5칸을 갖추면 초안 30분이 5분이 됩니다.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-ai-detail-copy.html#post",
+      "headline": "상세페이지 문구 AI 생성 — 금지어까지 검수",
+      "description": "상세페이지 문구를 AI로 만드는 순서입니다. 일곱 단 구조, 입력 다섯 가지, 금지어 네 묶음과 대체 문구, 출력 형식 프롬프트, 검수 다섯 칸, 2주 비교 설계를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "articleSection": "AI 자동화/운영",
+      "keywords": [
+        "상세페이지 AI",
+        "상세 문구 자동화",
+        "금지어 검수",
+        "상품 상세 카피",
+        "피클 AI 상세페이지",
+        "상세 문구 템플릿"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-ai-detail-copy.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "상세페이지 문구"
+        },
+        {
+          "@type": "Thing",
+          "name": "AI 카피 생성"
+        },
+        {
+          "@type": "Thing",
+          "name": "금지어 검수"
+        },
+        {
+          "@type": "Thing",
+          "name": "상세 구조"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-ai-detail-copy.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "상세 문구 AI",
+          "item": "https://ceo475.github.io/blog-ai-detail-copy.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-ai-detail-copy.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "상세 문구를 AI로 쓰면 심의에 걸리지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI가 만든 문구에도 같은 심의 기준이 적용됩니다. 최상급·효능·보증·가격 네 묶음을 금지어로 넣고 검수 다섯 칸에서 사실 여부를 확인하면 반려 가능성을 줄일 수 있습니다. 다만 최종 책임은 판매자에게 있으므로 반려 사례를 사전에 계속 쌓아 두십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어느 단부터 다시 쓰면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "클릭은 되는데 구매가 안 되면 1~4단을, 구매 후 반품이 많으면 5~7단을 먼저 봅니다. 예시로 전환율이 3% 아래라면 첫 화면 문장과 스펙 표를 함께 고치고 2주 뒤 같은 조건으로 비교하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "문구 분량은 어느 정도가 맞나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "첫 화면 15자 안팎, 문제와 해결 각 2~3문장, 사용 장면 2문장이 기준입니다. 모바일에서 두 줄을 넘으면 읽히지 않으므로 초안을 받은 뒤 화면에서 줄바꿈을 확인하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "효과는 어떻게 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가격·광고·재고를 고정하고 2주 동안 전환율과 반품률만 비교합니다. 판매 1,000건 기준으로 전환율 0.3%p 차이는 주문 3건 차이이므로, 표본이 작으면 4주로 늘려 판정하십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b99-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>상세 문구 AI</span>
+      </nav>
+      <p class="hero-badge">블로그 99편 · 상세 문구</p>
+      <h1 id="b99-title">상세 문구는 감으로 쓰는 것이 아니라<span class="accent">구조와 검수로 만듭니다</span></h1>
+      <p class="lead">문구가 안 써지는 이유는 재능이 아니라 순서입니다. 어느 칸에 무엇을 넣을지 정해 두면 초안은 금방 나옵니다.</p>
+
+      <div class="answer-block">
+        <p><strong>상세 문구는 일곱 단 구조에 맞춰 채우면 비어 있는 칸이 남지 않습니다.</strong><br>
+        AI에는 상품 사실·고객·장면·차별점·금지어 다섯을 함께 주어야 합니다.<br>
+        금지어 사전과 검수 다섯 칸을 모두 통과한 문구만 상세페이지에 올립니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog99/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog99/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-08 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 문구는 일곱 단 구조의 빈칸을 채우는 일입니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Seven blocks</p>
+        <h2 id="s1-title">문구는 일곱 단 구조의 빈칸을 채우는 일입니다</h2>
+        <p>어디에 무슨 말을 넣을지 정해 두면, AI에게 시킬 일도 검수할 곳도 분명해집니다.</p>
+      </div>
+
+      <div class="aeo">
+        상세페이지 문구는 첫 화면 후킹, 문제 제기, 해결 방식, 사용 장면, 스펙 표, 비교, 고지 일곱 단으로 나누어 채웁니다. 첫 화면은 3초 안에 읽히도록 15자 안팎의 한 문장으로 쓰고, 문제 제기는 고객이 검색창에 넣은 말을 그대로 씁니다. 해결 방식에는 소재·구조·용량처럼 확인 가능한 사실만 넣고, 사용 장면은 하루 중 언제 어떤 동작으로 쓰는지를 두 문장으로 그립니다. 스펙 표는 수치와 단위를 맞추고, 비교는 같은 조건의 대안과 무엇이 다른지만 적습니다. 마지막 고지에는 배송·교환·반품 조건을 넣습니다. 일곱 칸을 미리 정해 두면 문구를 새로 쓸 때 빈칸이 남지 않고, AI에 맡겨도 어느 칸에 무엇을 넣을지 지시할 수 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 상세 문구 일곱 단과 역할</caption>
+          <thead>
+            <tr>
+              <th scope="col">단</th>
+              <th scope="col">역할</th>
+              <th scope="col">분량</th>
+              <th scope="col">넣을 것</th>
+              <th scope="col">빼야 할 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1 첫 화면</th>
+              <td>3초 후킹</td>
+              <td>15자 안팎</td>
+              <td>고객이 쓰는 말</td>
+              <td>브랜드 자랑</td>
+            </tr>
+            <tr>
+              <th scope="row">2 문제</th>
+              <td>검색한 이유</td>
+              <td>2문장</td>
+              <td>불편의 구체</td>
+              <td>과장된 공포</td>
+            </tr>
+            <tr>
+              <th scope="row">3 해결</th>
+              <td>작동 방식</td>
+              <td>3문장</td>
+              <td>소재·구조·용량</td>
+              <td>효능·보증</td>
+            </tr>
+            <tr>
+              <th scope="row">4 장면</th>
+              <td>쓰는 순간</td>
+              <td>2문장</td>
+              <td>시간·장소·동작</td>
+              <td>가상의 후기</td>
+            </tr>
+            <tr>
+              <th scope="row">5 스펙</th>
+              <td>확인 수치</td>
+              <td>표 1개</td>
+              <td>실측·단위·구성</td>
+              <td>측정 안 한 값</td>
+            </tr>
+            <tr>
+              <th scope="row">6 비교</th>
+              <td>대안 차이</td>
+              <td>3줄</td>
+              <td>같은 조건 비교</td>
+              <td>경쟁사 비방</td>
+            </tr>
+            <tr>
+              <th scope="row">7 고지</th>
+              <td>분쟁 예방</td>
+              <td>4항목</td>
+              <td>배송·교환·반품</td>
+              <td>모호한 문구</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">분량과 순서는 상품군에 맞게 조정하십시오. 표와 고지는 문구보다 먼저 확정해야 검수에서 되돌아오지 않습니다.</p>
+      </div>
+
+      <p>일곱 단 가운데 매출을 가르는 곳은 1단과 5단입니다. 1단은 클릭 이후 이탈을, 5단은 반품을 줄입니다. 나머지 다섯 단은 그 둘을 뒷받침하는 설명입니다. 그래서 문구를 새로 쓸 때도 1단과 5단을 먼저 확정하고 나머지를 채우는 순서가 빠릅니다.</p>
+
+      <p>고지는 문구가 아니라 약속입니다. 배송 소요일, 교환·반품 비용, 구성품 수량을 표로 먼저 정하고 그 문장을 7단에 넣으십시오. 고지 항목은 <a href='blog-detail-notice-copy.html'>72편 배송·교환 고지</a>의 다섯 가지를 그대로 쓰면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. AI에 넣을 입력은 다섯 가지입니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Input</p>
+        <h2 id="s2-title">AI에 넣을 입력은 다섯 가지입니다</h2>
+        <p>상품명만 주면 어디서나 쓸 수 있는 문장이 나옵니다. 사실과 장면, 금지어를 함께 주십시오.</p>
+      </div>
+
+      <div class="aeo">
+        AI에 상세 문구를 맡길 때는 상품 사실, 고객, 사용 장면, 차별점, 금지어 다섯 가지를 입력으로 줍니다. 상품 사실은 소재·치수·용량·구성·인증처럼 확인 가능한 값이고, 고객은 누가 어떤 이유로 사는지입니다. 사용 장면은 언제 어디서 어떻게 쓰는지를 한 줄로 적고, 차별점은 같은 카테고리의 대안과 다른 점 하나를 고릅니다. 마지막으로 금지어 목록을 넣어 그 표현이 나오면 대체 문구로 바꾸게 합니다. 이 다섯이 없으면 AI는 '최고급 소재'처럼 확인할 수 없는 문장을 만듭니다. 입력을 표로 정리해 두면 상품마다 값만 바꿔 넣으면 되고, 초안 작성 시간은 30분에서 5분 안쪽으로 줄어듭니다(예시).
+      </div>
+
+      <ul class="checklist">
+        <li><strong>상품 사실</strong> — 소재·치수·용량·구성·인증처럼 확인 가능한 값만 적습니다.</li>
+        <li><strong>고객</strong> — 누가, 어떤 상황에서, 무엇을 해결하려고 사는지 한 줄로 씁니다.</li>
+        <li><strong>사용 장면</strong> — 언제·어디서·어떻게 쓰는지 동작까지 적습니다.</li>
+        <li><strong>차별점</strong> — 같은 카테고리 대안과 다른 점 하나만 고릅니다.</li>
+        <li><strong>금지어</strong> — 최상급·효능·보증·가격 표현 목록을 함께 넣습니다.</li>
+      </ul>
+
+      <pre style="background:#0d1420;color:#e8f5ec;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.6"><code>요청 예시 — 상세 1~4단 초안
+
+역할: 쿠팡 상세페이지 카피라이터
+입력:
+  상품 사실: 소재·치수·용량·구성·인증
+  고객: 누가, 어떤 이유로 사는지
+  사용 장면: 언제·어디서·어떻게
+  차별점: 같은 카테고리 대안과 다른 점 1개
+  금지어: 최상급·효능·보증·가격 표현
+출력:
+  1단 후킹 1문장 (15자 안팎)
+  2단 문제 2문장
+  3단 해결 3문장
+  4단 사용 장면 2문장
+조건: 입력에 없는 수치·효능·후기는 만들지 말 것
+금지: 100%, 부작용 없음, 평생 보장</code></pre>
+
+      <p>출력을 1~4단으로 자르는 이유는 검수 때문입니다. 다섯 문장씩 나눠 받으면 어느 문장이 어느 칸에 들어가는지 헷갈리지 않고, 마음에 들지 않는 단만 다시 요청할 수 있습니다. 5~7단은 사실과 표라서 AI보다 상품 등록 화면의 값이 정확합니다.</p>
+
+      <p>같은 입력을 쓰면 결과도 비슷해집니다. 그래서 차별점 한 줄은 상품마다 반드시 다르게 적으십시오. 차별점이 비어 있으면 문구가 이전 상품과 겹칩니다. 검색에 쓰는 이름은 <a href='blog-product-name-review.html'>79편 상품명 심의</a>의 표현 기준을 함께 보십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 금지어는 사전으로 고정합니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Banned words</p>
+        <h2 id="s3-title">금지어는 사전으로 고정합니다</h2>
+        <p>한 번 표로 만들어 두면 매번 같은 실수를 하지 않습니다. 대체 문구까지 함께 두십시오.</p>
+      </div>
+
+      <div class="aeo">
+        상세 문구의 금지어는 최상급, 효능, 보증, 가격 네 묶음으로 나눠 사전을 만듭니다. 최상급은 최고·1등·유일·완벽 같은 표현이고, 효능은 치료·개선·다이어트처럼 의약품으로 오해될 수 있는 말입니다. 보증은 평생·무조건·100%처럼 조건 없는 약속이고, 가격은 최저가·원가 이하처럼 비교 근거가 없는 표현입니다. 각 묶음에 대체 문구를 붙여 두면 AI가 금지어를 만났을 때 스스로 바꿔 씁니다. 표시광고법과 쿠팡 심의 기준은 조정되므로 분기마다 사전을 갱신하고, 반려된 문구는 사유와 함께 바로 추가하십시오. 사전이 두꺼워질수록 검수 시간은 짧아집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 금지어 네 묶음과 대체 문구</caption>
+          <thead>
+            <tr>
+              <th scope="col">묶음</th>
+              <th scope="col">대표 표현</th>
+              <th scope="col">걸리는 이유</th>
+              <th scope="col">대체 문구</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">최상급</th>
+              <td>최고·1등·유일·완벽</td>
+              <td>실증자료 없는 과장</td>
+              <td>국내 생산·자체 검수</td>
+            </tr>
+            <tr>
+              <th scope="row">효능</th>
+              <td>치료·개선·다이어트</td>
+              <td>의약품으로 오해</td>
+              <td>사용감·편의 중심</td>
+            </tr>
+            <tr>
+              <th scope="row">보증</th>
+              <td>평생·무조건·100%</td>
+              <td>조건 없는 약속</td>
+              <td>교환·반품 조건 명시</td>
+            </tr>
+            <tr>
+              <th scope="row">가격</th>
+              <td>최저가·원가 이하</td>
+              <td>비교 근거 없음</td>
+              <td>단위당 가격 표기</td>
+            </tr>
+            <tr>
+              <th scope="row">순위</th>
+              <td>판매 1위·인기 1위</td>
+              <td>기준·기간 불명</td>
+              <td>기간 붙인 판매 수량</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">표현 기준은 2026년 11월까지 공개된 심의 사례를 정리한 것입니다. 최종 판단은 표시광고법과 쿠팡 최신 심의 기준으로 확인하십시오.</p>
+      </div>
+
+      <p>대체 문구는 비슷한 말이 아니라 검증 가능한 말이어야 합니다. '최고급'을 '국내 생산'으로 바꾸면 확인할 수 있지만 '프리미엄'으로 바꾸면 같은 문제가 남습니다. 바꾼 문장에 숫자나 출처가 붙는지로 판정하십시오.</p>
+
+      <p>반려된 문구는 사유와 함께 사전에 넣습니다. 사유를 그대로 적어 두면 다음 상품에서 같은 표현을 쓰지 않습니다. 위험 표현과 실증자료 기준은 <a href='blog-exaggerated-ad.html'>86편 과장 광고</a>에 묶어 두었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 검수 다섯 칸과 2주 비교가 품질을 고정합니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Check</p>
+        <h2 id="s4-title">검수 다섯 칸과 2주 비교가 품질을 고정합니다</h2>
+        <p>올리기 전 다섯 칸을 통과시키고, 바꾼 뒤에는 문구만 바꿔 2주 동안 비교하십시오.</p>
+      </div>
+
+      <div class="aeo">
+        상세 문구는 올리기 전에 검수 다섯 칸을 통과시킵니다. 사실 확인, 금지어 통과, 단위·수치 일치, 고지 누락 없음, 모바일 두 줄 넘김 없음입니다. 이 다섯 칸은 사람이 3분이면 볼 수 있고, 반려와 분쟁의 상당 부분을 막습니다. 문구를 바꾼 뒤에는 2주 동안 가격·광고·재고를 그대로 두고 전환율과 반품률만 비교합니다. 같은 기간에 여러 칸을 바꾸면 무엇이 효과가 있었는지 알 수 없습니다. 예시로 전환율이 3.1%에서 3.4%로 오르면 판매 1,000건당 주문이 3건 늘어나는 계산입니다. 표본이 작은 상품은 4주로 늘려 판정하십시오.
+      </div>
+
+      <ul class="checklist">
+        <li><strong>사실 확인</strong> — 입력에 없는 수치·효능·후기가 섞이지 않았는지 봅니다.</li>
+        <li><strong>금지어 통과</strong> — 네 묶음 사전과 대조해 남은 표현을 지웁니다.</li>
+        <li><strong>단위·수치 일치</strong> — 표의 값과 본문 문장이 같은지 확인합니다.</li>
+        <li><strong>고지 누락 없음</strong> — 배송·교환·반품 네 항목이 모두 있는지 봅니다.</li>
+        <li><strong>모바일 확인</strong> — 두 줄을 넘는 문장은 잘라 한 줄로 만듭니다.</li>
+      </ul>
+
+      <p>검수를 표로 남기면 다음 상품에서 시간이 줄어듭니다. 상품별로 어떤 칸에서 걸렸는지 한 줄씩 적어 두면, 반복되는 실수가 보입니다. 대체로 1단 문장이 길고 5단 단위가 빠지는 경우가 많습니다.</p>
+
+      <p>바꾼 문구의 효과는 전환율과 반품률로만 판정합니다. 클릭률은 썸네일이, 노출은 상품명과 가격이 흔듭니다. 문구 실험 중에 썸네일까지 바꾸면 결과를 해석할 수 없습니다. 썸네일 실험은 <a href='blog-thumbnail-ctr.html'>71편 썸네일 클릭률</a>에서 따로 설계하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">상세 문구 AI 작성 5단계</h2>
+        <p>빈칸을 찾고, 입력 다섯을 채우고, 초안을 받고, 검수하고, 2주 뒤 비교합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>일곱 단 표에 지금 문구를 채워 넣는다</h3>
+          <p>비어 있는 칸이 어디인지 먼저 확인합니다.</p>
+          <span class="meta">15분</span>
+        </li>
+        <li>
+          <h3>상품 사실·고객·장면·차별점·금지어를 정리한다</h3>
+          <p>입력 표 다섯 칸을 상품마다 새로 채웁니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>1~4단 초안을 받고 5~7단은 등록 화면 값으로 채운다</h3>
+          <p>표와 고지는 AI가 아니라 등록 정보에서 가져옵니다.</p>
+          <span class="meta">15분</span>
+        </li>
+        <li>
+          <h3>검수 다섯 칸을 통과시킨다</h3>
+          <p>사실·금지어·단위·고지·모바일 줄바꿈을 확인합니다.</p>
+          <span class="meta">5분</span>
+        </li>
+        <li>
+          <h3>2주 동안 전환율과 반품률만 비교한다</h3>
+          <p>가격·광고·썸네일은 그대로 두고 문구만 바꿉니다.</p>
+          <span class="meta">2주</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b99-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b99-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog99/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog99/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog99/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">상세 문구에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>상품명만 주고 문구를 만듭니다.</strong> 사실·고객·장면·차별점·금지어 다섯을 함께 주어야 확인 가능한 문장이 나옵니다.</li>
+        <li><strong>금지어를 매번 눈으로 찾습니다.</strong> 묶음별 사전과 대체 문구를 두고 검수 단계에서 기계적으로 걸러야 빠뜨리지 않습니다.</li>
+        <li><strong>문구와 가격·썸네일을 함께 바꿉니다.</strong> 무엇이 효과가 있었는지 알 수 없습니다. 2주 동안은 문구만 바꾸십시오.</li>
+        <li><strong>고지를 나중에 채웁니다.</strong> 배송·교환·반품 조건이 비면 분쟁이 됩니다. 표와 고지를 먼저 확정하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">상세 문구 AI 작성, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 상세 문구를 AI로 쓰면 심의에 걸리지 않나요?</h3>
+          <p>AI가 만든 문구에도 같은 심의 기준이 적용됩니다. 최상급·효능·보증·가격 네 묶음을 금지어로 넣고 검수 다섯 칸에서 사실 여부를 확인하면 반려 가능성을 줄일 수 있습니다. 다만 최종 책임은 판매자에게 있으므로 반려 사례를 사전에 계속 쌓아 두십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 어느 단부터 다시 쓰면 되나요?</h3>
+          <p>클릭은 되는데 구매가 안 되면 1~4단을, 구매 후 반품이 많으면 5~7단을 먼저 봅니다. 예시로 전환율이 3% 아래라면 첫 화면 문장과 스펙 표를 함께 고치고 2주 뒤 같은 조건으로 비교하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 문구 분량은 어느 정도가 맞나요?</h3>
+          <p>첫 화면 15자 안팎, 문제와 해결 각 2~3문장, 사용 장면 2문장이 기준입니다. 모바일에서 두 줄을 넘으면 읽히지 않으므로 초안을 받은 뒤 화면에서 줄바꿈을 확인하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 효과는 어떻게 확인하나요?</h3>
+          <p>가격·광고·재고를 고정하고 2주 동안 전환율과 반품률만 비교합니다. 판매 1,000건 기준으로 전환율 0.3%p 차이는 주문 3건 차이이므로, 표본이 작으면 4주로 늘려 판정하십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>문구는 잘 쓰는 사람이 아니라, 검수하는 사람이 오래 씁니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog99/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog99/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">상세페이지와 함께 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">79</span>
+          <h3><a href="blog-product-name-review.html">쿠팡 상품명 심의 — 반려되는 표현 정리</a></h3>
+          <p class="small">120자 상한·80자 권장, 다섯 블록, 금지 특수문자 20개와 다섯 범주, 정리 전후 96자→35자, 단계별 조치.</p>
+        </article>
+        <article class="card">
+          <span class="num">72</span>
+          <h3><a href="blog-detail-notice-copy.html">상세페이지 배송·교환 고지 — 분쟁 막는 표기</a></h3>
+          <p class="small">다섯 항목 표, 모호한 문구 수정 예, 분쟁 3패턴, 위치·글자 크기.</p>
+        </article>
+        <article class="card">
+          <span class="num">71</span>
+          <h3><a href="blog-thumbnail-ctr.html">쿠팡 썸네일 클릭률 — 3초 안에 고르게</a></h3>
+          <p class="small">통과·탈락 기준표, 금지 요소, 클릭률 0.5%p의 매출 환산, 카테고리별 연출.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">이번 상품 문구의 빈칸부터 확인하십시오</h2>
+      <p>일곱 단 중 비어 있는 칸을 알면 다시 쓸 곳이 정해집니다. 그 차이가 마진에 얼마인지는 계산기에 숫자를 넣어 바로 볼 수 있습니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog99/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog99/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog99/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (104편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-08. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

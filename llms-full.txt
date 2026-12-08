@@ -464,7 +464,7 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/guide-detail-page-ctr.html — 3편 상세페이지 3초 훅·7단
 - https://ceo475.github.io/guide-settlement-roas.html — 4편 정산서 누수 3곳·손익분기 ROAS
 - https://ceo475.github.io/calc.html — 무료 마진·손익분기 ROAS 계산기
-- https://ceo475.github.io/blog.html — 실전 블로그 허브(98편, 읽기 순서)
+- https://ceo475.github.io/blog.html — 실전 블로그 허브(104편, 읽기 순서)
 - https://ceo475.github.io/blog-rocketgrowth-vs-wing.html — 1편 로켓그로스 vs 윙
 - https://ceo475.github.io/blog-storage-fee-30days.html — 2편 30일 보관료·발주 공식
 - https://ceo475.github.io/blog-return-loss-prevention.html — 3편 반품·파손 손실
@@ -563,6 +563,12 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/blog-ai-review-analysis.html — 96편 쿠팡 리뷰 AI 분석
 - https://ceo475.github.io/blog-ai-stock-alert.html — 97편 쿠팡 재고 알림 자동화
 - https://ceo475.github.io/blog-ai-settlement-sheet.html — 98편 쿠팡 정산서 자동 집계
+- https://ceo475.github.io/blog-ai-detail-copy.html — 99편 상세페이지 문구 AI 생성
+- https://ceo475.github.io/blog-ai-price-monitor.html — 100편 경쟁사 가격 모니터링 자동화
+- https://ceo475.github.io/blog-ai-daily-routine.html — 101편 쿠팡 셀러 하루 루틴 자동화
+- https://ceo475.github.io/blog-ai-cs-template.html — 102편 쿠팡 CS 답변 템플릿 자동화
+- https://ceo475.github.io/blog-ai-sales-dashboard.html — 103편 쿠팡 매출 대시보드 만들기
+- https://ceo475.github.io/blog-ai-30day-roadmap.html — 104편 쿠팡 셀러 AI 자동화 로드맵 30일
 - https://ceo475.github.io/about.html — 운영자 경력·근거·운영 원칙
 - https://ceo475.github.io/llms.txt — 요약본
 - https://ceo475.github.io/sitemap.xml — 전체 URL 목록

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 셀러 AI 자동화 로드맵 30일 — 순서와 체크포인트</title>
+<meta name="description" content="쿠팡 셀러 AI 자동화를 30일에 붙이는 순서입니다. 4주 로드맵표, 우선순위 계산(빈도×시간×오류), 주간 체크포인트, 되돌림 기준과 90일 확장 계획을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-ai-30day-roadmap.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 셀러 AI 자동화 로드맵 30일 — 순서와 체크포인트">
+<meta property="og:description" content="1주 기록, 2주 반복 업무 하나, 3주 확장, 4주 판단 자동화. 30일 뒤 남는 시간을 숫자로 확인하는 로드맵.">
+<meta property="og:url" content="https://ceo475.github.io/blog-ai-30day-roadmap.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 셀러 AI 자동화 로드맵 30일 — 순서와 체크포인트">
+<meta name="twitter:description" content="1주 기록, 2주 반복 업무 하나, 3주 확장, 4주 판단 자동화. 30일 뒤 남는 시간을 숫자로 확인하는 로드맵.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-ai-30day-roadmap.html#post",
+      "headline": "쿠팡 셀러 AI 자동화 로드맵 30일 — 순서와 체크포인트",
+      "description": "쿠팡 셀러 AI 자동화를 30일에 붙이는 순서입니다. 4주 로드맵표, 우선순위 계산(빈도×시간×오류), 주간 체크포인트, 되돌림 기준과 90일 확장 계획을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "articleSection": "AI 자동화/운영",
+      "keywords": [
+        "셀러 AI 자동화",
+        "자동화 로드맵",
+        "쿠팡 업무 자동화",
+        "30일 계획",
+        "피클 AI 활용",
+        "자동화 우선순위"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-ai-30day-roadmap.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 셀러 자동화"
+        },
+        {
+          "@type": "Thing",
+          "name": "업무 우선순위"
+        },
+        {
+          "@type": "Thing",
+          "name": "30일 계획"
+        },
+        {
+          "@type": "Thing",
+          "name": "체크포인트"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-ai-30day-roadmap.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "30일 로드맵",
+          "item": "https://ceo475.github.io/blog-ai-30day-roadmap.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-ai-30day-roadmap.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "30일이면 정말 자동화가 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 번에 다 붙이는 것이 아니라 주마다 하나씩 붙이는 계획입니다. 1주 기록, 2주 반복 업무 하나, 3주 확장, 4주 판단 자동화까지 가면 아침 루틴이 30분 안에 들어옵니다. 규모가 크면 주 단위를 늘리십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 업무부터 시작해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "빈도, 소요 시간, 오류 비용을 곱해 점수가 높은 것부터 하십시오. 정산 집계와 문의 분류처럼 반복되고 시간이 많이 드는 일이 대개 1순위입니다. 월 1회 10분짜리 업무는 뒤로 미루십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동화가 오히려 시간을 잡아먹으면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "금요일 체크포인트에서 보는 시간이 줄었는지 확인하십시오. 줄지 않았다면 표 형식을 줄이거나 보는 사람을 없애야 합니다. 원인을 못 찾는 자동화는 되돌리는 편이 낫습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도구는 무엇을 써야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "도구보다 순서가 먼저입니다. 표와 프롬프트, 기준선이 정해져 있으면 도구는 나중에 바꿔도 됩니다. 반대로 순서 없이 도구를 바꾸면 같은 일을 다시 만들게 됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b104-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>30일 로드맵</span>
+      </nav>
+      <p class="hero-badge">블로그 104편 · 자동화 로드맵</p>
+      <h1 id="b104-title">자동화는 한 번에 붙이는 것이 아니라<span class="accent">30일에 하나씩 붙입니다</span></h1>
+      <p class="lead">도구를 먼저 고르면 대개 세 주 만에 멈춥니다. 기록에서 시작해 하나씩 붙이는 순서를 정하십시오.</p>
+
+      <div class="answer-block">
+        <p><strong>자동화는 기록에서 시작해 4주 동안 네 단계로 하나씩 차례로 붙여 나갑니다.</strong><br>
+        우선순위는 빈도와 소요 시간, 오류 비용을 곱한 점수가 높은 순서로 정합니다.<br>
+        매주 금요일 체크포인트에서 남는 시간을 확인해야 다음 단계로 넘어갑니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog104/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog104/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-08 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 30일은 네 주로 나눕니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Four weeks</p>
+        <h2 id="s1-title">30일은 네 주로 나눕니다</h2>
+        <p>1주에 전부 붙이려 하면 아무것도 남지 않습니다. 주마다 끝내야 하는 것 하나만 두십시오.</p>
+      </div>
+
+      <div class="aeo">
+        30일 자동화 로드맵은 네 주로 나눕니다. 1주는 기록입니다. 지금 하는 일과 걸리는 시간을 적고, 하루에 몇 번 반복되는지를 셉니다. 2주는 반복 업무 하나를 자동화합니다. 대개 리포트 수집이나 지표 표 만들기입니다. 3주는 그 옆 업무로 넓힙니다. 재고 알림이나 문의 분류처럼 2주에 만든 표를 쓰는 일입니다. 4주는 판단 자동화입니다. 요약과 판단 규칙을 붙여 아침 루틴을 30분 안에 넣습니다. 주마다 끝내야 하는 결과물이 하나씩 있고, 그것을 못 만들었으면 다음 주로 넘어가지 않습니다. 이 순서를 지키면 30일 뒤에 남는 시간이 숫자로 확인됩니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 4주 자동화 로드맵</caption>
+          <thead>
+            <tr>
+              <th scope="col">주</th>
+              <th scope="col">목표</th>
+              <th scope="col">끝내야 하는 결과물</th>
+              <th scope="col">쓰는 글</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1주</th>
+              <td>기록</td>
+              <td>업무 목록과 소요 시간표</td>
+              <td>101편 루틴</td>
+            </tr>
+            <tr>
+              <th scope="row">2주</th>
+              <td>반복 업무 하나</td>
+              <td>자동으로 도는 표 1개</td>
+              <td>91편 광고 리포트</td>
+            </tr>
+            <tr>
+              <th scope="row">3주</th>
+              <td>옆 업무로 확장</td>
+              <td>알림 또는 템플릿 1개</td>
+              <td>97편 재고·102편 CS</td>
+            </tr>
+            <tr>
+              <th scope="row">4주</th>
+              <td>판단 자동화</td>
+              <td>30분 루틴 완성</td>
+              <td>103편 대시보드</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">일정은 운영 규모에 맞게 늘리거나 줄이십시오. 중요한 것은 주마다 결과물이 하나라는 점입니다.</p>
+      </div>
+
+      <p>1주를 기록으로 쓰는 이유는 우선순위를 정하기 위해서입니다. 기록 없이 도구를 고르면 재미있는 것부터 하게 되고, 재미있는 일은 대개 돈과 멀리 있습니다. 업무 목록에 소요 시간과 반복 횟수를 적으면 어디에 시간이 가는지 보입니다.</p>
+
+      <p>1주 기록은 거창하지 않습니다. 하루 세 줄이면 됩니다. 무엇을 했고, 몇 분 걸렸고, 다음에도 반복되는지. 일주일이면 21줄이고, 그것으로 2주 계획이 정해집니다. 아침 루틴 설계는 <a href='blog-ai-daily-routine.html'>101편 아침 30분</a>에 정리해 두었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 무엇부터 자동화할지는 곱셈으로 정합니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Priority</p>
+        <h2 id="s2-title">무엇부터 자동화할지는 곱셈으로 정합니다</h2>
+        <p>재미나 최신 도구가 아니라, 한 달에 몇 시간을 돌려주는지로 고르십시오.</p>
+      </div>
+
+      <div class="aeo">
+        자동화 우선순위는 빈도, 소요 시간, 오류 비용을 곱해 정합니다. 빈도는 한 달에 몇 번 하는지, 소요 시간은 한 번에 몇 분 걸리는지, 오류 비용은 틀렸을 때 얼마가 날아가는지입니다. 세 값을 곱한 점수가 높은 업무부터 손댑니다. 예를 들어 정산 집계는 월 1회 3시간이고 오류가 나면 몇만 원이 어긋나므로 점수가 높습니다. 문의 분류는 하루 20건, 건당 3분, 오류 비용이 작아도 빈도가 높아 점수가 올라갑니다. 반대로 월 1회 10분짜리 업무는 자동화해도 남는 시간이 없습니다. 점수표를 만들어 상위 세 개만 남기고 나머지는 목록에서 지우십시오.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 자동화 우선순위 점수 예시</caption>
+          <thead>
+            <tr>
+              <th scope="col">업무</th>
+              <th scope="col">빈도(월)</th>
+              <th scope="col">1회 시간</th>
+              <th scope="col">오류 비용</th>
+              <th scope="col">판단</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">정산 집계</th>
+              <td>1회</td>
+              <td>180분</td>
+              <td>큼</td>
+              <td>1순위</td>
+            </tr>
+            <tr>
+              <th scope="row">문의 분류</th>
+              <td>600건</td>
+              <td>3분</td>
+              <td>작음</td>
+              <td>2순위</td>
+            </tr>
+            <tr>
+              <th scope="row">광고 리포트</th>
+              <td>30회</td>
+              <td>15분</td>
+              <td>중간</td>
+              <td>3순위</td>
+            </tr>
+            <tr>
+              <th scope="row">상세 문구</th>
+              <td>4회</td>
+              <td>30분</td>
+              <td>중간(반려)</td>
+              <td>4순위</td>
+            </tr>
+            <tr>
+              <th scope="row">재고 알림</th>
+              <td>30회</td>
+              <td>5분</td>
+              <td>큼(품절)</td>
+              <td>2순위</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">빈도·시간·오류 비용은 예시입니다. 우리 상품의 실제 기록으로 다시 계산해 상위 세 개를 고르십시오.</p>
+      </div>
+
+      <p>점수가 비슷하면 실행이 쉬운 것부터 합니다. 2주 안에 끝낼 수 있는 일을 고르십시오. 오래 걸리는 자동화는 중간에 흐지부지되고, 흐지부지된 자동화는 없는 것과 같습니다.</p>
+
+      <p>오류 비용이 큰 업무는 자동화하되 실행은 사람이 누르게 하십시오. 발주와 가격 변경이 그렇습니다. 점수가 높다는 이유로 실행까지 맡기면 한 번의 오류가 몇 달치 이익을 지웁니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 매주 금요일에 네 가지만 확인합니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Checkpoints</p>
+        <h2 id="s3-title">매주 금요일에 네 가지만 확인합니다</h2>
+        <p>자동화가 붙었는지는 도구가 아니라 시간으로 확인합니다. 주마다 같은 질문에 답하십시오.</p>
+      </div>
+
+      <div class="aeo">
+        자동화 체크포인트는 매주 금요일에 네 가지만 확인합니다. 첫째, 이번 주에 자동으로 돈 표가 하나 늘었는가. 둘째, 그 표를 보는 데 걸린 시간이 지난주보다 줄었는가. 셋째, 사람이 해야 할 일이 줄었는가. 넷째, 오류가 났을 때 원인을 찾을 수 있는가입니다. 네 번째가 특히 중요합니다. 자동화는 틀렸을 때 원인을 못 찾으면 신뢰를 잃고 곧 쓰지 않게 됩니다. 기록과 표준시각을 남겨 두면 원인을 찾을 수 있습니다. 주마다 네 질문에 답하지 못하면 다음 주로 넘어가지 말고 그 자리에서 고치십시오.
+      </div>
+
+      <ul class="checklist">
+        <li><strong>결과물</strong> — 자동으로 도는 표가 하나 늘었는가.</li>
+        <li><strong>시간</strong> — 그 표를 보는 시간이 줄었는가.</li>
+        <li><strong>사람</strong> — 내가 직접 하던 일이 줄었는가.</li>
+        <li><strong>추적</strong> — 틀렸을 때 원인을 찾을 수 있는가.</li>
+      </ul>
+
+      <p>시간이 줄지 않았다면 자동화가 아니라 옮겨 적은 것입니다. 표는 늘었는데 보는 시간이 그대로라면 형식을 줄이거나, 보는 사람을 없애야 합니다. 요약을 세 줄로 제한하는 이유가 여기에 있습니다.</p>
+
+      <p>추적이 안 되는 자동화는 되돌리십시오. 원인을 못 찾는 표는 판단에 쓰지 못합니다. 계산식과 원본 파일을 함께 보관하고, 검산 줄을 하나 두십시오. 정산 집계의 검산은 <a href='blog-ai-settlement-sheet.html'>98편 정산 집계</a>에서 확인할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 30일 뒤에는 하나를 빼고 하나를 더합니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Extend</p>
+        <h2 id="s4-title">30일 뒤에는 하나를 빼고 하나를 더합니다</h2>
+        <p>자동화는 늘리기만 하면 무거워집니다. 90일 계획에는 삭제가 들어가야 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        30일 로드맵이 끝나면 90일 계획으로 넘어갑니다. 이때는 새 자동화를 더하는 것보다 쓰지 않는 것을 빼는 일이 먼저입니다. 30일 동안 만든 표 가운데 한 번도 판단에 쓰이지 않은 것을 찾아 지웁니다. 그다음 남은 여섯 숫자와 판단 규칙을 다시 조정합니다. 60일째에는 광고나 재고처럼 돈이 직접 걸린 영역으로 넓히고, 90일째에는 담당자가 바뀌어도 같은 순서로 돌아가는지 확인합니다. 예시로 30일 뒤 하루 40분이 20분으로 줄었다면, 그 20분을 상세 개선이나 신규 소싱에 쓰는 것이 다음 단계입니다. 자동화의 목적은 일을 줄이는 것이 아니라 판단할 시간을 만드는 것입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 30일 이후 60·90일 확장 계획</caption>
+          <thead>
+            <tr>
+              <th scope="col">구간</th>
+              <th scope="col">하는 일</th>
+              <th scope="col">남겨야 하는 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">31~45일</th>
+              <td>쓰지 않는 표 삭제</td>
+              <td>실제로 본 표 목록</td>
+            </tr>
+            <tr>
+              <th scope="row">46~60일</th>
+              <td>광고·재고 영역 확장</td>
+              <td>기준선 조정 기록</td>
+            </tr>
+            <tr>
+              <th scope="row">61~75일</th>
+              <td>문서화·인수인계 정리</td>
+              <td>순서표 한 장</td>
+            </tr>
+            <tr>
+              <th scope="row">76~90일</th>
+              <td>새 상품·새 채널 적용</td>
+              <td>적용 전후 시간 비교</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">구간과 항목은 운영 상황에 맞게 바꾸십시오. 확장보다 삭제를 먼저 두는 순서만 유지하면 됩니다.</p>
+      </div>
+
+      <p>30일 로드맵을 끝낸 뒤 가장 흔한 실패는 도구를 바꾸는 것입니다. 같은 일을 더 좋은 도구로 다시 만들면 시간만 사라집니다. 순서와 기준선이 자리 잡았으면 도구는 나중에 바꿔도 됩니다.</p>
+
+      <p>마지막으로 문서를 남기십시오. 무엇을 자동으로 돌리고, 무엇을 사람이 보고, 어떤 기준선에서 무엇을 하는지 한 장이면 됩니다. 이 한 장이 있으면 담당자가 바뀌어도 같은 판단이 이어집니다. 자동화 전반의 순서는 <a href='blog-ai-automation-5.html'>12편 AI 자동화 5가지</a>와 <a href='blog-ai-prompt-10.html'>94편 프롬프트 10종</a>을 함께 보십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">30일 자동화 5단계</h2>
+        <p>업무를 기록하고, 점수로 고르고, 하나를 붙이고, 금요일에 확인하고, 다음 달에 하나를 더합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>1주차: 하는 일과 걸리는 시간을 기록한다</h3>
+          <p>하루 세 줄, 일주일 21줄이면 충분합니다.</p>
+          <span class="meta">7일</span>
+        </li>
+        <li>
+          <h3>2주차: 점수 상위 업무 하나를 자동화한다</h3>
+          <p>정산 집계나 리포트 수집처럼 반복되는 것부터.</p>
+          <span class="meta">7일</span>
+        </li>
+        <li>
+          <h3>3주차: 그 표를 쓰는 옆 업무로 넓힌다</h3>
+          <p>재고 알림이나 문의 분류를 붙입니다.</p>
+          <span class="meta">7일</span>
+        </li>
+        <li>
+          <h3>4주차: 판단 규칙을 붙여 아침 루틴에 넣는다</h3>
+          <p>여섯 숫자와 기준선으로 30분 안에 마무리합니다.</p>
+          <span class="meta">7일</span>
+        </li>
+        <li>
+          <h3>5주차: 쓰지 않는 표를 지우고 기준선을 조정한다</h3>
+          <p>확장보다 삭제를 먼저 합니다.</p>
+          <span class="meta">7일</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b104-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b104-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog104/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog104/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog104/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">자동화 로드맵에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>도구부터 고릅니다.</strong> 기록 없이 고르면 재미있는 일부터 하게 됩니다. 1주는 기록에 쓰십시오.</li>
+        <li><strong>여러 개를 한꺼번에 붙입니다.</strong> 주마다 결과물 하나가 원칙입니다. 넷을 동시에 시작하면 넷 다 멈춥니다.</li>
+        <li><strong>시간이 줄었는지 확인하지 않습니다.</strong> 표만 늘고 보는 시간이 그대로면 옮겨 적은 것입니다. 금요일에 네 가지만 확인하십시오.</li>
+        <li><strong>만든 표를 지우지 못합니다.</strong> 쓰지 않는 표는 판단을 흐립니다. 31~45일에 한 번 정리하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">30일 자동화 로드맵, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 30일이면 정말 자동화가 되나요?</h3>
+          <p>한 번에 다 붙이는 것이 아니라 주마다 하나씩 붙이는 계획입니다. 1주 기록, 2주 반복 업무 하나, 3주 확장, 4주 판단 자동화까지 가면 아침 루틴이 30분 안에 들어옵니다. 규모가 크면 주 단위를 늘리십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 어떤 업무부터 시작해야 하나요?</h3>
+          <p>빈도, 소요 시간, 오류 비용을 곱해 점수가 높은 것부터 하십시오. 정산 집계와 문의 분류처럼 반복되고 시간이 많이 드는 일이 대개 1순위입니다. 월 1회 10분짜리 업무는 뒤로 미루십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 자동화가 오히려 시간을 잡아먹으면 어떻게 하나요?</h3>
+          <p>금요일 체크포인트에서 보는 시간이 줄었는지 확인하십시오. 줄지 않았다면 표 형식을 줄이거나 보는 사람을 없애야 합니다. 원인을 못 찾는 자동화는 되돌리는 편이 낫습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 도구는 무엇을 써야 하나요?</h3>
+          <p>도구보다 순서가 먼저입니다. 표와 프롬프트, 기준선이 정해져 있으면 도구는 나중에 바꿔도 됩니다. 반대로 순서 없이 도구를 바꾸면 같은 일을 다시 만들게 됩니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>자동화는 도구를 고르는 일이 아니라, 순서를 정하는 일입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog104/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog104/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">자동화 순서와 함께 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">93</span>
+          <h3><a href="blog-ai-product-listing.html">피클 AI로 쿠팡 상품 등록 자동화 — 입력부터 검수까지</a></h3>
+          <p class="small">등록 41개 항목 분담표, 자료 5종 정리, 구조 지정 프롬프트, 검수 5칸과 시간 계산.</p>
+        </article>
+        <article class="card">
+          <span class="num">101</span>
+          <h3><a href="blog-ai-daily-routine.html">쿠팡 셀러 하루 루틴 자동화 — 아침 30분 설계</a></h3>
+          <p class="small">30분 네 블록 배분표, 자동화 수준 구분표, 요일별 추가 표, 알림 세 개 설계.</p>
+        </article>
+        <article class="card">
+          <span class="num">103</span>
+          <h3><a href="blog-ai-sales-dashboard.html">쿠팡 매출 대시보드 만들기 — 숫자 6개만 보기</a></h3>
+          <p class="small">여섯 숫자 정의표, 일·주·월 세 층 구조, 기준선·행동 규칙표, 갱신 자동화 순서.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">이번 주 기록 세 줄부터 시작하십시오</h2>
+      <p>기록이 있으면 2주 계획이 정해집니다. 그때 무엇을 남길지는 내 상품의 마진 숫자가 알려 줍니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog104/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog104/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog104/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (104편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-08. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>
