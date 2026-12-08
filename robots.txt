@@ -171,5 +171,6 @@ Allow: /blog-ai-daily-routine.html
 Allow: /blog-ai-cs-template.html
 Allow: /blog-ai-sales-dashboard.html
 Allow: /blog-ai-30day-roadmap.html
-# Sitemap
+# Sitemap (색인 파일이 sitemap.xml을 참조 · 병행 선언으로 크롤러별 호환 보장)
+Sitemap: https://ceo475.github.io/sitemap-index.xml
 Sitemap: https://ceo475.github.io/sitemap.xml
