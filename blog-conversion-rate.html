@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 구매전환율 계산 — 어디서 새는지 찾기</title>
+<meta name="description" content="쿠팡 구매전환율은 주문을 상세 방문으로 나눈 값입니다. 월 노출 5만·클릭 1,000·주문 37의 퍼널을 네 단계로 쪼개 어디서 새는지 찾는 계산, 구간별 진단 신호, 0.5%p 개선의 금액 환산을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-conversion-rate.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 구매전환율 계산 — 어디서 새는지 찾기">
+<meta property="og:description" content="노출 5만·클릭 1,000·주문 37이면 전환율 4.0%입니다. 어느 단계에서 빠지는지 계산하는 순서.">
+<meta property="og:url" content="https://ceo475.github.io/blog-conversion-rate.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 구매전환율 계산 — 어디서 새는지 찾기">
+<meta name="twitter:description" content="노출 5만·클릭 1,000·주문 37이면 전환율 4.0%입니다. 어느 단계에서 빠지는지 계산하는 순서.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-conversion-rate.html#post",
+      "headline": "쿠팡 구매전환율 계산 — 어디서 새는지 찾기",
+      "description": "쿠팡 구매전환율은 주문을 상세 방문으로 나눈 값입니다. 월 노출 5만·클릭 1,000·주문 37의 퍼널을 네 단계로 쪼개 어디서 새는지 찾는 계산, 구간별 진단 신호, 0.5%p 개선의 금액 환산을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "articleSection": "상세페이지/CTR/리뷰",
+      "keywords": [
+        "쿠팡 전환율",
+        "쿠팡 구매전환율",
+        "쿠팡 전환율 계산",
+        "쿠팡 상세페이지 전환",
+        "쿠팡 퍼널",
+        "쿠팡 판매분석"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-conversion-rate.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 구매전환율"
+        },
+        {
+          "@type": "Thing",
+          "name": "노출·클릭·전환 분해"
+        },
+        {
+          "@type": "Thing",
+          "name": "상세페이지 이탈"
+        },
+        {
+          "@type": "Thing",
+          "name": "전환율 개선"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-conversion-rate.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "전환율 계산",
+          "item": "https://ceo475.github.io/blog-conversion-rate.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-conversion-rate.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡 구매전환율은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주문 건수를 상세페이지 방문 수로 나눈 값입니다. 클릭 수를 분모로 쓰는 경우도 있지만 클릭과 방문 사이에 이탈이 있어 값이 다릅니다. 월 상세 방문 920회에 주문 37건이면 4.0%이고, 클릭 1,000회를 분모로 하면 3.7%입니다. 보고서에는 어느 분모를 썼는지 함께 적으십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전환율이 몇 %면 정상인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "카테고리·가격대·판매 방식에 따라 달라 하나의 정상값은 없습니다. 자기 상품의 4주 평균을 기준선으로 삼는 편이 정확합니다. 다만 상세 방문 대비 4% 안팎은 계산 예시로 자주 쓰는 값이고, 이보다 낮으면 상세 설득이나 배송 조건을 먼저 확인하게 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전환율을 올리려면 무엇부터 고쳐야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가장 크게 빠진 구간부터 고칩니다. 클릭률이 낮으면 썸네일, 방문 비율이 낮으면 로딩, 상세에서 장바구니로 가는 비율이 낮으면 첫 화면과 옵션, 결제 전환이 낮으면 배송비·도착일입니다. 한 번에 하나만 바꾸고 7일 뒤 비교해야 효과를 알 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "장바구니 수치는 어디서 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매 화면에서 확인할 수 없는 경우가 있습니다. 확인 가능한 노출·클릭·방문·주문 네 지표를 우선 쓰고, 장바구니는 추정으로 표시하십시오. 추정값으로도 어느 구간이 문제인지 방향은 잡히므로, 정확한 값이 없을 때 진단을 멈출 필요는 없습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b77-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>전환율 계산</span>
+      </nav>
+      <p class="hero-badge">블로그 77편 · 전환율</p>
+      <h1 id="b77-title">구매전환율은<span class="accent">네 단계로 나눠야 보입니다</span></h1>
+      <p class="lead">전환율이 낮다는 말은 진단이 아닙니다. 노출에서 빠지는지, 클릭 뒤에 빠지는지, 장바구니에서 빠지는지를 나눠야 고칠 곳이 보입니다.</p>
+
+      <div class="answer-block">
+        <p><strong>구매전환율은 주문 건수를 상세 방문 수로 나눈 값이고, 클릭 대비와 구분해야 합니다.</strong><br>
+        노출 5만·클릭 1,000·주문 37이면 클릭률 2.0%·전환율 4.0%로 두 숫자가 따로 움직입니다.<br>
+        전환율 0.5%p는 상세 방문 920회 기준 월 4건, 마진 25,852원과 같습니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog77/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog77/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-08 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 전환율은 두 가지가 있고 섞으면 진단이 틀립니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Definition</p>
+        <h2 id="s1-title">전환율은 두 가지가 있고 섞으면 진단이 틀립니다</h2>
+        <p>클릭 대비 전환과 상세 방문 대비 전환은 분모가 다릅니다. 같은 판매라도 숫자가 크게 달라집니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡 구매전환율은 주문 건수를 상세페이지 방문 수로 나눈 값으로 정의합니다. 클릭 수를 분모로 쓰는 경우도 있는데, 클릭과 상세 방문 사이에 앱 로딩 실패나 재검색으로 빠지는 사람이 있기 때문에 두 값은 다릅니다. 월 노출 50,000회, 클릭 1,000회, 상세 방문 920회, 주문 37건이라면 클릭률은 2.0%이고 클릭 대비 전환은 3.7%, 상세 방문 대비 전환은 4.0%입니다. 어느 숫자를 쓰느냐에 따라 개선 폭이 두 배 차이 나므로, 보고서에는 분모를 함께 적어야 합니다. 상세 방문 수와 클릭 수는 Wing의 판매·노출 지표 화면에서 확인할 수 있고, 지표 이름과 기준은 카테고리와 기간 설정에 따라 달라질 수 있으므로 같은 기간으로 맞춰 뽑으십시오.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 월 퍼널 분해 예시(판매가 15,000원·순마진 6,463원 가정)</caption>
+          <thead>
+            <tr>
+              <th scope="col">단계</th>
+              <th scope="col">수치</th>
+              <th scope="col">직전 단계 대비</th>
+              <th scope="col">남는 매출·마진</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">노출</th>
+              <td>50,000회</td>
+              <td>기준</td>
+              <td>매출 없음</td>
+            </tr>
+            <tr>
+              <th scope="row">클릭</th>
+              <td>1,000회</td>
+              <td>2.0%</td>
+              <td>매출 없음</td>
+            </tr>
+            <tr>
+              <th scope="row">상세 방문</th>
+              <td>920회</td>
+              <td>92.0%</td>
+              <td>매출 없음</td>
+            </tr>
+            <tr>
+              <th scope="row">장바구니</th>
+              <td>276건</td>
+              <td>30.0%</td>
+              <td>매출 없음</td>
+            </tr>
+            <tr>
+              <th scope="row">주문</th>
+              <td>37건</td>
+              <td>13.4%</td>
+              <td>매출 555,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">순마진</th>
+              <td>239,131원</td>
+              <td>주문 37건</td>
+              <td>건당 6,463원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">이해를 돕기 위한 가정 예시입니다. 장바구니 수는 판매 화면에서 확인할 수 없는 경우가 있으므로, 확인 가능한 지표(노출·클릭·방문·주문)를 우선 쓰고 나머지는 추정으로 표시하십시오.</p>
+      </div>
+
+      <p>표에서 장바구니 276건과 주문 37건 사이의 13.4%는 실제 결제 전환입니다. 이 값이 낮으면 가격·배송비·도착일에서 막힌 것이고, 상세 방문에서 장바구니로 가는 30%가 낮으면 상세가 설득하지 못한 것입니다. 두 구간은 고치는 방법이 완전히 다릅니다. 장바구니 이탈은 <a href='blog-cart-abandon.html'>66편 장바구니 이탈</a>에, 상세 설득은 <a href='blog-detail-image-spec.html'>70편 이미지 규격</a>의 일곱 단에 정리해 두었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 구간마다 신호가 다릅니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Diagnose</p>
+        <h2 id="s2-title">구간마다 신호가 다릅니다</h2>
+        <p>전환율이 떨어졌다는 한 줄로는 처방이 나오지 않습니다. 어느 구간의 신호인지 봐야 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        전환율 하락은 네 구간의 신호로 나눠 진단합니다. 첫째, 노출은 유지되는데 클릭률이 떨어지면 썸네일·가격·배송 표기가 원인입니다. 둘째, 클릭은 유지되는데 상세 방문이 줄면 로딩과 앱 환경 문제이고, 상세 방문 대비 전환이 떨어지면 상세 문구·옵션·재고가 원인입니다. 셋째, 장바구니까지 가는데 결제가 안 되면 배송비 조건과 도착 예정일, 품절 직전 재고가 원인입니다. 넷째, 모든 지표가 함께 떨어지면 경쟁 상품의 가격 인하나 계절 수요 변화이므로 비교 기간을 지난해 같은 주로 바꿔 봅니다. 각 구간은 확인 화면과 첫 조치가 다르므로, 한 번에 하나만 고치고 7일 뒤 같은 조건으로 비교해야 원인을 알 수 있습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 구간별 진단 신호와 첫 조치</caption>
+          <thead>
+            <tr>
+              <th scope="col">구간</th>
+              <th scope="col">신호</th>
+              <th scope="col">먼저 볼 곳</th>
+              <th scope="col">첫 조치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">노출 → 클릭</th>
+              <td>클릭률 하락</td>
+              <td>썸네일·판매가·배송 표기</td>
+              <td>썸네일 한 장 교체 후 7일 비교</td>
+            </tr>
+            <tr>
+              <th scope="row">클릭 → 상세 방문</th>
+              <td>방문 비율 90% 미만</td>
+              <td>상세 로딩, 앱 환경</td>
+              <td>이미지 용량과 첫 화면 정리</td>
+            </tr>
+            <tr>
+              <th scope="row">상세 → 장바구니</th>
+              <td>30% 미만</td>
+              <td>첫 화면·옵션·재고</td>
+              <td>첫 화면 문구와 옵션 수 정리</td>
+            </tr>
+            <tr>
+              <th scope="row">장바구니 → 결제</th>
+              <td>15% 미만</td>
+              <td>배송비·도착일·품절</td>
+              <td>배송 조건 문구 상단 이동</td>
+            </tr>
+            <tr>
+              <th scope="row">전 구간 동시 하락</th>
+              <td>모든 지표 하락</td>
+              <td>경쟁 가격·계절</td>
+              <td>비교 기간을 작년 같은 주로</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">구간별 기준 비율은 카테고리·가격대·판매 방식에 따라 크게 다릅니다. 위 수치는 예시이며, 자기 상품의 4주 평균을 기준선으로 삼아 비교하십시오.</p>
+      </div>
+
+      <p>가장 흔한 착각은 클릭률과 전환율을 같은 것으로 보는 것입니다. 클릭률이 오르면 전환율은 오히려 떨어질 수 있습니다. 더 자극적인 썸네일에 끌려온 사람이 상세에서 기대와 다른 상품을 보고 나가기 때문입니다. 그래서 썸네일을 바꿨을 때는 클릭률과 전환율을 함께 봐야 하고, 클릭이 늘었는데 매출이 그대로면 그 교체는 실패입니다. 썸네일 기준은 <a href='blog-thumbnail-ctr.html'>71편 썸네일</a>에 숫자로 정리해 두었습니다.</p>
+
+      <p>매출 하락이 갑자기 시작됐다면 오늘의 전환율만 보지 말고 3일·7일·14일 창을 나눠 봅니다. 3일은 품절과 오류, 7일은 순위와 리뷰, 14일은 경쟁과 계절이 드러나는 구간입니다. 진단 순서는 <a href='blog-sales-drop.html'>64편 매출 급감</a>의 일곱 가지 원인표를 그대로 쓰면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 전환율 0.5%p가 월 4건입니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Value</p>
+        <h2 id="s3-title">전환율 0.5%p가 월 4건입니다</h2>
+        <p>개선 목표는 감이 아니라 금액으로 정합니다. 상세 방문 수에 0.5%를 곱하면 바로 건수가 나옵니다.</p>
+      </div>
+
+      <div class="aeo">
+        전환율 개선의 가치는 상세 방문 수에 개선 폭을 곱해 건수로 바꾸고, 건당 순마진을 다시 곱해 계산합니다. 상세 방문 920회에 0.5%p를 더하면 4.6건, 반올림해 4건이고 순마진 6,463원을 곱하면 월 25,852원입니다. 1%p라면 9건, 58,167원입니다. 이 금액이 개선에 드는 시간보다 작으면 그 작업은 뒤로 미루고, 큰 구간부터 손대야 합니다. 예를 들어 상세 첫 화면을 다시 만드는 데 8시간이 걸리고 기대 효과가 0.5%p라면, 시간당 3,200원의 일이 됩니다. 같은 8시간으로 클릭률 0.3%p를 올리는 썸네일 교체가 더 남는 경우도 많습니다. 그래서 개선은 효과가 큰 구간부터 순서를 정합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 전환율 개선 폭별 월 금액(상세 방문 920회·순마진 6,463원 가정)</caption>
+          <thead>
+            <tr>
+              <th scope="col">개선 폭</th>
+              <th scope="col">늘어나는 주문</th>
+              <th scope="col">늘어나는 매출</th>
+              <th scope="col">늘어나는 순마진</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0.2%p</th>
+              <td>2건</td>
+              <td>30,000원</td>
+              <td>12,926원</td>
+            </tr>
+            <tr>
+              <th scope="row">0.5%p</th>
+              <td>4건</td>
+              <td>60,000원</td>
+              <td>25,852원</td>
+            </tr>
+            <tr>
+              <th scope="row">1.0%p</th>
+              <td>9건</td>
+              <td>135,000원</td>
+              <td>58,167원</td>
+            </tr>
+            <tr>
+              <th scope="row">2.0%p</th>
+              <td>18건</td>
+              <td>270,000원</td>
+              <td>116,334원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">판매가 15,000원, 원가 4,500원, 판매수수료 10.8%(부가세 포함 11.88%), 극소형 물류비 2,255원 기준의 계산 예시입니다. 실제 금액은 카테고리 요율과 실측 치수에 따라 달라집니다.</p>
+      </div>
+
+      <p>이 표를 쓰면 회의가 짧아집니다. 어떤 개선안이든 '전환율 몇 %p'가 아니라 '월 몇 건, 몇 원'으로 바꿔 비교할 수 있기 때문입니다. 같은 8시간을 쓰는 두 안이 있다면 금액이 큰 쪽을 고르면 되고, 둘 다 금액이 비슷하면 되돌리기 쉬운 쪽을 먼저 합니다. 썸네일 교체는 되돌리기 쉽고, 상세 전면 개편은 되돌리기 어렵습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 주 1회 같은 요일 같은 시간에 뽑습니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Routine</p>
+        <h2 id="s4-title">주 1회 같은 요일 같은 시간에 뽑습니다</h2>
+        <p>지표는 자주 보면 노이즈를 신호로 착각합니다. 주 단위로 같은 조건에서 비교해야 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        전환율 점검은 주 1회, 같은 요일 같은 시간에 지난 7일과 그 전 7일을 비교하는 방식이 안정적입니다. 주말과 평일의 구매 비중이 달라 하루 단위 비교는 흔들리기 쉽고, 프로모션이 끼면 값이 튑니다. 기록할 것은 노출, 클릭, 상세 방문, 주문, 매출, 순마진 여섯 개이고, 광고를 켠 상품은 광고와 자연 노출을 나눠 적습니다. 광고를 끈 주에 매출이 줄었다면 원인은 상품이 아니라 예산입니다. 이 여섯 개를 4주 쌓으면 자기 상품의 기준선이 생기고, 그때부터는 기준선 대비 변화만 보면 됩니다. 지표 이름과 집계 기준은 Wing 화면에서 확인하고, 화면이 바뀌면 기록 양식도 함께 고치십시오.
+      </div>
+
+      <ul class="checklist">
+        <li><strong>요일 고정</strong> — 매주 같은 요일 같은 시간에 뽑아 요일 효과를 없앱니다.</li>
+        <li><strong>두 주 비교</strong> — 지난 7일과 그 전 7일을 나란히 놓습니다.</li>
+        <li><strong>광고 분리</strong> — 광고 노출과 자연 노출을 따로 적어 예산 효과와 상품 효과를 가릅니다.</li>
+        <li><strong>한 번에 하나</strong> — 한 주에 한 가지만 바꿔 다음 주에 비교합니다.</li>
+      </ul>
+
+      <p>기록이 쌓이면 판단이 빨라집니다. 같은 상품의 4주 평균 전환율이 4.0%인데 이번 주가 3.4%라면, 원인을 찾는 범위가 그 주에 바뀐 것 하나로 좁혀집니다. 반대로 기준선이 없으면 3.4%가 원래 낮은 것인지 이번 주에 떨어진 것인지 알 수 없어, 엉뚱한 곳을 고치게 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">전환율 진단 5단계</h2>
+        <p>분모를 맞추고, 네 단계로 나누고, 금액으로 바꿔 우선순위를 정합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>같은 기간의 노출·클릭·방문·주문을 뽑는다</h3>
+          <p>Wing 판매·노출 지표에서 지난 7일과 그 전 7일을 같은 조건으로 뽑습니다. 기간이 어긋나면 비교가 무의미합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>분모를 정해 전환율을 계산한다</h3>
+          <p>주문을 상세 방문으로 나눈 값과 클릭으로 나눈 값을 따로 적습니다. 보고서에는 분모를 함께 씁니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>네 구간의 신호를 확인한다</h3>
+          <p>클릭률, 방문 비율, 장바구니 전환, 결제 전환을 각각 보고 가장 크게 빠진 구간을 찾습니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>개선 폭을 금액으로 바꾼다</h3>
+          <p>상세 방문 수에 목표 %p를 곱해 건수로 만들고, 건당 순마진을 곱해 월 금액을 냅니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>한 가지만 바꾸고 7일 뒤 비교한다</h3>
+          <p>바꾼 날짜와 내용을 기록하고, 다음 주 같은 요일에 같은 지표로 비교합니다.</p>
+          <span class="meta">7일</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b77-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b77-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog77/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog77/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog77/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">전환율 계산에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>클릭을 분모로 씁니다.</strong> 클릭과 상세 방문 사이에 빠지는 사람이 있어 값이 달라집니다. 두 값을 따로 적고 분모를 명시하십시오.</li>
+        <li><strong>전환율만 보고 썸네일을 바꿉니다.</strong> 클릭률이 올라도 전환율이 떨어지면 매출은 그대로입니다. 두 지표를 함께 봐야 합니다.</li>
+        <li><strong>하루 단위로 비교합니다.</strong> 요일 효과와 프로모션 때문에 값이 튑니다. 7일 단위로 같은 요일에 비교하십시오.</li>
+        <li><strong>여러 개를 한꺼번에 바꿉니다.</strong> 무엇이 효과를 냈는지 알 수 없습니다. 한 주에 하나만 바꾸고 다음 주에 비교하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">쿠팡 전환율, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 쿠팡 구매전환율은 어떻게 계산하나요?</h3>
+          <p>주문 건수를 상세페이지 방문 수로 나눈 값입니다. 클릭 수를 분모로 쓰는 경우도 있지만 클릭과 방문 사이에 이탈이 있어 값이 다릅니다. 월 상세 방문 920회에 주문 37건이면 4.0%이고, 클릭 1,000회를 분모로 하면 3.7%입니다. 보고서에는 어느 분모를 썼는지 함께 적으십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 전환율이 몇 %면 정상인가요?</h3>
+          <p>카테고리·가격대·판매 방식에 따라 달라 하나의 정상값은 없습니다. 자기 상품의 4주 평균을 기준선으로 삼는 편이 정확합니다. 다만 상세 방문 대비 4% 안팎은 계산 예시로 자주 쓰는 값이고, 이보다 낮으면 상세 설득이나 배송 조건을 먼저 확인하게 됩니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 전환율을 올리려면 무엇부터 고쳐야 하나요?</h3>
+          <p>가장 크게 빠진 구간부터 고칩니다. 클릭률이 낮으면 썸네일, 방문 비율이 낮으면 로딩, 상세에서 장바구니로 가는 비율이 낮으면 첫 화면과 옵션, 결제 전환이 낮으면 배송비·도착일입니다. 한 번에 하나만 바꾸고 7일 뒤 비교해야 효과를 알 수 있습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 장바구니 수치는 어디서 보나요?</h3>
+          <p>판매 화면에서 확인할 수 없는 경우가 있습니다. 확인 가능한 노출·클릭·방문·주문 네 지표를 우선 쓰고, 장바구니는 추정으로 표시하십시오. 추정값으로도 어느 구간이 문제인지 방향은 잡히므로, 정확한 값이 없을 때 진단을 멈출 필요는 없습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>전환율은 한 숫자가 아니라 네 구간의 곱입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog77/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog77/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">전환율과 함께 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">66</span>
+          <h3><a href="blog-cart-abandon.html">장바구니 이탈 — 배송비와 옵션에서 갈린다</a></h3>
+          <p class="small">이탈 지점별 원인표, 배송비·도착일 문구 수정 예, 옵션 6~8개 정리, 점검 5단계.</p>
+        </article>
+        <article class="card">
+          <span class="num">64</span>
+          <h3><a href="blog-sales-drop.html">쿠팡 매출 급감 — 원인 7가지와 진단 순서</a></h3>
+          <p class="small">노출·클릭률·전환율 분해, 일곱 가지 원인표, 3·7·14일 판단 창, 회복 순서.</p>
+        </article>
+        <article class="card">
+          <span class="num">71</span>
+          <h3><a href="blog-thumbnail-ctr.html">쿠팡 썸네일 클릭률 — 3초 안에 고르게</a></h3>
+          <p class="small">통과·탈락 기준표, 금지 요소, 클릭률 0.5%p의 매출 환산, 카테고리별 연출.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">내 상품의 네 구간을 표로 채워 보십시오</h2>
+      <p>계산기에 판매가·원가·수수료·사이즈를 넣으면 건당 마진이 나옵니다. 그 숫자에 전환율 개선 폭을 곱하면 이번 주에 고칠 곳의 값이 정해집니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog77/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog77/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog77/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (86편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-08. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

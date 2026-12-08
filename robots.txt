@@ -141,5 +141,17 @@ Allow: /blog-detail-notice-copy.html
 Allow: /blog-product-attributes.html
 Allow: /blog-ab-test.html
 
+Allow: /blog-detail-loading.html
+Allow: /blog-qna-response.html
+Allow: /blog-conversion-rate.html
+Allow: /blog-detail-repurchase.html
+Allow: /blog-product-name-review.html
+Allow: /blog-trademark-claim.html
+Allow: /blog-copyright-image.html
+Allow: /blog-sales-suspension.html
+Allow: /blog-account-suspension.html
+Allow: /blog-seller-score.html
+Allow: /blog-fine-corrective-order.html
+Allow: /blog-exaggerated-ad.html
 # Sitemap
 Sitemap: https://ceo475.github.io/sitemap.xml

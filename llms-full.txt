@@ -464,7 +464,7 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/guide-detail-page-ctr.html — 3편 상세페이지 3초 훅·7단
 - https://ceo475.github.io/guide-settlement-roas.html — 4편 정산서 누수 3곳·손익분기 ROAS
 - https://ceo475.github.io/calc.html — 무료 마진·손익분기 ROAS 계산기
-- https://ceo475.github.io/blog.html — 실전 블로그 허브(74편, 읽기 순서)
+- https://ceo475.github.io/blog.html — 실전 블로그 허브(86편, 읽기 순서)
 - https://ceo475.github.io/blog-rocketgrowth-vs-wing.html — 1편 로켓그로스 vs 윙
 - https://ceo475.github.io/blog-storage-fee-30days.html — 2편 30일 보관료·발주 공식
 - https://ceo475.github.io/blog-return-loss-prevention.html — 3편 반품·파손 손실
@@ -539,6 +539,18 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/blog-detail-notice-copy.html — 72편 배송·교환 고지
 - https://ceo475.github.io/blog-product-attributes.html — 73편 등록 속성·검색 필터
 - https://ceo475.github.io/blog-ab-test.html — 74편 A/B 테스트 설계
+- https://ceo475.github.io/blog-detail-loading.html — 75편 상세페이지 로딩 속도
+- https://ceo475.github.io/blog-qna-response.html — 76편 쿠팡 Q&A·문의 응대
+- https://ceo475.github.io/blog-conversion-rate.html — 77편 쿠팡 구매전환율 계산
+- https://ceo475.github.io/blog-detail-repurchase.html — 78편 상세페이지 재구매 유도
+- https://ceo475.github.io/blog-product-name-review.html — 79편 쿠팡 상품명 심의
+- https://ceo475.github.io/blog-trademark-claim.html — 80편 쿠팡 상표권 침해 소명
+- https://ceo475.github.io/blog-copyright-image.html — 81편 상세페이지 이미지 저작권
+- https://ceo475.github.io/blog-sales-suspension.html — 82편 쿠팡 판매중지 해제 절차
+- https://ceo475.github.io/blog-account-suspension.html — 83편 쿠팡 계정 정지 사유와 복구
+- https://ceo475.github.io/blog-seller-score.html — 84편 쿠팡 판매자 점수
+- https://ceo475.github.io/blog-fine-corrective-order.html — 85편 쿠팡 셀러 행정처분
+- https://ceo475.github.io/blog-exaggerated-ad.html — 86편 쿠팡 허위·과장 광고
 - https://ceo475.github.io/about.html — 운영자 경력·근거·운영 원칙
 - https://ceo475.github.io/llms.txt — 요약본
 - https://ceo475.github.io/sitemap.xml — 전체 URL 목록
