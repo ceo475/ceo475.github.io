@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 정산서 자동 집계 — 엑셀 수작업 없애기</title>
+<meta name="description" content="정산서와 주문 내역을 항목별로 맞추는 작업을 자동화하는 방법입니다. 정산 항목 매핑표, 차이 유형 다섯 가지, 월 1,200행을 3시간에서 20분으로 줄이는 5단계, 검수 기준과 보관 방법을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-ai-settlement-sheet.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 정산서 자동 집계 — 엑셀 수작업 없애기">
+<meta property="og:description" content="정산 항목을 미리 매핑하면 대사는 차이만 보면 됩니다. 차이 5유형, 1,200행 3시간을 20분으로 줄이는 순서.">
+<meta property="og:url" content="https://ceo475.github.io/blog-ai-settlement-sheet.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 정산서 자동 집계 — 엑셀 수작업 없애기">
+<meta name="twitter:description" content="정산 항목을 미리 매핑하면 대사는 차이만 보면 됩니다. 차이 5유형, 1,200행 3시간을 20분으로 줄이는 순서.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-ai-settlement-sheet.html#post",
+      "headline": "쿠팡 정산서 자동 집계 — 엑셀 수작업 없애기",
+      "description": "정산서와 주문 내역을 항목별로 맞추는 작업을 자동화하는 방법입니다. 정산 항목 매핑표, 차이 유형 다섯 가지, 월 1,200행을 3시간에서 20분으로 줄이는 5단계, 검수 기준과 보관 방법을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "articleSection": "AI 자동화/운영",
+      "keywords": [
+        "정산 자동화",
+        "쿠팡 정산서",
+        "정산 대사",
+        "매출 정산 차이",
+        "엑셀 자동화",
+        "정산 항목"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-ai-settlement-sheet.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 정산서"
+        },
+        {
+          "@type": "Thing",
+          "name": "정산 대사"
+        },
+        {
+          "@type": "Thing",
+          "name": "차이 유형"
+        },
+        {
+          "@type": "Thing",
+          "name": "자동 집계"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-ai-settlement-sheet.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "정산 집계",
+          "item": "https://ceo475.github.io/blog-ai-settlement-sheet.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-ai-settlement-sheet.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "정산서 대사는 매달 꼭 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "금액이 큰 차이는 바로 찾아야 하고, 작은 시점 차이는 다음 달에 해소되는 경우가 많습니다. 매달 같은 날 대사를 돌리면 추세가 보이고, 반복되는 단가·수량 차이를 조기에 잡을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 항목부터 연결하면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매금액, 판매수수료, 물류비, 반품 차감, 정산금액 다섯 개부터 시작하십시오. 이 다섯이 맞으면 대부분의 차이가 설명됩니다. 부호를 반드시 표에 적고, 마지막에 정산금액과 검산하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI가 정산서를 잘못 읽으면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "합계가 맞는지 검산 줄로 확인하고, 차이 목록의 주문번호를 원본에서 표본 확인하십시오. 숫자를 읽는 작업은 원본 표를 그대로 넣고, 사진이나 캡처 대신 표 파일을 쓰는 편이 오류가 적습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "차이가 계속 나는데 어디부터 봐야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "유형별 금액을 합산해 가장 큰 유형부터 보십시오. 누락·중복은 주문번호로, 단가는 요율표로, 수량은 반품 내역으로 확인합니다. 시점 차이는 이월로 표시하고 다음 달에 해소되는지 확인하십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b98-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>정산 집계</span>
+      </nav>
+      <p class="hero-badge">블로그 98편 · 정산 집계</p>
+      <h1 id="b98-title">정산서 대사는<span class="accent">행을 세는 일이 아닙니다</span></h1>
+      <p class="lead">정산서를 읽는 시간은 길지 않습니다. 항목 이름이 화면마다 달라서 매번 손으로 맞추는 시간이 깁니다.</p>
+
+      <div class="answer-block">
+        <p><strong>정산서 대사는 항목을 미리 연결해 두면 차이만 확인하면 되는 일이 됩니다.</strong><br>
+        차이는 누락·중복·단가·수량·시점 다섯 가지 유형으로 대부분 설명이 됩니다.<br>
+        월 1,200행 대사가 3시간에서 20분으로 줄면 확인이 매일 가능해집니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog98/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog98/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-08 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 항목 이름을 먼저 연결합니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Mapping</p>
+        <h2 id="s1-title">항목 이름을 먼저 연결합니다</h2>
+        <p>정산서의 항목과 주문 내역의 항목이 다릅니다. 연결표를 한 번 만들면 다음 달부터는 자동입니다.</p>
+      </div>
+
+      <div class="aeo">
+        정산서 대사의 첫 단계는 항목 연결표를 만드는 것입니다. 정산서에는 판매금액, 판매수수료, 물류비, 반품 차감, 정산금액 같은 항목이 있고, 주문 내역에는 판매가, 수량, 배송비, 반품 사유 같은 항목이 있습니다. 이름이 달라도 같은 의미인 항목을 한 줄로 연결해 두면, 이후에는 두 파일을 붙여 차이만 계산하면 됩니다. 연결표에는 항목명, 계산식, 부호, 확인 방법 네 칸을 두십시오. 부호를 정해 두지 않으면 차감 항목을 더해 버려 합계가 두 배로 나오는 실수가 생깁니다. 이 표는 한 번 만들면 매달 그대로 쓰이고, 새 항목이 생길 때만 한 줄을 추가합니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 정산 항목 연결표 예시</caption>
+          <thead>
+            <tr>
+              <th scope="col">정산서 항목</th>
+              <th scope="col">주문 내역 항목</th>
+              <th scope="col">계산</th>
+              <th scope="col">부호</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">판매금액</th>
+              <td>판매가 × 수량</td>
+              <td>합계</td>
+              <td>+</td>
+            </tr>
+            <tr>
+              <th scope="row">판매수수료</th>
+              <td>판매가 × 수수료율</td>
+              <td>합계</td>
+              <td>−</td>
+            </tr>
+            <tr>
+              <th scope="row">물류비</th>
+              <td>사이즈·중량 기준</td>
+              <td>합계</td>
+              <td>−</td>
+            </tr>
+            <tr>
+              <th scope="row">반품 차감</th>
+              <td>반품 건 × 회수·재입고</td>
+              <td>합계</td>
+              <td>−</td>
+            </tr>
+            <tr>
+              <th scope="row">배송비 수입</th>
+              <td>고객 부담 배송비</td>
+              <td>합계</td>
+              <td>+</td>
+            </tr>
+            <tr>
+              <th scope="row">정산금액</th>
+              <td>위 항목의 합</td>
+              <td>검산</td>
+              <td>=</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">항목명과 계산 방식은 정산서 양식과 판매 방식에 따라 다릅니다. 실제 정산서의 항목을 기준으로 표를 다시 만드십시오.</p>
+      </div>
+
+      <p>연결표에서 가장 중요한 칸은 부호입니다. 판매금액은 더하고 수수료·물류비·반품은 빼야 하는데, 엑셀에서 그대로 더하면 정산금액이 실제보다 커집니다. 부호를 표에 적어 두고 수식에 반영하면 이 실수가 사라집니다. 검산은 마지막 줄에서 정산금액과 계산 결과가 같은지로 합니다.</p>
+
+      <p>수수료율은 카테고리마다 다르고 부가세가 별도입니다. 정산서에 찍힌 수수료를 기준으로 역산해 실제 요율을 확인해 두면, 요율이 바뀌었을 때 바로 보입니다. 요율·부가세 계산은 <a href='blog-fee-category-reclass.html'>28편 카테고리 재분류</a>와 <a href='calc.html'>무료 마진 계산기</a>에서 같은 식으로 확인하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 차이는 다섯 유형으로 설명됩니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Differences</p>
+        <h2 id="s2-title">차이는 다섯 유형으로 설명됩니다</h2>
+        <p>맞지 않는 금액을 하나씩 쫓으면 하루가 갑니다. 유형으로 나누면 어디를 볼지 정해집니다.</p>
+      </div>
+
+      <div class="aeo">
+        정산서와 주문 내역이 맞지 않는 이유는 대부분 다섯 유형입니다. 누락은 주문은 있는데 정산서에 없는 경우, 중복은 같은 주문이 두 번 잡힌 경우, 단가는 수수료율이나 물류비가 다르게 적용된 경우, 수량은 반품·교환으로 수량이 달라진 경우, 시점은 주문과 정산의 기준일이 달라 다음 달로 넘어간 경우입니다. 이 다섯 유형으로 분류하면 확인할 곳이 정해집니다. 누락·중복은 주문번호로, 단가는 요율표로, 수량은 반품 내역으로, 시점은 기준일로 확인합니다. 유형별 건수와 금액을 표로 남기면 다음 달에 같은 문제가 반복되는지도 보입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 차이 유형과 확인 방법</caption>
+          <thead>
+            <tr>
+              <th scope="col">유형</th>
+              <th scope="col">증상</th>
+              <th scope="col">확인할 곳</th>
+              <th scope="col">대응</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">누락</th>
+              <td>주문은 있는데 정산 없음</td>
+              <td>주문번호 대조</td>
+              <td>정산 예정일 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">중복</th>
+              <td>같은 주문 2회</td>
+              <td>주문번호 중복 검사</td>
+              <td>정산서 재확인</td>
+            </tr>
+            <tr>
+              <th scope="row">단가</th>
+              <td>수수료·물류비 차이</td>
+              <td>요율표·사이즈 기준</td>
+              <td>적용 요율 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">수량</th>
+              <td>반품·교환 반영 차이</td>
+              <td>반품 내역</td>
+              <td>회수·재입고 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">시점</th>
+              <td>월 경계 이동</td>
+              <td>기준일</td>
+              <td>다음 달 이월 처리</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">유형 구분은 정산서 양식과 판매 방식에 따라 달라질 수 있습니다. 실제 사례를 3개월 모으면 우리 상품의 유형표가 완성됩니다.</p>
+      </div>
+
+      <p>유형별로 금액을 합산해 보면 우선순위가 보입니다. 누락이 3건 12만 원이고 시점 차이가 20건 8만 원이면, 확인할 것은 누락 3건입니다. 시점 차이는 다음 달에 자연히 해소되는 경우가 많아 따로 표시만 해 두면 됩니다. 이렇게 나누면 대사 시간이 확인할 건수에 비례해 줄어듭니다.</p>
+
+      <p>단가 차이는 요율 변경 시점과 겹치는 경우가 많습니다. 요율이 바뀐 달에는 같은 상품의 정산서에 두 가지 요율이 섞입니다. 이때 전체를 평균으로 보면 차이가 사라져 보이므로, 주문일 기준으로 나눠 계산해야 합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 집계는 자동, 판단은 사람입니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Automate</p>
+        <h2 id="s3-title">집계는 자동, 판단은 사람입니다</h2>
+        <p>합계와 차이 목록은 자동으로 만들 수 있습니다. 다만 소명이 필요한 차이는 사람이 판단해야 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        정산 집계 자동화는 파일 두 개를 붙여 합계와 차이 목록을 만드는 데까지 맡길 수 있습니다. 정산서와 주문 내역을 같은 키(주문번호)로 연결하고, 항목별 합계와 차이를 계산하며, 차이를 다섯 유형으로 분류하는 작업입니다. 사람이 판단할 것은 차이의 원인과 소명 필요 여부입니다. 예를 들어 누락 3건이 확인되면 정산 예정일을 확인하고, 예정일이 지났다면 문의 문장을 만들어야 합니다. 이 판단을 자동화에 맡기면 엉뚱한 문의가 나갑니다. 집계 결과는 표로, 판단 결과는 한 줄 메모로 남기는 방식이 안전합니다.
+      </div>
+
+      <pre style="background:#0d1420;color:#e8f5ec;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.6"><code>요청 예시
+
+역할: 정산 대사 보조
+입력: 정산서 표, 주문 내역 표, 항목 연결표
+출력:
+  1) 항목별 합계 표 (정산서·주문 내역·차이)
+  2) 차이 목록 (주문번호·유형·금액)
+  3) 유형별 건수와 금액 합계
+조건: 주문번호 기준으로 연결. 금액은 원 단위, 부호 포함
+금지: 차이 원인 단정, 정산서에 없는 주문 만들기
+확인 필요: 예정일이 지난 누락 건은 따로 표시</code></pre>
+
+      <p>출력의 두 번째 항목이 실제로 쓰는 부분입니다. 차이 목록이 주문번호와 금액으로 나오면, 그 목록만 보고 문의할지 넘길지 정할 수 있습니다. 세 번째 항목은 추세를 보는 데 씁니다. 유형별 건수가 매달 줄어드는지 늘어나는지가 정산 품질을 보여 줍니다.</p>
+
+      <p>자동 집계에서 가장 흔한 사고는 키 중복입니다. 같은 주문번호가 두 번 들어 있으면 연결이 두 배로 늘어 합계가 커집니다. 집계 전에 주문번호 중복을 먼저 검사하고, 중복이 있으면 원본을 확인한 뒤 진행하십시오. 이 한 줄이 몇 시간의 재작업을 막습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 매달 같은 날, 같은 파일로 돌립니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Routine</p>
+        <h2 id="s4-title">매달 같은 날, 같은 파일로 돌립니다</h2>
+        <p>정산일이 바뀌면 비교가 흔들립니다. 날짜와 파일 이름을 고정하십시오.</p>
+      </div>
+
+      <div class="aeo">
+        정산 대사는 매달 같은 날 같은 방식으로 돌려야 비교가 됩니다. 정산서를 받는 날, 주문 내역을 내려받는 기간, 파일 이름 규칙을 고정하면 다음 달 작업이 준비 없이 시작됩니다. 예시로 월 1,200행을 손으로 대사하면 3시간이 걸리지만, 연결표와 집계 요청을 쓰면 20분 안쪽입니다. 남은 시간은 차이 원인 확인과 소명에 쓰는 것이 맞습니다. 결과는 정산서 원본과 함께 보관하고, 차이 유형표는 3개월씩 모아 추세를 봅니다.
+      </div>
+
+      <ul class="checklist">
+        <li><strong>날짜</strong> — 정산서 수령일 다음 영업일에 대사를 돌립니다.</li>
+        <li><strong>기간</strong> — 주문 내역은 정산 기준일과 같은 기간으로 내려받습니다.</li>
+        <li><strong>이름</strong> — 파일 이름에 연월과 버전을 붙여 원본과 결과를 구분합니다.</li>
+        <li><strong>보관</strong> — 정산서 원본, 차이 목록, 판단 메모를 한 폴더에 둡니다.</li>
+        <li><strong>추세</strong> — 유형별 건수를 3개월씩 비교해 반복 원인을 찾습니다.</li>
+      </ul>
+
+      <p>차이가 반복되는 상품은 원인을 따로 봐야 합니다. 같은 상품에서 단가 차이가 세 달 연속 나오면 요율 적용이나 사이즈 판정이 잘못된 것입니다. 사이즈 판정은 <a href='blog-oversize-product.html'>52편 대형·중량</a>의 기준을, 정산 지연은 <a href='blog-settlement-delay.html'>35편 정산 지연</a>의 확인 순서를 참고하십시오.</p>
+
+      <p>세무 신고를 앞두고는 집계 결과를 매출·비용 자료로 다시 씁니다. 정산서의 판매금액과 수수료, 물류비가 그대로 증빙이 되므로, 월별 합계를 미리 만들어 두면 신고 기간에 다시 계산하지 않아도 됩니다. 다만 세무 처리는 전문가 확인이 필요하므로, 집계 결과를 전달하고 판단은 맡기는 편이 안전합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">정산 자동 집계 5단계</h2>
+        <p>항목을 연결하고, 키를 검사하고, 합계와 차이를 만들고, 유형으로 나누고, 기록을 보관합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>정산서와 주문 내역의 항목을 연결표로 만든다</h3>
+          <p>항목명·계산식·부호·확인 방법 네 칸으로 한 번만 만들어 둡니다.</p>
+          <span class="meta">1시간</span>
+        </li>
+        <li>
+          <h3>주문번호 중복을 먼저 검사한다</h3>
+          <p>중복이 있으면 합계가 부풀려집니다. 원본을 확인한 뒤 진행합니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>항목별 합계와 차이 목록을 만든다</h3>
+          <p>정산서·주문 내역·차이 세 열로 표를 만들고 검산합니다.</p>
+          <span class="meta">15분</span>
+        </li>
+        <li>
+          <h3>차이를 다섯 유형으로 나눈다</h3>
+          <p>누락·중복·단가·수량·시점으로 분류하고 금액을 합산합니다.</p>
+          <span class="meta">15분</span>
+        </li>
+        <li>
+          <h3>원본과 결과, 판단 메모를 한 폴더에 보관한다</h3>
+          <p>파일 이름에 연월을 붙이고 3개월 추세를 비교합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b98-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b98-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog98/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog98/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog98/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">정산 집계에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>차감 항목을 더합니다.</strong> 수수료·물류비·반품은 빼야 합니다. 연결표에 부호를 적어 수식에 반영하십시오.</li>
+        <li><strong>주문번호 중복을 확인하지 않습니다.</strong> 연결이 두 배로 늘어 합계가 커집니다. 집계 전에 중복 검사를 먼저 하십시오.</li>
+        <li><strong>차이 원인을 자동으로 단정합니다.</strong> 판단은 사람이 해야 합니다. 집계는 표로, 판단은 메모로 남기십시오.</li>
+        <li><strong>기간과 파일 이름을 매달 바꿉니다.</strong> 비교가 흔들립니다. 정산 기준일과 파일 이름 규칙을 고정하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">정산 자동 집계, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 정산서 대사는 매달 꼭 해야 하나요?</h3>
+          <p>금액이 큰 차이는 바로 찾아야 하고, 작은 시점 차이는 다음 달에 해소되는 경우가 많습니다. 매달 같은 날 대사를 돌리면 추세가 보이고, 반복되는 단가·수량 차이를 조기에 잡을 수 있습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 어떤 항목부터 연결하면 되나요?</h3>
+          <p>판매금액, 판매수수료, 물류비, 반품 차감, 정산금액 다섯 개부터 시작하십시오. 이 다섯이 맞으면 대부분의 차이가 설명됩니다. 부호를 반드시 표에 적고, 마지막에 정산금액과 검산하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> AI가 정산서를 잘못 읽으면 어떻게 하나요?</h3>
+          <p>합계가 맞는지 검산 줄로 확인하고, 차이 목록의 주문번호를 원본에서 표본 확인하십시오. 숫자를 읽는 작업은 원본 표를 그대로 넣고, 사진이나 캡처 대신 표 파일을 쓰는 편이 오류가 적습니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 차이가 계속 나는데 어디부터 봐야 하나요?</h3>
+          <p>유형별 금액을 합산해 가장 큰 유형부터 보십시오. 누락·중복은 주문번호로, 단가는 요율표로, 수량은 반품 내역으로 확인합니다. 시점 차이는 이월로 표시하고 다음 달에 해소되는지 확인하십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>정산은 숫자를 맞추는 일이 아니라, 새는 곳을 찾는 일입니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog98/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog98/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">정산·세무와 함께 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">40</span>
+          <h3><a href="blog-settlement-reconciliation.html">쿠팡 정산서 대사 — 매출 누락 찾는 3단계</a></h3>
+          <p class="small">주문·회차·입금 3단 대사, 월 500건 기대 정산액 518만 원 계산, 차이 5유형.</p>
+        </article>
+        <article class="card">
+          <span class="num">35</span>
+          <h3><a href="blog-settlement-delay.html">쿠팡 정산금 지연 — 확인 순서와 문의</a></h3>
+          <p class="small">정산 주기·확정 상태·차감·계좌·서류 다섯 갈래 확인과 문의 문장, 재문의 시점.</p>
+        </article>
+        <article class="card">
+          <span class="num">28</span>
+          <h3><a href="blog-fee-category-reclass.html">판매수수료 절감 — 카테고리 재분류 실무</a></h3>
+          <p class="small">4%와 10.9%의 차이 1,139원, 월 341,700원. 재분류 대상 찾기·요청 문장·3주 점검.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">이번 달 정산서의 차이 유형부터 세어 보십시오</h2>
+      <p>차이 유형과 금액을 알면 어디를 고칠지 정해집니다. 항목별 마진은 계산기에 숫자를 넣어 바로 확인할 수 있습니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog98/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog98/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog98/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (98편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-08. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

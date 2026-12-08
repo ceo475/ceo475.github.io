@@ -153,5 +153,17 @@ Allow: /blog-account-suspension.html
 Allow: /blog-seller-score.html
 Allow: /blog-fine-corrective-order.html
 Allow: /blog-exaggerated-ad.html
+Allow: /blog-kc-certification.html
+Allow: /blog-cosmetics-sales.html
+Allow: /blog-health-food.html
+Allow: /blog-cooling-off.html
+Allow: /blog-privacy-policy.html
+Allow: /blog-product-liability.html
+Allow: /blog-ai-product-listing.html
+Allow: /blog-ai-prompt-10.html
+Allow: /blog-ai-ad-report.html
+Allow: /blog-ai-review-analysis.html
+Allow: /blog-ai-stock-alert.html
+Allow: /blog-ai-settlement-sheet.html
 # Sitemap
 Sitemap: https://ceo475.github.io/sitemap.xml

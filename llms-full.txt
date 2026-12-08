@@ -464,7 +464,7 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/guide-detail-page-ctr.html — 3편 상세페이지 3초 훅·7단
 - https://ceo475.github.io/guide-settlement-roas.html — 4편 정산서 누수 3곳·손익분기 ROAS
 - https://ceo475.github.io/calc.html — 무료 마진·손익분기 ROAS 계산기
-- https://ceo475.github.io/blog.html — 실전 블로그 허브(86편, 읽기 순서)
+- https://ceo475.github.io/blog.html — 실전 블로그 허브(98편, 읽기 순서)
 - https://ceo475.github.io/blog-rocketgrowth-vs-wing.html — 1편 로켓그로스 vs 윙
 - https://ceo475.github.io/blog-storage-fee-30days.html — 2편 30일 보관료·발주 공식
 - https://ceo475.github.io/blog-return-loss-prevention.html — 3편 반품·파손 손실
@@ -551,6 +551,18 @@ A. 이 사이트의 요율·단가는 2026년 11월 기준 공개 요율을 정�
 - https://ceo475.github.io/blog-seller-score.html — 84편 쿠팡 판매자 점수
 - https://ceo475.github.io/blog-fine-corrective-order.html — 85편 쿠팡 셀러 행정처분
 - https://ceo475.github.io/blog-exaggerated-ad.html — 86편 쿠팡 허위·과장 광고
+- https://ceo475.github.io/blog-kc-certification.html — 87편 쿠팡 KC 인증 필요 품목
+- https://ceo475.github.io/blog-cosmetics-sales.html — 88편 쿠팡 화장품 판매
+- https://ceo475.github.io/blog-health-food.html — 89편 건강기능식품 판매
+- https://ceo475.github.io/blog-cooling-off.html — 90편 전자상거래법 청약철회
+- https://ceo475.github.io/blog-privacy-policy.html — 91편 쿠팡 셀러 개인정보 처리
+- https://ceo475.github.io/blog-product-liability.html — 92편 제조물 책임
+- https://ceo475.github.io/blog-ai-product-listing.html — 93편 피클 AI로 쿠팡 상품 등록 자동화
+- https://ceo475.github.io/blog-ai-prompt-10.html — 94편 쿠팡 셀러 AI 프롬프트 10종
+- https://ceo475.github.io/blog-ai-ad-report.html — 95편 쿠팡 광고 리포트 AI 요약
+- https://ceo475.github.io/blog-ai-review-analysis.html — 96편 쿠팡 리뷰 AI 분석
+- https://ceo475.github.io/blog-ai-stock-alert.html — 97편 쿠팡 재고 알림 자동화
+- https://ceo475.github.io/blog-ai-settlement-sheet.html — 98편 쿠팡 정산서 자동 집계
 - https://ceo475.github.io/about.html — 운영자 경력·근거·운영 원칙
 - https://ceo475.github.io/llms.txt — 요약본
 - https://ceo475.github.io/sitemap.xml — 전체 URL 목록

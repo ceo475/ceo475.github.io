@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 재고 알림 자동화 — 품절 전에 발주 걸기</title>
+<meta name="description" content="재고 알림은 수량이 아니라 발주일에 걸어야 합니다. 일평균 판매량과 리드타임, 안전재고로 발주 트리거를 계산하고, 3단계 알림 문구와 품절 손실 계산, 자동화 점검 주기를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-ai-stock-alert.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 재고 알림 자동화 — 품절 전에 발주 걸기">
+<meta property="og:description" content="일 8개·리드타임 12일·안전 5일이면 발주 트리거는 136개입니다. 수량이 아니라 날짜에 거는 알림 3단계.">
+<meta property="og:url" content="https://ceo475.github.io/blog-ai-stock-alert.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 재고 알림 자동화 — 품절 전에 발주 걸기">
+<meta name="twitter:description" content="일 8개·리드타임 12일·안전 5일이면 발주 트리거는 136개입니다. 수량이 아니라 날짜에 거는 알림 3단계.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-ai-stock-alert.html#post",
+      "headline": "쿠팡 재고 알림 자동화 — 품절 전에 발주 걸기",
+      "description": "재고 알림은 수량이 아니라 발주일에 걸어야 합니다. 일평균 판매량과 리드타임, 안전재고로 발주 트리거를 계산하고, 3단계 알림 문구와 품절 손실 계산, 자동화 점검 주기를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "articleSection": "AI 자동화/운영",
+      "keywords": [
+        "재고 알림",
+        "쿠팡 품절 대응",
+        "발주 시점 계산",
+        "안전재고",
+        "리드타임",
+        "재고 자동화"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-ai-stock-alert.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "쿠팡 재고 관리"
+        },
+        {
+          "@type": "Thing",
+          "name": "발주 시점"
+        },
+        {
+          "@type": "Thing",
+          "name": "안전재고"
+        },
+        {
+          "@type": "Thing",
+          "name": "품절 손실"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-ai-stock-alert.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "재고 알림",
+          "item": "https://ceo475.github.io/blog-ai-stock-alert.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-ai-stock-alert.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "발주 시점은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "(리드타임 + 안전재고 일수) × 일평균 판매량으로 계산합니다. 일 8개, 리드타임 12일, 안전 5일이면 136개가 트리거입니다. 판매 변동이 큰 상품은 여유 계수를 곱해 더 앞당기고, 월 1회 숫자를 갱신하십시오."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "안전재고는 며칠로 잡아야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공급 리드타임의 변동 폭과 품절 손실 크기로 정합니다. 변동이 크고 손실이 큰 상품은 7~10일, 안정적인 상품은 3~5일에서 시작하십시오. 품절이 한 번 발생한 상품은 안전 일수를 2~3일 늘리는 방식으로 조정하면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "알림이 와도 발주를 못 하면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "긴급 단계에서 판매 속도를 줄이거나 대체 상품을 준비합니다. 광고를 잠시 줄이고, 상세에 입고 예정일을 안내하며, 예약 판매 가능 여부를 검토하십시오. 대체 공급처를 미리 정해 두면 긴급 상황에서 선택지가 생깁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "재고를 많이 들면 보관료가 걱정됩니다.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "회전 일수로 나눠 판단하십시오. 회전 30일 이내 상품은 여유 재고가 품절 손실을 더 많이 막고, 60일을 넘는 상품은 여유를 줄이는 편이 낫습니다. 보관료와 품절 손실을 같은 표에 놓고 비교하십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b97-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>재고 알림</span>
+      </nav>
+      <p class="hero-badge">블로그 97편 · 재고 알림</p>
+      <h1 id="b97-title">품절은 재고가 0이 될 때가 아니라<span class="accent">발주일을 놓칠 때 시작됩니다</span></h1>
+      <p class="lead">재고가 모자란다는 알림은 이미 늦습니다. 발주해야 하는 날에 알림이 와야 품절을 막을 수 있습니다.</p>
+
+      <div class="answer-block">
+        <p><strong>재고 알림은 수량이 아니라 발주일과 발주 수량에 걸어 두어야 제 역할을 합니다.</strong><br>
+        발주 트리거는 리드타임과 안전 일수를 더해 일평균 판매량에 곱해 계산합니다.<br>
+        품절 사흘이 만드는 손실은 판매 손실과 순위 회복 비용을 함께 봐야 합니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog97/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog97/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-08 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 발주일은 리드타임과 안전재고로 정해집니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Trigger</p>
+        <h2 id="s1-title">발주일은 리드타임과 안전재고로 정해집니다</h2>
+        <p>판매 속도와 입고 기간을 모르면 알림이 늦거나 너무 잦습니다. 세 숫자만 있으면 계산됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        발주 트리거는 일평균 판매량, 리드타임, 안전재고 일수 세 숫자로 계산합니다. 발주해야 하는 재고 수량은 (리드타임 + 안전재고 일수) × 일평균 판매량입니다. 예를 들어 일평균 8개, 리드타임 12일, 안전재고 5일이면 (12+5)×8 = 136개이고, 재고가 136개 아래로 내려오는 날이 발주일입니다. 여기에 발주 단위(MOQ)와 검수 기간을 더해 실제 발주 수량을 정합니다. 판매 속도가 변하면 트리거도 함께 변하므로, 월 1회 일평균을 다시 계산해 숫자를 갱신해야 합니다. 이 계산을 표로 만들어 두면 알림은 '136개 이하'라는 한 줄로 끝납니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 발주 시점 계산 예시</caption>
+          <thead>
+            <tr>
+              <th scope="col">일평균 판매</th>
+              <th scope="col">리드타임</th>
+              <th scope="col">안전 일수</th>
+              <th scope="col">발주 트리거</th>
+              <th scope="col">약 30일 후</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">4개</th>
+              <td>10일</td>
+              <td>5일</td>
+              <td>60개</td>
+              <td>재고 120개</td>
+            </tr>
+            <tr>
+              <th scope="row">8개</th>
+              <td>12일</td>
+              <td>5일</td>
+              <td>136개</td>
+              <td>재고 240개</td>
+            </tr>
+            <tr>
+              <th scope="row">15개</th>
+              <td>14일</td>
+              <td>7일</td>
+              <td>315개</td>
+              <td>재고 450개</td>
+            </tr>
+            <tr>
+              <th scope="row">25개</th>
+              <td>20일</td>
+              <td>7일</td>
+              <td>675개</td>
+              <td>재고 750개</td>
+            </tr>
+            <tr>
+              <th scope="row">40개</th>
+              <td>25일</td>
+              <td>10일</td>
+              <td>1,400개</td>
+              <td>재고 1,200개</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">수치는 계산 예시입니다. 실제 리드타임은 공급처·통관·검수 기간을 모두 포함해 잡고, 판매 속도는 최근 4주 평균을 쓰십시오.</p>
+      </div>
+
+      <p>표의 마지막 열이 재고 관리의 함정입니다. 발주 트리거를 136개로 잡아도 판매가 갑자기 두 배가 되면 8일 만에 바닥이 납니다. 그래서 트리거는 계산값에 여유 계수(1.2~1.5)를 곱해 잡거나, 판매 속도가 20% 이상 오르면 즉시 다시 계산합니다. 여유 계수를 너무 크게 잡으면 재고가 쌓여 보관료가 붙고, 너무 작으면 품절이 납니다.</p>
+
+      <p>리드타임은 견적서에 적힌 기간이 아니라 실제 입고까지 걸린 날로 잡으십시오. 발주일, 출고일, 통관일, 로켓그로스 입고 완료일을 기록해 두면 실제 리드타임이 보입니다. 이 기록이 3회만 쌓여도 계획이 정확해집니다. 입고 예약 절차는 <a href='blog-inbound-booking.html'>41편 입고 예약</a>을 참고하십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 알림은 세 단계로 나눠 걸어야 행동이 됩니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Three alerts</p>
+        <h2 id="s2-title">알림은 세 단계로 나눠 걸어야 행동이 됩니다</h2>
+        <p>한 단계 알림은 무시됩니다. 준비·발주·긴급 세 단계로 나누고 단계마다 할 일을 정하십시오.</p>
+      </div>
+
+      <div class="aeo">
+        재고 알림은 준비, 발주, 긴급 세 단계로 나누면 행동으로 이어집니다. 준비 단계는 트리거의 1.5배가 남았을 때로, 공급처에 견적과 납기를 확인하는 시점입니다. 발주 단계는 트리거에 닿았을 때로, 실제 발주서를 넣는 시점입니다. 긴급 단계는 안전재고 일수보다 적게 남았을 때로, 판매 속도를 줄이거나 대체 상품을 준비하는 시점입니다. 단계마다 알림 문구에 할 일을 함께 적으면 확인만 하고 넘어가는 일이 줄어듭니다. 예를 들어 '재고 200개, 3일 뒤 발주 시점'처럼 날짜를 함께 보여 주면 언제 무엇을 해야 하는지가 분명해집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 재고 알림 3단계</caption>
+          <thead>
+            <tr>
+              <th scope="col">단계</th>
+              <th scope="col">걸리는 시점</th>
+              <th scope="col">알림에 담을 것</th>
+              <th scope="col">할 일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">준비</th>
+              <td>트리거 × 1.5 이하</td>
+              <td>예상 발주일·필요 수량</td>
+              <td>견적·납기 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">발주</th>
+              <td>트리거 이하</td>
+              <td>발주서 초안·입고 예정일</td>
+              <td>발주 실행</td>
+            </tr>
+            <tr>
+              <th scope="row">긴급</th>
+              <td>안전 일수 이하</td>
+              <td>잔여 일수·대체 상품</td>
+              <td>판매 조정·대체 준비</td>
+            </tr>
+            <tr>
+              <th scope="row">품절</th>
+              <td>재고 0</td>
+              <td>재입고 예정일</td>
+              <td>문의 응대·예약 판매 검토</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">알림 기준은 상품 회전과 판매 변동성에 맞게 조정하십시오. 회전이 빠른 상품은 준비 단계를 더 앞당기는 편이 안전합니다.</p>
+      </div>
+
+      <p>알림이 자주 오면 무시하게 됩니다. 같은 상품에 하루 여러 번 알림이 오면 하루 한 번으로 묶고, 단계가 바뀔 때만 다시 보내도록 설정하십시오. 알림의 목적은 알리는 것이 아니라 행동을 만드는 것입니다.</p>
+
+      <p>알림과 함께 발주서 초안을 만들어 두면 실행이 빨라집니다. 상품 코드, 발주 수량, 단가, 입고 희망일, 검수 기준을 채운 초안을 알림에 붙이면 확인 후 바로 발주할 수 있습니다. 초안 작성은 공급처 조건표에서 값을 가져오면 되므로 1분이면 끝납니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 품절 사흘의 손실은 매출만이 아닙니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Loss</p>
+        <h2 id="s3-title">품절 사흘의 손실은 매출만이 아닙니다</h2>
+        <p>순위가 빠지면 재입고 후에도 회복이 늦습니다. 손실을 세 층으로 나눠 계산하십시오.</p>
+      </div>
+
+      <div class="aeo">
+        품절 손실은 판매 손실, 순위 회복 비용, 문의 응대 비용 세 층으로 나눠 계산합니다. 판매 손실은 일평균 판매량 × 품절 일수 × 건당 마진으로 계산합니다. 예를 들어 일 8개, 마진 2,800원, 품절 3일이면 67,200원입니다. 여기에 재입고 후 노출이 회복되는 동안의 판매 감소와, 품절 문의 응대 시간이 더해집니다. 순위 회복은 상품과 경쟁 상황에 따라 달라 예측이 어렵지만, 대개 재입고 후 일주일 이상 걸립니다. 그래서 품절 3일의 실제 손실은 계산된 판매 손실의 두 배 이상으로 잡는 편이 현실적입니다.
+      </div>
+
+      <p>계산 예시를 하나 더 들면, 일 25개, 마진 1,900원, 품절 5일이면 판매 손실이 237,500원입니다. 여기에 회복 기간 7일 동안 판매가 절반으로 줄면 166,250원이 더해져 40만 원에 가까워집니다(모두 가정). 반면 재고를 10% 더 들고 가는 비용은 보관료와 묶인 현금이므로, 두 숫자를 비교해 여유 재고를 정하는 편이 낫습니다.</p>
+
+      <p>보관료가 걱정된다면 회전이 빠른 상품만 여유를 크게 잡으십시오. 회전 30일 이내 상품은 여유 재고가 보관료보다 품절 손실을 더 많이 막습니다. 회전이 60일을 넘는 상품은 반대로 여유를 줄이고 발주 횟수를 늘리는 편이 낫습니다. 기준은 <a href='blog-storage-fee-30days.html'>2편 보관료</a>의 계산과 함께 보십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 자동화는 숫자를 갱신하는 일까지 포함합니다 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Automate</p>
+        <h2 id="s4-title">자동화는 숫자를 갱신하는 일까지 포함합니다</h2>
+        <p>알림을 걸어 두고 판매 속도를 갱신하지 않으면 석 달 뒤에는 틀린 알림이 됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        재고 알림 자동화에서 가장 자주 빠지는 단계는 숫자 갱신입니다. 판매 속도, 리드타임, 안전 일수는 시간이 지나면 변합니다. 월 1회 최근 4주 판매량으로 일평균을 다시 계산하고, 실제 입고 기록으로 리드타임을 갱신하며, 품절이 있었던 상품은 안전 일수를 늘립니다. 이 세 숫자를 갱신하는 날을 달력에 고정해 두십시오. 알림은 이 숫자를 기준으로 계산되므로, 숫자가 틀리면 알림도 틀립니다. 갱신 결과는 상품별 한 줄로 남겨 어떤 상품의 기준이 바뀌었는지 확인할 수 있게 하십시오.
+      </div>
+
+      <ul class="checklist">
+        <li><strong>판매 속도</strong> — 최근 4주 평균으로 월 1회 갱신합니다.</li>
+        <li><strong>리드타임</strong> — 실제 입고 완료일로 3회마다 평균을 다시 냅니다.</li>
+        <li><strong>안전 일수</strong> — 품절이 있었던 상품은 2~3일 늘립니다.</li>
+        <li><strong>기록</strong> — 갱신일과 바뀐 숫자를 상품별로 남깁니다.</li>
+      </ul>
+
+      <p>시즌 상품은 별도 기준을 씁니다. 성수기 4주 전에는 판매 속도가 두 배로 오르므로, 그 전에 여유 계수를 올려 두고 성수기가 끝나면 되돌립니다. 시즌 발주 역산은 <a href='blog-season-sourcing-calendar.html'>22편 시즌 발주</a>의 방법을 그대로 쓰면 됩니다.</p>
+
+      <p>알림이 작동하지 않는 경우도 대비하십시오. 판매가 급증해 알림 주기 사이에 품절되는 경우, 공급처가 납기를 미루는 경우, 입고가 검수에서 반려되는 경우입니다. 이 세 가지가 생기면 알림 대신 사람이 확인해야 하므로, 긴급 연락 순서와 대체 공급처를 미리 정해 두십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">재고 알림 5단계</h2>
+        <p>판매 속도를 재고, 리드타임을 확인하고, 트리거를 계산하고, 3단계 알림을 걸고, 월 1회 갱신합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>최근 4주 판매량으로 일평균을 계산한다</h3>
+          <p>상품별로 판매 수량을 28일로 나눠 일평균을 냅니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>실제 입고 기록으로 리드타임을 잡는다</h3>
+          <p>발주일부터 입고 완료일까지의 날짜를 3회 이상 모아 평균을 냅니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>(리드타임+안전 일수)×일평균으로 트리거를 계산한다</h3>
+          <p>여유 계수를 곱해 발주 시점과 수량을 정합니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>준비·발주·긴급 3단계 알림을 건다</h3>
+          <p>단계마다 할 일과 발주서 초안을 붙입니다.</p>
+          <span class="meta">40분</span>
+        </li>
+        <li>
+          <h3>월 1회 세 숫자를 갱신한다</h3>
+          <p>판매 속도·리드타임·안전 일수를 다시 계산해 알림 기준을 바꿉니다.</p>
+          <span class="meta">30분</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b97-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b97-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog97/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog97/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog97/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">재고 알림에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>재고 수량만 보고 알림을 겁니다.</strong> 발주일 기준이어야 합니다. 리드타임을 빼고 계산하면 알림이 왔을 때 이미 늦습니다.</li>
+        <li><strong>견적서 납기를 리드타임으로 씁니다.</strong> 통관·검수·입고 예약까지 포함해야 실제 기간이 됩니다. 기록으로 확인하십시오.</li>
+        <li><strong>알림을 하루에 여러 번 보냅니다.</strong> 무시하게 됩니다. 하루 한 번으로 묶고 단계가 바뀔 때만 다시 보내십시오.</li>
+        <li><strong>숫자를 갱신하지 않습니다.</strong> 판매 속도가 변하면 알림이 틀립니다. 월 1회 갱신일을 달력에 고정하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">재고 알림, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 발주 시점은 어떻게 계산하나요?</h3>
+          <p>(리드타임 + 안전재고 일수) × 일평균 판매량으로 계산합니다. 일 8개, 리드타임 12일, 안전 5일이면 136개가 트리거입니다. 판매 변동이 큰 상품은 여유 계수를 곱해 더 앞당기고, 월 1회 숫자를 갱신하십시오.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 안전재고는 며칠로 잡아야 하나요?</h3>
+          <p>공급 리드타임의 변동 폭과 품절 손실 크기로 정합니다. 변동이 크고 손실이 큰 상품은 7~10일, 안정적인 상품은 3~5일에서 시작하십시오. 품절이 한 번 발생한 상품은 안전 일수를 2~3일 늘리는 방식으로 조정하면 됩니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 알림이 와도 발주를 못 하면 어떻게 하나요?</h3>
+          <p>긴급 단계에서 판매 속도를 줄이거나 대체 상품을 준비합니다. 광고를 잠시 줄이고, 상세에 입고 예정일을 안내하며, 예약 판매 가능 여부를 검토하십시오. 대체 공급처를 미리 정해 두면 긴급 상황에서 선택지가 생깁니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 재고를 많이 들면 보관료가 걱정됩니다.</h3>
+          <p>회전 일수로 나눠 판단하십시오. 회전 30일 이내 상품은 여유 재고가 품절 손실을 더 많이 막고, 60일을 넘는 상품은 여유를 줄이는 편이 낫습니다. 보관료와 품절 손실을 같은 표에 놓고 비교하십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>품절은 재고가 0이 된 날이 아니라, 발주일을 놓친 날에 이미 시작됩니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog97/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog97/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">재고·입고와 함께 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">49</span>
+          <h3><a href="blog-out-of-stock.html">쿠팡 품절 대응 — 재고 0이 순위에 미치는 영향</a></h3>
+          <p class="small">품절 14일 손실 90만 원, 재고일수별 대응표, 재입고 후 7일 회복 루틴.</p>
+        </article>
+        <article class="card">
+          <span class="num">41</span>
+          <h3><a href="blog-inbound-booking.html">로켓그로스 입고 예약(ASN) — 5단계와 소요일</a></h3>
+          <p class="small">예약 3~7일·검수 1~4일, 500개 입고 예시, 변경 가능 범위와 반려 사유.</p>
+        </article>
+        <article class="card">
+          <span class="num">45</span>
+          <h3><a href="blog-stock-count.html">로켓그로스 재고 실사 — 오차 줄이는 월간 루틴</a></h3>
+          <p class="small">오차 3%의 비용 16만 원, ABC 주기표, 오차 5원인과 30분 실사표.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">내 상품의 발주 트리거부터 계산하십시오</h2>
+      <p>일평균과 리드타임만 있으면 발주일이 나옵니다. 품절 손실과 보관료는 계산기에 함께 넣어 비교할 수 있습니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog97/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog97/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog97/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (98편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-08. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>

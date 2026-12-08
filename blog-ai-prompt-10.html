@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 셀러 AI 프롬프트 10종 — 복붙해서 쓰는 업무 문장</title>
+<meta name="description" content="쿠팡 셀러 업무에 바로 쓰는 프롬프트 10종을 역할·입력·출력 형식·금지 조건 네 칸으로 정리했습니다. 상품명, 상세 초안, 광고 요약, 리뷰 분류, CS 답변, 재고 판단, 정산 대사, 가격 점검, 문의 분류, 주간 보고 문장과 검수 포인트를 담았습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="라니맘1004">
+<meta name="theme-color" content="#131c2b">
+<link rel="canonical" href="https://ceo475.github.io/blog-ai-prompt-10.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="피클 AI 자동화 | 쿠팡 셀러 연구소">
+<meta property="og:title" content="쿠팡 셀러 AI 프롬프트 10종 — 복붙해서 쓰는 업무 문장">
+<meta property="og:description" content="역할·입력·출력 형식·금지 조건 네 칸이면 프롬프트가 안정됩니다. 업무별 10종과 나쁜 예·좋은 예 비교.">
+<meta property="og:url" content="https://ceo475.github.io/blog-ai-prompt-10.html">
+<meta property="og:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쿠팡 로켓그로스 셀러 계산·판정 자료 카드 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 셀러 AI 프롬프트 10종 — 복붙해서 쓰는 업무 문장">
+<meta name="twitter:description" content="역할·입력·출력 형식·금지 조건 네 칸이면 프롬프트가 안정됩니다. 업무별 10종과 나쁜 예·좋은 예 비교.">
+<meta name="twitter:image" content="https://ceo475.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="쿠팡 로켓그로스 셀러 실전 자료 카드 이미지">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceo475.github.io/blog-ai-prompt-10.html#post",
+      "headline": "쿠팡 셀러 AI 프롬프트 10종 — 복붙해서 쓰는 업무 문장",
+      "description": "쿠팡 셀러 업무에 바로 쓰는 프롬프트 10종을 역할·입력·출력 형식·금지 조건 네 칸으로 정리했습니다. 상품명, 상세 초안, 광고 요약, 리뷰 분류, CS 답변, 재고 판단, 정산 대사, 가격 점검, 문의 분류, 주간 보고 문장과 검수 포인트를 담았습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "articleSection": "AI 자동화/운영",
+      "keywords": [
+        "쿠팡 셀러 프롬프트",
+        "AI 프롬프트 예시",
+        "상품명 프롬프트",
+        "CS 답변 프롬프트",
+        "리뷰 분석 프롬프트",
+        "업무 자동화 문장"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ceo475.github.io/about.html#person",
+        "name": "라니맘1004",
+        "jobTitle": "쿠팡 그로스 셀러 · 피클 AI 자동화 운영자",
+        "url": "https://ceo475.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "피클 AI 자동화 | 쿠팡 셀러 연구소",
+        "url": "https://ceo475.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ceo475.github.io/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ceo475.github.io/blog-ai-prompt-10.html"
+      },
+      "image": [
+        "https://ceo475.github.io/assets/og-image.png"
+      ],
+      "isPartOf": {
+        "@id": "https://ceo475.github.io/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "프롬프트 설계"
+        },
+        {
+          "@type": "Thing",
+          "name": "쿠팡 셀러 업무"
+        },
+        {
+          "@type": "Thing",
+          "name": "출력 형식 지정"
+        },
+        {
+          "@type": "Thing",
+          "name": "검수 포인트"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceo475.github.io/blog-ai-prompt-10.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ceo475.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 블로그",
+          "item": "https://ceo475.github.io/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "프롬프트 10종",
+          "item": "https://ceo475.github.io/blog-ai-prompt-10.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceo475.github.io/blog-ai-prompt-10.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "프롬프트를 몇 개나 만들어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "처음에는 두 개면 충분합니다. 하루에 두 번 이상 반복하는 업무를 골라 네 칸을 채우고, 일주일 쓰면서 출력 형식을 다듬으십시오. 자리 잡은 뒤에 같은 방식으로 나머지를 추가하면 열 개까지 금방 늘어납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 프롬프트인데 결과가 달라집니다.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입력이 달라졌거나 출력 형식이 느슨한 경우가 많습니다. 입력 자료를 같은 형식으로 넣고, 표의 열 이름과 줄 수를 고정하십시오. 금지 조건에 '표에 없는 수치 만들기 금지'를 넣으면 변동이 줄어듭니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "프롬프트에 회사 정보를 넣어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고객 개인정보와 계약 단가처럼 외부에 나가면 안 되는 정보는 넣지 마십시오. 필요한 경우 상품 코드와 익명화한 수치로 바꿔 넣고, 원본은 내 쪽에 두십시오. 어떤 도구에 어떤 정보를 넣는지는 서비스 약관과 보관 정책을 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 업무부터 자동화하면 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "반복 횟수가 많고 틀려도 되돌리기 쉬운 업무부터 시작하십시오. 상품명 초안, 리뷰 분류, 광고 리포트 요약이 대표적입니다. 가격·재고·인증처럼 틀리면 바로 손실이 나는 업무는 사람 검수를 고정한 뒤에 맡기십시오."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 방문자 통계: GoatCounter (쿠키 없음 · 개인식별 정보 미수집) -->
+<script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">피</span>
+      <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">판매 페이지</a>
+      <a href="calc.html">무료 계산기</a>
+      <a href="guides.html">실전 가이드</a>
+      <a href="blog.html" aria-current="page">블로그</a>
+      <a href="index.html#series">3종 시리즈</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">99,000원 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="b94-title">
+    <div class="container">
+      <nav aria-label="현재 위치" style="font-size:.82rem;color:#93a2b5;margin-bottom:14px">
+        <a href="index.html" style="color:#c9d3e0">홈</a> <span aria-hidden="true">›</span>
+        <a href="blog.html" style="color:#c9d3e0">실전 블로그</a> <span aria-hidden="true">›</span> <span>프롬프트 10종</span>
+      </nav>
+      <p class="hero-badge">블로그 94편 · 프롬프트 10종</p>
+      <h1 id="b94-title">프롬프트는 길게 쓰는 것이 아니라<span class="accent">칸을 정해서 쓰는 것입니다</span></h1>
+      <p class="lead">좋은 프롬프트는 멋진 문장이 아니라 빠진 칸이 없는 요청입니다. 네 칸만 채우면 같은 업무를 매번 같은 품질로 맡길 수 있습니다.</p>
+
+      <div class="answer-block">
+        <p><strong>프롬프트는 역할·입력·출력 형식·금지 조건 네 칸으로 나누어서 작성합니다.</strong><br>
+        출력 형식을 미리 정해 두면 매번 결과를 비교하고 검수하는 시간이 줄어듭니다.<br>
+        숫자·인증·효능 표현은 프롬프트와 상관없이 마지막에 사람이 확인해야 합니다.</p>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog94/calc">🧮 내 상품 숫자로 계산하기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog94/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+      </div>
+      <p class="hero-note">2026-12-08 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 1. 네 칸이 비면 결과가 매번 달라집니다 ================= -->
+  <section class="section" id="s1" aria-labelledby="s1-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Four slots</p>
+        <h2 id="s1-title">네 칸이 비면 결과가 매번 달라집니다</h2>
+        <p>같은 업무를 맡겨도 결과가 다르면 프롬프트에 빠진 칸이 있습니다. 네 칸을 채우는 것부터 시작하십시오.</p>
+      </div>
+
+      <div class="aeo">
+        프롬프트를 안정적으로 만들려면 역할, 입력, 출력 형식, 금지 조건 네 칸을 채웁니다. 역할은 AI가 어떤 관점에서 답할지 정하고, 입력은 판단에 필요한 자료를 빠짐없이 넣는 칸입니다. 출력 형식은 표인지 목록인지, 몇 줄인지, 어떤 항목을 반드시 포함할지 정합니다. 금지 조건은 단정 표현, 표에 없는 수치 만들기, 효능·인증 보장처럼 쓰면 안 되는 것을 나열합니다. 이 네 칸 가운데 출력 형식이 빠지면 매번 다른 모양의 답이 나와 비교가 어렵고, 금지 조건이 빠지면 그럴듯한 과장이 섞입니다. 프롬프트를 파일로 저장해 두고 업무별로 조금씩 고쳐 쓰는 방식이 가장 빠릅니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 1. 프롬프트 네 칸</caption>
+          <thead>
+            <tr>
+              <th scope="col">칸</th>
+              <th scope="col">적는 내용</th>
+              <th scope="col">빠지면 생기는 일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">역할</th>
+              <td>관점과 기준(셀러 운영, 검수 담당 등)</td>
+              <td>일반적인 조언이 나옴</td>
+            </tr>
+            <tr>
+              <th scope="row">입력</th>
+              <td>스펙·표·리뷰·리포트 원문</td>
+              <td>추측으로 빈칸을 메움</td>
+            </tr>
+            <tr>
+              <th scope="row">출력 형식</th>
+              <td>표·목록·줄 수·필수 항목</td>
+              <td>비교가 어려움</td>
+            </tr>
+            <tr>
+              <th scope="row">금지 조건</th>
+              <td>단정·효능·수치 창작 금지</td>
+              <td>과장과 오류가 섞임</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">업무에 따라 다섯 번째 칸(검수 기준)을 추가하면 결과가 더 안정됩니다. 예: '표에 없는 값은 확인 필요로 표시'.</p>
+      </div>
+
+      <p>나쁜 예와 좋은 예의 차이는 길이가 아니라 칸입니다. '상품명 만들어 줘'는 역할도 입력도 출력 형식도 없습니다. '쿠팡 상품명 80자 이내로, 브랜드·상품 유형·핵심 속성·수량 순서로, 특수문자 없이 3개 제안하고 각 안의 글자 수를 적어 줘'는 네 칸이 모두 들어 있습니다. 두 번째 요청은 결과를 그대로 비교해 고를 수 있습니다.</p>
+
+      <p>프롬프트를 저장할 때는 파일 이름에 업무와 버전을 붙이십시오. '상품명_v3', '리뷰분류_v2'처럼 관리하면 어느 버전이 결과가 좋았는지 비교할 수 있습니다. 프롬프트도 상품처럼 개선 이력이 남아야 다음 사람이 같은 품질을 낼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 업무별 10종 — 입력과 출력이 다릅니다 ================= -->
+  <section class="section mint" id="s2" aria-labelledby="s2-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Ten prompts</p>
+        <h2 id="s2-title">업무별 10종 — 입력과 출력이 다릅니다</h2>
+        <p>같은 AI라도 업무마다 넣을 자료와 원하는 표가 다릅니다. 10종을 표로 정리했습니다.</p>
+      </div>
+
+      <div class="aeo">
+        쿠팡 셀러 업무에서 프롬프트를 쓰는 자리는 크게 열 곳입니다. 상품명 초안, 상세 문구 초안, 광고 리포트 요약, 리뷰 불만 분류, CS 답변, 재고 발주 판단, 정산 대사, 경쟁 가격 점검, 문의 유형 분류, 주간 보고 문장입니다. 각 업무는 필요한 입력이 다르고, 원하는 출력도 표·목록·한 문단으로 갈립니다. 예를 들어 광고 리포트는 지표 표를 넣고 전일 대비 판단만 받아야 하고, 리뷰 분류는 리뷰 원문을 그대로 넣고 라벨과 근거 문장을 함께 받아야 합니다. 업무별로 입력과 출력을 고정해 두면 매일 같은 형식의 결과가 쌓여 비교가 가능해집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 2. 업무별 프롬프트 10종의 입력과 출력</caption>
+          <thead>
+            <tr>
+              <th scope="col">업무</th>
+              <th scope="col">넣을 입력</th>
+              <th scope="col">받을 출력</th>
+              <th scope="col">사람이 볼 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">상품명</th>
+              <td>스펙·카테고리·금지어</td>
+              <td>3안·글자 수</td>
+              <td>중복 단어·금지어</td>
+            </tr>
+            <tr>
+              <th scope="row">상세 초안</th>
+              <td>스펙 표·사진 설명</td>
+              <td>6블록 구조</td>
+              <td>수치·효능 표현</td>
+            </tr>
+            <tr>
+              <th scope="row">광고 요약</th>
+              <td>지표 표(전일·7일)</td>
+              <td>판단 3줄·조치 1개</td>
+              <td>비용·전환 계산</td>
+            </tr>
+            <tr>
+              <th scope="row">리뷰 분류</th>
+              <td>리뷰 원문</td>
+              <td>라벨·근거 문장·건수</td>
+              <td>원문 대조</td>
+            </tr>
+            <tr>
+              <th scope="row">CS 답변</th>
+              <td>문의 원문·주문 상태</td>
+              <td>확인·조치·기한 3문장</td>
+              <td>사실 관계</td>
+            </tr>
+            <tr>
+              <th scope="row">재고 판단</th>
+              <td>일판매·리드타임·재고</td>
+              <td>발주일·수량</td>
+              <td>판매 추세</td>
+            </tr>
+            <tr>
+              <th scope="row">정산 대사</th>
+              <td>정산서·주문 내역</td>
+              <td>차이 항목·금액</td>
+              <td>누락·중복</td>
+            </tr>
+            <tr>
+              <th scope="row">가격 점검</th>
+              <td>내 가격·경쟁 가격</td>
+              <td>차이·판단</td>
+              <td>배송비 포함 여부</td>
+            </tr>
+            <tr>
+              <th scope="row">문의 분류</th>
+              <td>문의 목록</td>
+              <td>유형·건수·우선순위</td>
+              <td>표본 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">주간 보고</th>
+              <td>지난주 숫자 6개</td>
+              <td>5줄 요약</td>
+              <td>숫자 출처</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">출력 형식과 검수 항목은 업무 환경에 맞게 조정하십시오. 특히 광고·정산은 숫자 원본을 함께 보관해야 합니다.</p>
+      </div>
+
+      <p>10종을 한 번에 만들지 마십시오. 지금 가장 자주 하는 업무 두 개만 골라 프롬프트를 만들고, 일주일 써 보면서 출력 형식을 고칩니다. 두 개가 자리 잡으면 나머지를 같은 방식으로 추가합니다. 열 개를 동시에 만들면 어느 것이 효과가 있었는지 알 수 없습니다.</p>
+
+      <p>각 프롬프트에는 검수 기준을 한 줄 붙이십시오. '표에 없는 수치는 확인 필요로 표시', '원문에 없는 표현은 쓰지 말 것', '금액은 원 단위로 쉼표 포함'처럼 구체적으로 적습니다. 이 한 줄이 결과의 신뢰도를 크게 바꿉니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 같은 요청도 형식을 정하면 쓸 수 있는 답이 됩니다 ================= -->
+  <section class="section" id="s3" aria-labelledby="s3-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Bad vs good</p>
+        <h2 id="s3-title">같은 요청도 형식을 정하면 쓸 수 있는 답이 됩니다</h2>
+        <p>막연한 요청은 막연한 답을 부릅니다. 두 문장을 나란히 놓고 차이를 보십시오.</p>
+      </div>
+
+      <div class="aeo">
+        나쁜 프롬프트의 공통점은 형식이 없다는 것입니다. '리뷰 분석해 줘'라고 하면 감상적인 요약이 나오고, 그 요약으로는 무엇을 고칠지 정할 수 없습니다. 좋은 프롬프트는 리뷰 원문을 그대로 넣고, 불만을 배송·사이즈·품질·포장·가격 다섯 라벨로만 분류하고, 라벨별 건수와 대표 문장 두 개씩을 표로 받습니다. 그러면 300개 리뷰에서 상위 두 라벨이 바로 보이고, 상세 수정 우선순위가 정해집니다. 형식을 정하는 일은 AI를 믿는 일이 아니라 결과를 검수할 수 있게 만드는 일입니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 3. 나쁜 요청과 좋은 요청</caption>
+          <thead>
+            <tr>
+              <th scope="col">업무</th>
+              <th scope="col">나쁜 요청</th>
+              <th scope="col">좋은 요청의 핵심</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">리뷰</th>
+              <td>리뷰 분석해 줘</td>
+              <td>5개 라벨 고정, 라벨별 건수·대표 문장 2개</td>
+            </tr>
+            <tr>
+              <th scope="row">광고</th>
+              <td>광고 어때?</td>
+              <td>지표 6개 표, 전일·7일 평균 대비, 조치 1개</td>
+            </tr>
+            <tr>
+              <th scope="row">CS</th>
+              <td>답변 써 줘</td>
+              <td>확인·조치·기한 3문장, 사실과 다른 추측 금지</td>
+            </tr>
+            <tr>
+              <th scope="row">재고</th>
+              <td>재고 괜찮아?</td>
+              <td>일판매·리드타임으로 발주일 계산, 가정 명시</td>
+            </tr>
+            <tr>
+              <th scope="row">정산</th>
+              <td>정산 맞아?</td>
+              <td>차이 항목·금액 표, 원본 행 번호 표시</td>
+            </tr>
+            <tr>
+              <th scope="row">상품명</th>
+              <td>이름 지어 줘</td>
+              <td>80자·순서·금지어·3안·글자 수</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">같은 업무라도 카테고리에 따라 라벨과 지표가 달라집니다. 표의 항목을 우리 상품 기준으로 바꿔 쓰십시오.</p>
+      </div>
+
+      <p>형식을 정할 때는 결과를 받는 사람을 생각하십시오. 내가 아침에 3분 안에 읽을 요약이라면 5줄을 넘기지 않게 하고, 표는 숫자만 남깁니다. 보고서를 만드는 사람이 따로 있다면 항목 이름을 그 사람이 쓰는 말로 맞춥니다. 형식이 곧 사용법입니다.</p>
+
+      <p>프롬프트를 고칠 때는 한 번에 한 칸만 바꾸십시오. 역할과 출력 형식을 동시에 바꾸면 무엇 때문에 결과가 달라졌는지 알 수 없습니다. 한 칸씩 바꾸고 같은 입력으로 세 번 돌려 비교하면, 우리 업무에 맞는 형태가 빠르게 자리 잡습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 프롬프트가 지켜 주지 않는 세 가지 ================= -->
+  <section class="section mint" id="s4" aria-labelledby="s4-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Guard</p>
+        <h2 id="s4-title">프롬프트가 지켜 주지 않는 세 가지</h2>
+        <p>숫자, 인증, 효능은 프롬프트로 막을 수 없습니다. 사람이 마지막에 봐야 합니다.</p>
+      </div>
+
+      <div class="aeo">
+        프롬프트를 잘 써도 사람이 확인해야 하는 항목이 남습니다. 첫째 숫자입니다. 판매가·배송비·재고·마진은 계산 결과와 대조해야 하고, AI가 계산을 대신하면 중간값이 틀릴 수 있습니다. 둘째 인증과 규제 정보입니다. 인증번호·유형·표시 문구는 원본 서류와 대조해야 합니다. 셋째 효능·안전 표현입니다. 화장품·건강기능식품·어린이제품은 표현 하나로 판매가 멈출 수 있습니다. 이 세 가지는 프롬프트의 금지 조건으로 줄일 수는 있지만 없앨 수는 없습니다. 검수 항목을 정해 두고, 확인한 사람과 날짜를 기록하는 것이 유일한 방법입니다.
+      </div>
+
+      <ul class="checklist">
+        <li><strong>숫자</strong> — 가격·배송비·재고·마진은 계산기나 원본 표와 대조합니다.</li>
+        <li><strong>인증</strong> — 인증번호·유형·모델명을 인증서와 글자 단위로 확인합니다.</li>
+        <li><strong>효능</strong> — 화장품·건강기능식품 표현은 심의·인정 범위와 비교합니다.</li>
+        <li><strong>기록</strong> — 검수자와 날짜를 상품별로 한 줄 남깁니다.</li>
+      </ul>
+
+      <p>이 세 가지를 확인하는 시간은 상품당 5분이면 됩니다. 반대로 확인하지 않아 판매중지가 한 달 이어지면 그 사이 매출과 재고 비용이 함께 사라집니다. 자동화로 아낀 시간의 일부를 검수에 다시 쓰는 것이 오히려 전체 속도를 높입니다. 프롬프트 10종을 쓰면서도 이 원칙을 지키면, 속도와 안전을 함께 가져갈 수 있습니다.</p>
+
+      <p>마지막으로 프롬프트와 결과를 함께 보관하십시오. 같은 입력과 같은 프롬프트로 나온 결과를 비교하면, 업무가 개선됐는지 숫자로 확인할 수 있습니다. 보관 위치는 상품 폴더가 아니라 업무별 폴더로 두고, 파일 이름에 날짜를 붙이십시오.</p>
+    </div>
+  </section>
+
+  <!-- ================= 실행 순서 ================= -->
+  <section class="section mint" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Action</p>
+        <h2 id="steps-title">프롬프트 10종 만드는 5단계</h2>
+        <p>업무를 고르고, 입력을 모으고, 네 칸을 채우고, 검수 기준을 붙이고, 한 칸씩 개선합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>지금 가장 자주 하는 업무 두 개를 고른다</h3>
+          <p>하루에 두 번 이상 반복하는 일부터 시작합니다. 열 개를 동시에 만들지 않습니다.</p>
+          <span class="meta">10분</span>
+        </li>
+        <li>
+          <h3>그 업무의 입력 자료를 모은다</h3>
+          <p>표·리뷰·리포트 원문처럼 판단에 필요한 자료를 한 파일로 정리합니다.</p>
+          <span class="meta">30분</span>
+        </li>
+        <li>
+          <h3>역할·입력·출력 형식·금지 조건을 채운다</h3>
+          <p>출력은 표나 줄 수로 고정하고, 금지 조건에 단정·창작 금지를 적습니다.</p>
+          <span class="meta">20분</span>
+        </li>
+        <li>
+          <h3>검수 기준 한 줄을 붙인다</h3>
+          <p>'표에 없는 값은 확인 필요'처럼 결과를 검수할 수 있는 문장을 넣습니다.</p>
+          <span class="meta">5분</span>
+        </li>
+        <li>
+          <h3>일주일 쓰고 한 칸씩 고친다</h3>
+          <p>같은 입력으로 비교하면서 출력 형식부터 조정합니다.</p>
+          <span class="meta">주 1회</span>
+        </li>
+      </ol>
+
+      <!-- ================= 전환 박스 — 무료 10쪽 PDF + 10초 계산기 ================= -->
+      <aside class="convert-box" aria-labelledby="b94-sample-title">
+        <div>
+          <p class="cb-eyebrow">무료 · 10쪽</p>
+          <h2 id="b94-sample-title">계산에 안 들어간 비용 3곳부터 확인하십시오</h2>
+          <p>이 글의 판정 기준을 10쪽으로 줄였습니다. 계산기가 잡지 못하는 <strong>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원(월 매출 100만 원 초과)</strong>을 어느 순서로 볼지와, 판매수수료·물류비 계산 공식 38개를 함께 적었습니다.</p>
+          <ul>
+            <li>정산서 누수 3곳 자가점검표</li>
+            <li>소싱 5단계 · 상세페이지 7단 · 80cm 방어</li>
+            <li>복붙 프롬프트 3종</li>
+          </ul>
+          <p class="cb-note">결제·회원가입 없이 PDF로 바로 받습니다.</p>
+        </div>
+        <div class="cb-actions">
+          <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog94/free-sample-10p">🎁 무료 10쪽 맛보기 받기</a>
+          <a class="btn btn-outline btn-lg" href="calc.html" data-goatcounter-click="blog94/calc">🧮 10초 마진 계산기</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog94/hqby" rel="noopener">전자책 39,000원 (117쪽+증보판 168쪽)</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 자주 틀리는 것 ================= -->
+  <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common mistakes</p>
+        <h2 id="mistakes-title">프롬프트에서 자주 틀리는 4가지</h2>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>길게 쓰면 좋아진다고 믿습니다.</strong> 길이보다 칸입니다. 역할·입력·출력 형식·금지 조건이 비면 결과가 흔들립니다.</li>
+        <li><strong>출력 형식을 정하지 않습니다.</strong> 매번 다른 모양의 답이 나와 비교와 검수가 어려워집니다. 표와 줄 수를 고정하십시오.</li>
+        <li><strong>자료 없이 요청합니다.</strong> AI가 빈칸을 추측합니다. 스펙 표와 원문을 넣고, 없는 값은 확인 필요로 표시하게 하십시오.</li>
+        <li><strong>숫자와 효능까지 맡깁니다.</strong> 프롬프트로 막을 수 없는 영역입니다. 계산기와 인증서, 심의 자료로 사람이 확인하십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section mint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">쿠팡 셀러 프롬프트, 자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 프롬프트를 몇 개나 만들어야 하나요?</h3>
+          <p>처음에는 두 개면 충분합니다. 하루에 두 번 이상 반복하는 업무를 골라 네 칸을 채우고, 일주일 쓰면서 출력 형식을 다듬으십시오. 자리 잡은 뒤에 같은 방식으로 나머지를 추가하면 열 개까지 금방 늘어납니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 같은 프롬프트인데 결과가 달라집니다.</h3>
+          <p>입력이 달라졌거나 출력 형식이 느슨한 경우가 많습니다. 입력 자료를 같은 형식으로 넣고, 표의 열 이름과 줄 수를 고정하십시오. 금지 조건에 '표에 없는 수치 만들기 금지'를 넣으면 변동이 줄어듭니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 프롬프트에 회사 정보를 넣어도 되나요?</h3>
+          <p>고객 개인정보와 계약 단가처럼 외부에 나가면 안 되는 정보는 넣지 마십시오. 필요한 경우 상품 코드와 익명화한 수치로 바꿔 넣고, 원본은 내 쪽에 두십시오. 어떤 도구에 어떤 정보를 넣는지는 서비스 약관과 보관 정책을 확인해야 합니다.</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q" aria-hidden="true">Q.</span> 어떤 업무부터 자동화하면 좋나요?</h3>
+          <p>반복 횟수가 많고 틀려도 되돌리기 쉬운 업무부터 시작하십시오. 상품명 초안, 리뷰 분류, 광고 리포트 요약이 대표적입니다. 가격·재고·인증처럼 틀리면 바로 손실이 나는 업무는 사람 검수를 고정한 뒤에 맡기십시오.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 CTA ================= -->
+  <section class="section mint" id="ebook" aria-labelledby="ebook-title">
+    <div class="container">
+      <div class="story">
+        <div class="story-quote">
+          <p>프롬프트는 재주가 아니라 양식입니다. 양식이 있으면 누구나 같은 결과를 냅니다.</p>
+          <p class="big">본편 117쪽 +<br>증보판 168쪽 + 계산기 6시트</p>
+          <p>『쿠팡 로켓그로스 × 피클 AI 실전 바이블』 39,000원. 판매수수료·물류·보관·반품·광고·세금을 같은 계산식으로 묶었고, 7대 마진 계산기 엑셀 6시트가 함께 들어 있습니다.</p>
+        </div>
+        <div>
+          <picture>
+            <source type="image/webp" srcset="assets/cover_hqby_v2.webp">
+            <img src="assets/cover_hqby_v2.png" width="1200" height="1200" alt="쿠팡 로켓그로스 피클 AI 실전 바이블 표지 — 본편 117쪽, 증보판 168쪽, 7대 마진 계산기 포함" loading="lazy" style="border-radius:12px;max-width:280px;margin-bottom:16px">
+          </picture>
+          <h2 id="ebook-title">실전 바이블 (39,000원)</h2>
+          <p>이 글의 판단 기준을 매달 반복하는 절차로 만들고 싶다면, 같은 계산식으로 정리한 바이블과 계산기 6시트를 쓰십시오.</p>
+          <ul>
+            <li>본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터)</li>
+            <li>7대 마진 계산기 엑셀 6시트(수식 포함)</li>
+            <li>복붙 프롬프트 38종 + 자가진단 20문항</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog94/hqby" rel="noopener">바이블 39,000원 받기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog94/r4kou" rel="noopener">3종 번들 69,000원</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다음 글 ================= -->
+  <section class="section mint tight" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2 id="next-title">AI 자동화와 함께 볼 세 글</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">93</span>
+          <h3><a href="blog-ai-product-listing.html">피클 AI로 쿠팡 상품 등록 자동화 — 입력부터 검수까지</a></h3>
+          <p class="small">등록 41개 항목 분담표, 자료 5종 정리, 구조 지정 프롬프트, 검수 5칸과 시간 계산.</p>
+        </article>
+        <article class="card">
+          <span class="num">95</span>
+          <h3><a href="blog-ai-ad-report.html">쿠팡 광고 리포트 AI 요약 — 매일 아침 1장</a></h3>
+          <p class="small">지표 6개 고정, 전일·7일 평균 판정표, 세 줄 요약 프롬프트, 20분을 3분으로 줄이는 루틴.</p>
+        </article>
+        <article class="card">
+          <span class="num">84</span>
+          <h3><a href="blog-seller-score.html">쿠팡 판매자 점수 — 떨어지는 이유와 회복</a></h3>
+          <p class="small">네 항목·기간·등급 기준표, 하락 원인 6가지, 취소 건수별 회복 계산, 주간 루틴.</p>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-outline" href="blog.html">블로그 허브로 돌아가기</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 최종 CTA ================= -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title">오늘 반복한 업무 하나를 프롬프트로 만들어 보십시오</h2>
+      <p>네 칸을 채운 요청 하나가 하루 20분을 남깁니다. 남은 시간에 마진과 광고를 점검해 보십시오.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog94/calc">🧮 무료 마진 계산기</a>
+        <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog94/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
+        <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="blog94/kmong" rel="noopener">1:1 세팅 99,000원</a>
+      </div>
+      <p class="hero-note">수익을 보장하지 않습니다. 계산·구조·문장·세팅을 제공합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 면책 ================= -->
+  <section class="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <h2 id="disclaimer-title">꼭 확인해 주세요</h2>
+      <ul>
+        <li>이 페이지의 요율·단가·비용은 2026년 11월 기준 공개 요율과 계산 기준값을 정리한 것이며, 쿠팡 정책에 따라 변경될 수 있습니다. 실행 전 Wing 최신 안내와 대조하십시오.</li>
+        <li>계산 예시는 이해를 돕기 위한 가정이며, 실제 정산액은 카테고리·상품 크기·프로모션·실측 치수에 따라 달라집니다.</li>
+        <li>노출·순위·심사 결과는 쿠팡이 공개한 기준을 정리한 것이며, 특정 결과를 보장하지 않습니다.</li>
+        <li>세무·법률 관련 최종 판단은 전문가(세무사·관세사·변리사)의 확인을 받으십시오. 이 페이지는 정보 제공 목적이며 특정 수익을 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">피</span>
+          <span>피클 AI 자동화<small>쿠팡 셀러 연구소</small></span>
+        </a>
+        <p style="margin:0">10년 차 쿠팡 그로스 셀러가 로켓그로스 마진 계산과 피클 AI 자동화 운영법을 정리합니다.</p>
+      </div>
+      <div>
+        <h2>실전 가이드</h2>
+        <ul>
+          <li><a href="guides.html" data-goatcounter-click="nav/guides">📈 가이드 허브 (4편)</a></li>
+          <li><a href="guide-rocketgrowth-fees.html">수수료·입출고비·배송비</a></li>
+          <li><a href="guide-sourcing-checklist.html">소싱 5단계 체크리스트</a></li>
+          <li><a href="guide-detail-page-ctr.html">상세페이지 첫 화면·7단</a></li>
+          <li><a href="guide-settlement-roas.html">정산서·손익분기 ROAS</a></li>
+        </ul>
+        <h2 style="margin-top:1.3em">실전 블로그</h2>
+        <ul>
+          <li><a href="blog.html" data-goatcounter-click="nav/blog">📝 블로그 허브 (98편)</a></li>
+          <li><a href="blog-rocketgrowth-vs-wing.html">로켓그로스 vs 윙 수수료·정산</a></li>
+          <li><a href="blog-storage-fee-30days.html">30일 보관료·발주 공식</a></li>
+          <li><a href="blog-sourcing-channels.html">사입처 3갈래 비교</a></li>
+          <li><a href="blog-inbound-rejection.html">입고 검수 반려 10가지</a></li>
+          <li><a href="blog-ads-auto-vs-manual.html">광고 자동·수동입찰</a></li>
+          <li><a href="blog-ai-automation-5.html">AI 자동화 5가지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>상품·문의</h2>
+        <ul>
+          <li><a href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a></li>
+          <li><a href="calc.html" data-goatcounter-click="blog/calc">🧮 무료 마진·ROAS 계산기</a></li>
+          <li><a href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">1:1 세팅 대행 99,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/hQ-by" data-goatcounter-click="blog/hqby" rel="noopener">전자책 39,000원</a></li>
+          <li><a href="https://www.latpeed.com/products/R4KOu" data-goatcounter-click="blog/r4kou" rel="noopener">3종 번들 69,000원</a></li>
+          <li>네이버 카페 — <a href="https://cafe.naver.com/coupangaiseller" data-goatcounter-click="cafe/coupangaiseller" rel="noopener">피클 AI 자동화 | 쿠팡 셀러 연구소</a></li>
+          <li>이메일 — <a href="mailto:linden1004@naver.com" data-goatcounter-click="mail/contact">linden1004@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>운영 라니맘1004 · 이메일 linden1004@naver.com</p>
+      <p>본 페이지는 정보 제공 및 상품 소개 목적으로 작성되었습니다. 수익을 보장하지 않습니다. 최종 업데이트 2026-12-08. © 2026 피클 AI 자동화 | 쿠팡 셀러 연구소.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="complementary" aria-label="모바일 신청 바">
+  <div class="mb-price">1:1 세팅 대행<b>99,000원</b></div>
+  <a class="btn btn-primary btn-sm" href="https://kmong.com/gig/886087" data-goatcounter-click="blog/kmong" rel="noopener">신청하기</a>
+</div>
+
+</body>
+</html>
