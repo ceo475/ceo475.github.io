@@ -40,7 +40,7 @@
       "description": "상품 바코드와 박스 라벨은 역할이 다릅니다. 스캔이 되는 최소 조건(여백·인쇄 품질·부착 위치)과 반려로 이어지는 부착 불량 5유형, 100개 기준 라벨 출력·검수 루틴을 정리했습니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-06",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-11",
       "articleSection": "물류·입고·보관",
       "keywords": [
         "로켓그로스 바코드",
@@ -211,7 +211,7 @@
         <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog42/calc">🧮 내 상품 숫자로 계산하기</a>
         <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog42/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
       </div>
-      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+      <p class="hero-note">2026-12-11 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
     </div>
   </section>
 
@@ -411,6 +411,75 @@
       </div>
 
       <p>라벨 출력은 가능하면 한 종류의 프린터로 통일하십시오. 사무실 프린터와 감열 프린터를 섞어 쓰면 인쇄 농도가 달라 스캔 실패가 생깁니다. 프린터를 바꿨다면 첫 10장을 반드시 테스트하십시오. 라벨 규격과 예약 절차는 <a href="blog-inbound-booking.html">41편 입고 예약</a>, 포장과 박스 구성은 <a href="blog-inbound-packaging.html">43편 입고 포장</a>에서 이어집니다.</p>
+    </div>
+  </section>
+
+
+  <!-- ================= 5. 라벨은 세 종류 — 헷갈리면 세 번 반려됩니다 ================= -->
+  <section class="section" id="s5" aria-labelledby="s5-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Three labels</p>
+        <h2 id="s5-title">라벨은 세 종류입니다 — 헷갈리면 세 번 반려됩니다</h2>
+        <p>상품에 붙는 바코드, 박스에 붙는 라벨, 택배에 붙는 운송장은 만드는 곳도 붙이는 곳도 다릅니다. 이걸 하나로 보면 반려가 반복됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        상품 바코드는 판매 단위를 식별하고, 박스 라벨은 입고 단위(SKU·수량)를 식별하며, 운송장은 배송을 식별합니다. 세 라벨은 크기·필수 정보·부착 위치가 각각 다르고, 교체 시점도 다릅니다. 상품 바코드는 상품이 바뀔 때, 박스 라벨은 발주 회차마다, 운송장은 매 출고마다 새로 만듭니다. 이 구분을 인쇄 파일 이름에 반영해 두면(예: 상품_SKU, 박스_회차, 운송_날짜) 현장에서 잘못 붙이는 일이 크게 줄어듭니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. 라벨 3종 대조표</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">상품 바코드</th>
+              <th scope="col">박스 라벨</th>
+              <th scope="col">운송장</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">식별 대상</th>
+              <td>판매 단위(1개)</td>
+              <td>입고 단위(SKU·수량)</td>
+              <td>배송 건</td>
+            </tr>
+            <tr>
+              <th scope="row">크기</th>
+              <td>상품 면적에 맞게 축소 가능</td>
+              <td>손바닥 크기 이상, 평평한 면</td>
+              <td>규격 용지</td>
+            </tr>
+            <tr>
+              <th scope="row">필수 정보</th>
+              <td>바코드·상품명·옵션</td>
+              <td>SKU·수량·입고 예정일</td>
+              <td>수취인·연락처·주소</td>
+            </tr>
+            <tr>
+              <th scope="row">부착 위치</th>
+              <td>포장 정면, 곡면 피하기</td>
+              <td>박스 측면 1면, 모서리에서 2cm 이상</td>
+              <td>가장 큰 면 중앙</td>
+            </tr>
+            <tr>
+              <th scope="row">교체 시점</th>
+              <td>상품·옵션 변경 시</td>
+              <td>발주 회차마다</td>
+              <td>출고마다</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">규격·표기 요건은 센터 안내와 상품 유형에 따라 달라집니다. 표는 세 라벨을 구분해 관리하기 위한 기준이며, 실제 인쇄 전에는 해당 안내를 확인합니다.</p>
+      </div>
+
+      <p>현장에서 가장 많이 나오는 사고는 “상품 바코드를 박스에 붙이는 것”입니다. 박스에 상품 바코드가 붙으면 입고 시스템이 1개로 읽고, 나머지 수량은 미입고로 남습니다. 반대로 상품에 박스 라벨을 붙이면 판매 단위 식별이 안 되어 출고에서 막힙니다. 두 라벨의 색을 다르게 인쇄하는 것만으로 이 오류는 거의 사라집니다.</p>
+
+      <p>라벨을 새로 만들 때는 인쇄 후 3개를 뽑아 스캐너로 읽어 보십시오. 화면에서 선명해도 열전사 프린터의 농도가 낮으면 판독률이 떨어집니다. 부착 위치와 여백 기준은 <a href="blog-inbound-packaging.html">입고 박스 포장 기준</a>에, 반려 유형은 <a href="blog-inbound-rejection.html">입고 반려 대응</a>에 정리했습니다.</p>
+
+      <p>라벨 비용은 개당 수십 원이지만 반려 1건은 왕복 물류비와 일정 지연을 만듭니다. 개당 비용이 마진에서 차지하는 비중은 <a href="calc.html">마진 계산기</a>로 확인하십시오.</p>
     </div>
   </section>
 

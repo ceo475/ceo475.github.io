@@ -40,7 +40,7 @@
       "description": "월 90만 원 광고 예산을 효자 상품 60%·신상품 30%·테스트 10%로 나눈 예시와, 상품군별 목표 ROAS·증액·감액 규칙을 정리했습니다. 블렌디드 ROAS 235% 계산과 월말 재배분 절차까지 다룹니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-11",
       "articleSection": "광고/ROAS/매출",
       "keywords": [
         "쿠팡 광고 예산",
@@ -211,7 +211,7 @@
         <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog56/calc">🧮 내 상품 숫자로 계산하기</a>
         <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog56/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
       </div>
-      <p class="hero-note">2026-12-07 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+      <p class="hero-note">2026-12-11 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
     </div>
   </section>
 
@@ -436,6 +436,67 @@
       <p>재배분 결과는 표 한 장으로 남깁니다. 지난달 예산, 이번 달 예산, 바꾼 이유를 세 줄로 적으면 다음 달에 같은 판단을 반복하지 않습니다. 이 기록이 3개월 쌓이면 시즌별 예산 계수가 생깁니다.</p>
 
       <p>광고비가 늘어난 달은 <a href="blog-ad-cost-tax.html">33편 광고비 세무</a>의 증빙과 부가세 공제도 함께 확인하십시오. 세금계산서를 못 받은 광고비는 비용 인정이 어려울 수 있습니다.</p>
+    </div>
+  </section>
+
+
+  <!-- ================= 5. 월 중 재배분 — 주차별로 옮기는 규칙 ================= -->
+  <section class="section" id="s5" aria-labelledby="s5-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Weekly reallocation</p>
+        <h2 id="s5-title">월 중에 예산을 옮기는 건 주 1회, 10%까지만</h2>
+        <p>예산 배분은 월초에 한 번 정하고 끝나는 일이 아닙니다. 다만 아무 때나 옮기면 각 상품이 학습 구간을 계속 다시 시작합니다.</p>
+      </div>
+
+      <div class="aeo">
+        재배분은 주 1회, 같은 요일에, 상품 묶음 총액의 10% 안에서 합니다. 10%로 제한하는 이유는 광고가 학습한 데이터가 예산 급변에 흔들리기 때문입니다. 1주차에는 집행률만 보고, 2주차부터 손익분기 ROAS와 비교해 옮기며, 4주차에는 다음 달 기본값을 다시 정합니다. 옮긴 이유와 결과를 한 줄씩 적어 두면 다음 달에 같은 판단을 반복하지 않습니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. 주차별 재배분 규칙 (월 예산 90만 원 기준)</caption>
+          <thead>
+            <tr>
+              <th scope="col">주차</th>
+              <th scope="col">보는 지표</th>
+              <th scope="col">옮기는 조건</th>
+              <th scope="col">이동 상한</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1주</th>
+              <td>집행률(예산 소진 비율)</td>
+              <td>80% 미만이면 배분이 아니라 소진 문제</td>
+              <td>옮기지 않음</td>
+            </tr>
+            <tr>
+              <th scope="row">2주</th>
+              <td>손익분기 ROAS 대비</td>
+              <td>7일 ROAS가 기준의 120% 초과</td>
+              <td>9만 원 중 9,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">3주</th>
+              <td>신규 고객 비중</td>
+              <td>신규 60% 초과 묶음에 +10%</td>
+              <td>총액의 10%</td>
+            </tr>
+            <tr>
+              <th scope="row">4주</th>
+              <td>월 누적 손익</td>
+              <td>적자 묶음은 다음 달 예산 20% 삭감</td>
+              <td>다음 달 기본값</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">이동은 반드시 한 방향으로만 합니다. A에서 B로 옮긴 주에 다시 B에서 A로 되돌리면 두 묶음 모두 학습이 끊깁니다.</p>
+      </div>
+
+      <p>1주차에 예산을 옮기지 않는 이유는 단순합니다. 집행률이 낮은 것은 배분 문제가 아니라 노출·입찰 문제이고, 그 상태에서 예산을 옮기면 문제가 있는 상품에서 문제없는 상품으로 돈만 옮겨갈 뿐 전체 매출은 늘지 않습니다. 소진부터 해결하고 나서 배분을 봅니다.</p>
+
+      <p>월말에는 “옮긴 횟수”보다 “옮긴 결과”를 봅니다. 3주에 옮긴 9,000원이 4주에 매출 2만 원을 더 만들었으면 그 규칙은 남기고, 아니면 다음 달에 쓰지 않습니다. 배분의 기본값은 <a href="blog-ads-bid-price.html">키워드별 손익분기</a>에서 나온 숫자로 정하고, 실제 마진은 <a href="calc.html">마진 계산기</a>로 확인하십시오.</p>
     </div>
   </section>
 

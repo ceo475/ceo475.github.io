@@ -40,7 +40,7 @@
       "description": "입고 리드타임은 배송일이 아니라 다섯 구간의 합입니다. 도매 발주부터 재고 반영까지 최소 9일·계획 18일로 잡고, 일 판매 10개 기준 재주문점 250개와 발주량 300개를 계산하는 방법을 정리했습니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-06",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-11",
       "articleSection": "물류·입고·보관",
       "keywords": [
         "입고 리드타임",
@@ -211,7 +211,7 @@
         <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog44/calc">🧮 내 상품 숫자로 계산하기</a>
         <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog44/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
       </div>
-      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+      <p class="hero-note">2026-12-11 업데이트 · 읽는 시간 약 13분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
     </div>
   </section>
 
@@ -427,6 +427,81 @@
       </ul>
 
       <p>이 기록은 품절 대응에도 그대로 쓰입니다. 재고가 줄어드는 속도와 입고까지 남은 날을 비교하면, 지금 발주해서 제때 도착하는지 아니면 급행 운송이나 윙 판매로 버틸지 판단할 수 있습니다. <a href="blog-own-warehouse-parallel.html">46편 자체 창고 병행</a>에서는 이 판단을 재고 배분 규칙으로 확장합니다.</p>
+    </div>
+  </section>
+
+
+  <!-- ================= 5. 세 번 발주하면 구간별 평균이 나옵니다 ================= -->
+  <section class="section" id="s5" aria-labelledby="s5-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Measured</p>
+        <h2 id="s5-title">세 번 발주하면 구간별 평균이 나옵니다</h2>
+        <p>리드타임은 감으로 잡으면 항상 짧게 잡힙니다. 세 번만 기록하면 어느 구간이 늘어나는지 보이고, 그 구간만 손보면 됩니다.</p>
+      </div>
+
+      <div class="aeo">
+        리드타임 기록은 발주일·입고 완료일만 남기면 부족합니다. 다섯 구간(발주~출고, 출고~도착, 도착~검수, 검수~재고 반영)을 나눠 각 구간의 날짜를 적어야 어디서 늘어났는지 보입니다. 3회 기록이면 구간별 평균과 최대값이 나오고, 계획값은 평균이 아니라 최대값에 가깝게 잡아야 품절을 피할 수 있습니다. 기록은 상품군별로 나눠야 하며, 같은 거래처라도 상품에 따라 통관·검수 구간이 달라집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. 구간별 실측 기록 예시 (같은 상품 3회 발주)</caption>
+          <thead>
+            <tr>
+              <th scope="col">구간</th>
+              <th scope="col">1차</th>
+              <th scope="col">2차</th>
+              <th scope="col">3차</th>
+              <th scope="col">계획값</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">발주~출고</th>
+              <td>3일</td>
+              <td>2일</td>
+              <td>4일</td>
+              <td>4일</td>
+            </tr>
+            <tr>
+              <th scope="row">출고~도착</th>
+              <td>2일</td>
+              <td>2일</td>
+              <td>3일</td>
+              <td>3일</td>
+            </tr>
+            <tr>
+              <th scope="row">도착~검수</th>
+              <td>2일</td>
+              <td>3일</td>
+              <td>2일</td>
+              <td>3일</td>
+            </tr>
+            <tr>
+              <th scope="row">검수~재고 반영</th>
+              <td>1일</td>
+              <td>1일</td>
+              <td>2일</td>
+              <td>2일</td>
+            </tr>
+            <tr>
+              <th scope="row">합계</th>
+              <td>8일</td>
+              <td>8일</td>
+              <td>11일</td>
+              <td>12일</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">계획값은 3회 최대값에 여유 1일을 더한 값입니다. 평균(9일)로 잡으면 세 번에 한 번은 품절이 생깁니다.</p>
+      </div>
+
+      <p>이 표에서 손볼 곳은 3차의 발주~출고(4일)와 검수~재고 반영(2일)입니다. 발주~출고가 늘어난 것은 거래처 재고 부족이었고, 검수~재고 반영이 늘어난 것은 서류 확인이 걸린 탓이었습니다. 원인을 이렇게 나눠 두면 다음 발주에서 거래처에 물어볼 것과 서류를 미리 준비할 것이 정해집니다.</p>
+
+      <p>기록이 쌓이면 발주일을 역산할 수 있습니다. 판매 시작일에서 계획값 12일을 빼고, 다시 발주 준비일(견적·결제) 2일을 빼면 발주 마감일이 나옵니다. 이 날짜를 놓치면 리드타임을 줄여도 소용이 없습니다. 발주량 계산은 이 글의 앞 절에, 서류 준비는 <a href="blog-inbound-allowed-items.html">입고 가능·불가 품목</a>에 정리했습니다.</p>
+
+      <p>리드타임이 길어질수록 재고를 더 들고 있어야 하고, 그만큼 현금이 묶입니다. 하루치 재고가 얼마인지는 <a href="calc.html">마진 계산기</a>와 <a href="guide-settlement-roas.html">정산·ROAS 가이드</a>로 함께 볼 수 있습니다.</p>
     </div>
   </section>
 

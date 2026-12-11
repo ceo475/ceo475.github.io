@@ -40,7 +40,7 @@
       "description": "ROAS는 전환율 × 객단가 ÷ CPC로 분해됩니다. 기준 ROAS 180%가 CPC 상승으로 150%, 전환율 하락으로 120%가 되는 계산과, 가격·재고·리뷰·경쟁별 처방, 3일·7일·14일 판단 창을 정리했습니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-11",
       "articleSection": "광고/ROAS/매출",
       "keywords": [
         "쿠팡 광고 ROAS",
@@ -211,7 +211,7 @@
         <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog58/calc">🧮 내 상품 숫자로 계산하기</a>
         <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog58/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
       </div>
-      <p class="hero-note">2026-12-07 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+      <p class="hero-note">2026-12-11 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
     </div>
   </section>
 
@@ -430,6 +430,74 @@
       <p>처방은 한 번에 하나씩 합니다. 페이지와 입찰가를 동시에 바꾸면 무엇이 효과였는지 알 수 없습니다. 7일 뒤에도 그대로면 다음 처방으로 넘어가십시오.</p>
 
       <p>광고비와 매출의 차이는 <a href="blog-settlement-reconciliation.html">40편 정산서 대사</a>로 한 달에 한 번 맞춰 보십시오. 리포트의 매출과 정산 매출이 다르면 ROAS 계산 자체가 어긋납니다.</p>
+    </div>
+  </section>
+
+
+  <!-- ================= 5. CPC가 오를 때 버티는 전환율 ================= -->
+  <section class="section" id="s5" aria-labelledby="s5-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Buffer</p>
+        <h2 id="s5-title">CPC가 오르면 전환율은 얼마까지 버텨야 하나</h2>
+        <p>경쟁이 붙는 시기에는 CPC가 먼저 오릅니다. 그때 같은 ROAS를 지키려면 전환율이 얼마여야 하는지 미리 계산해 두면, 손댈지 말지가 빨리 정해집니다.</p>
+      </div>
+
+      <div class="aeo">
+        ROAS가 같으려면 전환율과 CPC가 같은 비율로 움직여야 합니다. CPC가 20% 오르면 전환율도 20% 올라야 하고, 50% 오르면 전환율도 50% 올라야 합니다. 전환율을 끌어올리는 일은 한두 주에 되지 않으므로, CPC 상승 폭이 전환율 개선 여력보다 크면 그 상품은 그 자리에서 손익분기를 넘지 못합니다. 그래서 CPC 상승률과 필요 전환율을 표로 미리 만들어 두고, 넘었을 때는 입찰가를 낮추거나 다른 키워드로 옮깁니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. CPC 상승률별 필요 전환율 (현재 CPC 200원·전환율 2.4%·손익분기 ROAS 180% 기준)</caption>
+          <thead>
+            <tr>
+              <th scope="col">CPC</th>
+              <th scope="col">상승률</th>
+              <th scope="col">같은 ROAS에 필요한 전환율</th>
+              <th scope="col">현실성</th>
+              <th scope="col">조치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">220원</th>
+              <td>+10%</td>
+              <td>2.64%</td>
+              <td>소재 교체로 가능</td>
+              <td>대표 이미지·상품명 시험</td>
+            </tr>
+            <tr>
+              <th scope="row">240원</th>
+              <td>+20%</td>
+              <td>2.88%</td>
+              <td>리뷰 보강으로 가능</td>
+              <td>리뷰 요청·Q&amp;A 정리</td>
+            </tr>
+            <tr>
+              <th scope="row">280원</th>
+              <td>+40%</td>
+              <td>3.36%</td>
+              <td>가격·구성 변경 필요</td>
+              <td>묶음·증량으로 객단가 올리기</td>
+            </tr>
+            <tr>
+              <th scope="row">320원</th>
+              <td>+60%</td>
+              <td>3.84%</td>
+              <td>거의 불가능</td>
+              <td>입찰가 인하 또는 키워드 이탈</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">필요 전환율 = 현재 전환율 × (신규 CPC ÷ 현재 CPC). 손익분기 ROAS가 180%가 아니면 이 표의 절대값이 달라지지만, 상승률에 비례한다는 관계는 그대로입니다.</p>
+      </div>
+
+      <p>표에서 읽을 것은 “어디까지가 노력으로 메울 수 있는 구간인가”입니다. 10~20% 상승은 소재와 리뷰로 메울 수 있지만, 40%를 넘으면 상품 구성이나 가격을 바꾸지 않고는 따라가지 못합니다. 이때 무리해서 입찰가를 유지하면 매출은 늘고 통장은 줄어듭니다. 이익이 나는 범위에서 노출을 포기하는 편이 낫습니다.</p>
+
+      <p>객단가를 올리는 쪽이 전환율을 올리는 것보다 빠를 때가 많습니다. 같은 클릭에서 2개를 사게 만들면 전환율을 그대로 두고도 ROAS가 두 배가 됩니다. 묶음 구성의 판단은 <a href="blog-lowest-price-trap.html">최저가 경쟁의 함정</a>에, 예산 재배분은 <a href="blog-ads-budget-allocation.html">광고 예산 배분</a>에 이어서 정리했습니다.</p>
+
+      <p>내 상품의 현재 손익분기 ROAS가 궁금하면 <a href="calc.html">마진 계산기</a>에 원가·판매가·광고비를 넣어 보십시오. 표를 만드는 데 3분이면 충분합니다.</p>
     </div>
   </section>
 

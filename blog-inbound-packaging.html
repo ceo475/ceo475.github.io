@@ -40,7 +40,7 @@
       "description": "입고 검수에서 포장 때문에 걸리는 지점은 정해져 있습니다. 박스 1개 1SKU 원칙, 박스당 수량·무게 상한, 완충과 테이프 기준, 라벨 2면 부착을 6개 항목으로 정리하고 혼입과 단일 SKU의 검수 시간 차이를 계산했습니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-06",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-11",
       "articleSection": "물류·입고·보관",
       "keywords": [
         "로켓그로스 포장",
@@ -211,7 +211,7 @@
         <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog43/calc">🧮 내 상품 숫자로 계산하기</a>
         <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog43/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
       </div>
-      <p class="hero-note">2026-12-06 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+      <p class="hero-note">2026-12-11 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
     </div>
   </section>
 
@@ -406,6 +406,67 @@
       </div>
 
       <p>포장 기준을 문서로 만들어 두면 담당자가 바뀌어도 같은 결과가 나옵니다. 사진 3장(라벨 두 면, 완충 상태, 테이프 마감)과 수량 기준 한 줄이면 충분합니다. 이 문서는 <a href="blog-inbound-booking.html">41편 입고 예약</a>의 준비물 목록에 넣어 두고, 새 사람이 들어올 때마다 그대로 쓰십시오.</p>
+    </div>
+  </section>
+
+
+  <!-- ================= 5. 박스 규격별 완충과 적재 ================= -->
+  <section class="section" id="s5" aria-labelledby="s5-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Box spec</p>
+        <h2 id="s5-title">박스 규격별로 완충재와 적재 수량이 정해집니다</h2>
+        <p>포장 기준을 “적당히”로 두면 사람마다 다르게 싸고, 검수에서 걸리는 지점도 매번 달라집니다. 규격별로 숫자를 정해 두면 3분 점검이 가능해집니다.</p>
+      </div>
+
+      <div class="aeo">
+        박스 규격을 정하면 완충재 종류와 적재 수량이 따라옵니다. 작은 박스는 공기 완충재 2겹, 중간 박스는 종이 완충재 1겹, 큰 박스는 칸막이와 바닥 완충을 함께 씁니다. 적재 수량은 박스 내부 치수에서 완충 두께를 뺀 부피로 계산하고, 무게 상한과 함께 봅니다. 이 기준을 박스 규격표 한 장으로 만들어 포장대에 붙여 두면, 신규 인력이 와도 같은 방식으로 싸집니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. 박스 규격별 완충·적재 기준 (예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">박스</th>
+              <th scope="col">내부 치수</th>
+              <th scope="col">완충재</th>
+              <th scope="col">적재 수량</th>
+              <th scope="col">예상 파손률</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">3호</th>
+              <td>34×25×20cm</td>
+              <td>공기 완충 2겹</td>
+              <td>12~16개</td>
+              <td>0.3%</td>
+            </tr>
+            <tr>
+              <th scope="row">5호</th>
+              <td>41×31×24cm</td>
+              <td>종이 완충 1겹 + 상단 1장</td>
+              <td>20~24개</td>
+              <td>0.5%</td>
+            </tr>
+            <tr>
+              <th scope="row">7호</th>
+              <td>48×36×30cm</td>
+              <td>칸막이 + 바닥 완충</td>
+              <td>30~36개</td>
+              <td>0.8%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">적재 수량은 상품 1개 부피와 무게 상한으로 다시 계산합니다. 박스당 무게가 기준을 넘으면 수량을 줄이고 박스를 나누는 편이, 검수에서 되돌아오는 것보다 쌉니다.</p>
+      </div>
+
+      <p>파손률은 완충보다 “빈 공간”에서 결정됩니다. 완충재를 넣었는데도 흔들리면 파손은 그대로 생깁니다. 포장한 박스를 20cm 들어 흔들어 소리가 나면 빈 공간이 있다는 뜻이고, 그 상태로 보내면 모서리 파손이 1%를 넘습니다. 종이 완충을 한 장 더 넣는 비용은 40원 안팎이므로, 파손 1건(반품 물류비＋재고 손실)과 비교하면 거의 항상 이득입니다.</p>
+
+      <p>검수에서 걸리는 포장 문제는 대개 세 가지입니다. 박스에 SKU가 섞인 경우, 수량 표기가 실제와 다른 경우, 라벨이 모서리에 걸쳐 훼손된 경우입니다. 이 셋은 포장대에서 30초면 확인됩니다. 확인 항목과 반려 대응은 <a href="blog-inbound-rejection.html">입고 반려</a>에, 라벨 규격은 <a href="blog-barcode-label.html">바코드·라벨 규격</a>에 정리했습니다.</p>
+
+      <p>완충재와 박스 비용은 건당 마진에 바로 반영됩니다. 3호 박스 기준 포장비가 320원이면, 20,000원 상품의 마진율은 1.6%p 줄어듭니다. <a href="calc.html">마진 계산기</a>에 포장비를 넣어 확인하십시오.</p>
     </div>
   </section>
 

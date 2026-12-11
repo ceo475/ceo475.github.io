@@ -40,7 +40,7 @@
       "description": "노출수·클릭수·클릭률·CPC·전환율·ROAS 여섯 지표의 정의와 계산식, 예시 리포트 세 상품(A·B·C)을 읽어 어느 상품을 늘리고 줄일지 판정하는 법, 지표 사이의 관계와 주간 10분 점검 루틴을 정리했습니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-11",
       "articleSection": "광고/ROAS/매출",
       "keywords": [
         "쿠팡 광고 리포트",
@@ -211,7 +211,7 @@
         <a class="btn btn-primary btn-lg" href="calc.html" data-goatcounter-click="blog59/calc">🧮 내 상품 숫자로 계산하기</a>
         <a class="btn btn-gold btn-lg" href="/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="blog59/free-sample-10p">🎁 무료 맛보기 PDF (10쪽)</a>
       </div>
-      <p class="hero-note">2026-12-07 업데이트 · 읽는 시간 약 11분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
+      <p class="hero-note">2026-12-11 업데이트 · 읽는 시간 약 12분 · 요율은 2026년 11월 기준 · 수익을 보장하지 않습니다.</p>
     </div>
   </section>
 
@@ -455,6 +455,72 @@
       <p>이 표를 4주 쌓으면 광고비를 늘릴 상품과 줄일 상품이 자동으로 갈립니다. <a href="blog-ads-budget-allocation.html">56편 예산 배분</a>의 효자·신상품 구분과 함께 쓰면 월말 재배분이 30분으로 끝납니다.</p>
 
       <p>마지막으로 광고비의 증빙과 부가세는 <a href="blog-ad-cost-tax.html">33편 광고비 세무</a>에서 확인하십시오. 광고비가 매출의 15%를 넘으면 순이익 계산에서 반드시 따로 표시해 두는 편이 좋습니다.</p>
+    </div>
+  </section>
+
+
+  <!-- ================= 5. 리포트 숫자와 정산이 어긋날 때 ================= -->
+  <section class="section" id="s5" aria-labelledby="s5-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Reconcile</p>
+        <h2 id="s5-title">리포트 숫자와 정산이 어긋날 때 보는 네 줄</h2>
+        <p>광고 리포트의 매출과 정산서의 매출은 같지 않습니다. 차이가 나는 자리는 네 곳으로 거의 정해져 있습니다.</p>
+      </div>
+
+      <div class="aeo">
+        리포트와 정산의 차이는 전환 귀속 기간, 취소·반품 차감, 부가세 표기, 광고비 집행 시점 네 줄에서 생깁니다. 리포트는 클릭 후 일정 기간 안의 주문을 매출로 잡고, 정산은 실제 구매 확정과 반품 차감 뒤의 금액을 씁니다. 그래서 리포트 매출이 항상 조금 크게 나옵니다. 차이를 없애려 애쓰지 말고, 네 줄별로 예상 차이를 먼저 적어 두고 그 범위 안에 들어오는지 봅니다.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>표 5. 리포트와 정산의 차이 네 줄 (월 광고비 90만 원·매출 210만 원 예시)</caption>
+          <thead>
+            <tr>
+              <th scope="col">줄</th>
+              <th scope="col">리포트</th>
+              <th scope="col">정산</th>
+              <th scope="col">차이 원인</th>
+              <th scope="col">정상 범위</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">귀속 기간</th>
+              <td>클릭 후 7일 주문 포함</td>
+              <td>월 마감일 확정분만</td>
+              <td>월말 주문이 다음 달로 넘어감</td>
+              <td>매출의 1~3%</td>
+            </tr>
+            <tr>
+              <th scope="row">취소·반품</th>
+              <td>차감 전</td>
+              <td>차감 후</td>
+              <td>반품률 5%면 매출 5% 차이</td>
+              <td>반품률 ±1%p</td>
+            </tr>
+            <tr>
+              <th scope="row">부가세</th>
+              <td>부가세 포함</td>
+              <td>공급가액 기준</td>
+              <td>10% 차이를 매출 차이로 오해</td>
+              <td>항상 1/1.1</td>
+            </tr>
+            <tr>
+              <th scope="row">광고비 시점</th>
+              <td>노출·클릭 발생일</td>
+              <td>청구·결제일</td>
+              <td>월 경계에서 하루 이틀 어긋남</td>
+              <td>일 예산의 2배</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">네 줄을 먼저 빼고 나면 남는 차이는 대개 작습니다. 그 작은 차이를 쫓는 데 시간을 쓰지 말고, 허용 범위를 넘는 달만 원인을 파고들어야 합니다.</p>
+      </div>
+
+      <p>실무에서는 “리포트 ROAS 233%, 정산 기준 201%”처럼 두 숫자를 나란히 적어 두는 것이 가장 편합니다. 부가세를 빼고 반품률을 반영하면 리포트의 233%가 정산 기준 200% 안팎으로 내려오기 때문입니다. 이 변환을 매달 손으로 하지 않으려면, 리포트 파일에서 취소·반품 열만 빼고 계산하는 표를 하나 만들어 두십시오.</p>
+
+      <p>정산 금액 자체가 판매 내역과 맞지 않을 때는 다른 문제입니다. 그때는 광고 리포트가 아니라 주문·회차·입금 세 단위로 대사해야 하며, 방법은 <a href="blog-settlement-reconciliation.html">정산서 대사 3단계</a>에 있습니다. 광고비가 큰 달의 마진은 <a href="calc.html">마진 계산기</a>에 광고비를 넣어 확인하십시오.</p>
     </div>
   </section>
 
