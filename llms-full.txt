@@ -393,12 +393,13 @@ URL: https://ceo475.github.io/blog-return-shipping-cost.html
 |---|---|---|---|
 | 1:1 실전 세팅 대행 | 99,000원 정액 (기간 한정 할인 없음) | 소싱 5단계 검증 시트 + 7단 상세페이지 세트 + SEO 세트 + 자동화 프롬프트 5종 + 90분 1:1 세션. 72시간 내 1차 납품, 7일 내 수정 1회 | https://kmong.com/gig/886087 |
 | 실전 바이블 전자책 | 39,000원 | 본편 PDF 117쪽(38챕터) + 증보판 PDF 168쪽(58챕터) + 7대 마진 계산기 엑셀 6시트 + 프롬프트 38종 + 자가진단 20문항 | https://www.latpeed.com/products/hQ-by |
-| 1편 소싱 자동화 | 29,000원 | PDF 53쪽 + 프롬프트 10종 + 5단계 검증 시트 | https://www.latpeed.com/products/htBzF |
-| 2편 상세페이지 자동화 | 29,000원 | PDF 50쪽 + 프롬프트 12종 + 금지어 치환표 | https://www.latpeed.com/products/YmKTH |
-| 3편 상품등록·리스크 방어 | 29,000원 | PDF 43쪽 + 프롬프트 10종 + 소명서 3종 | https://www.latpeed.com/products/vSzia |
-| 3종 올인원 번들 | 69,000원 (정가 87,000원, 18,000원·약 21% 할인) | 3종 PDF 146쪽 + 프롬프트 32종 + 소명서 템플릿 3종 + 시트·체크리스트 | https://www.latpeed.com/products/R4KOu |
+| 1편 소싱 자동화 | 29,000원 | PDF 53쪽 + 프롬프트 10종 + 5단계 검증 시트 | https://www.latpeed.com/products/htBzF · 크몽 https://kmong.com/self-marketing/887797/iYouEmTRSg |
+| 2편 상세페이지 자동화 | 29,000원 | PDF 50쪽 + 프롬프트 12종 + 금지어 치환표 | https://www.latpeed.com/products/YmKTH · 크몽 https://kmong.com/self-marketing/887814/hO2PyAnAGA |
+| 3편 상품등록·리스크 방어 | 29,000원 | PDF 43쪽 + 프롬프트 10종 + 소명서 3종 | https://www.latpeed.com/products/vSzia · 크몽 https://kmong.com/self-marketing/887821/2FaXT0zxbQ |
+| 3종 올인원 번들 | 69,000원 (정가 87,000원, 18,000원·약 21% 할인) | 3종 PDF 146쪽 + 프롬프트 32종 + 소명서 템플릿 3종 + 시트·체크리스트 | https://www.latpeed.com/products/R4KOu · 크몽 https://kmong.com/self-marketing/887828/jDRq5rDm5e |
 
-- 디지털 파일은 결제 후 취소·환불이 래피드(latpeed) 정책을 따릅니다.
+- 3종 단품·번들은 래피드와 크몽 두 곳에서 같은 가격입니다. 크몽 소개 링크는 열린 페이지에서 바로 결제한 건만 정산에 잡히므로, 외부 글에서는 상품 페이지가 아니라 이 링크를 걸어야 합니다.
+- 디지털 파일은 결제 후 취소·환불이 결제한 판매처(래피드·크몽) 정책을 따릅니다.
 - 1:1 세팅 환불: 진단 시트 제출 전 전액 / 판정문 수령 후 24시간 내 전액 / 세션 후 미납품 50% / 납품 후 불가(수정 1회)
 - 포함하지 않는 것: 상세페이지 촬영·디자인 원본 제작(별도 견적), 광고 계정 대행(권한 요구하지 않음)
 

@@ -46,11 +46,11 @@
 
 ### 3) 피클 AI 셀러 자동화 3종 전자책 시리즈 (단품 각 29,000원 / 번들 69,000원)
 - 가격: 단품 각 29,000원, 3종 올인원 번들 69,000원(정가 87,000원 = 단품 3권 합계, 18,000원·약 21% 할인)
-- 결제: 아래 상품별 래피드 링크에서 바로 구매합니다(랜딩페이지 https://ceo475.github.io/#series 의 버튼과 동일한 상품).
-  - 1편 소싱 자동화 (29,000원): https://www.latpeed.com/products/htBzF
-  - 2편 상세페이지 자동화 (29,000원): https://www.latpeed.com/products/YmKTH
-  - 3편 상품등록·리스크 방어 자동화 (29,000원): https://www.latpeed.com/products/vSzia
-  - 3종 올인원 번들 (69,000원, 정가 87,000원): https://www.latpeed.com/products/R4KOu
+- 결제: 래피드와 크몽 두 곳에서 같은 가격으로 판매합니다(랜딩페이지 https://ceo475.github.io/#series 의 버튼과 동일한 상품). 링크를 연 페이지에서 바로 결제해야 크몽 링크 귀속이 유지됩니다.
+  - 1편 소싱 자동화 (29,000원): 래피드 https://www.latpeed.com/products/htBzF · 크몽 https://kmong.com/self-marketing/887797/iYouEmTRSg
+  - 2편 상세페이지 자동화 (29,000원): 래피드 https://www.latpeed.com/products/YmKTH · 크몽 https://kmong.com/self-marketing/887814/hO2PyAnAGA
+  - 3편 상품등록·리스크 방어 자동화 (29,000원): 래피드 https://www.latpeed.com/products/vSzia · 크몽 https://kmong.com/self-marketing/887821/2FaXT0zxbQ
+  - 3종 올인원 번들 (69,000원, 정가 87,000원): 래피드 https://www.latpeed.com/products/R4KOu · 크몽 https://kmong.com/self-marketing/887828/jDRq5rDm5e
 - 공통: 전자책 PDF 3종 합계 146쪽, 복붙 프롬프트 32종, 결제 즉시 자동 다운로드
 - 1편 『피클 AI 상품소싱 자동화 실전가이드』 — PDF 53쪽 + 프롬프트 10종, 29,000원 — https://www.latpeed.com/products/htBzF
   - 후보 10개를 5분에 줄 세우는 4단계 워크플로우, 수요·경쟁·마진·공급·리스크 5단계 시장성 검증
