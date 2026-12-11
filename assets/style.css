@@ -570,6 +570,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .offer ul { font-size: .94rem; color: var(--ink-soft); }
 .offer .offer-actions { margin-top: auto; padding-top: 8px; }
 .offer .offer-actions .btn { width: 100%; }
+/* 보조 결제 채널(크몽) — 주 버튼 아래 한 줄 */
+.alt-channel { margin: 10px 0 0; text-align: center; font-size: .9rem; color: var(--ink-soft); }
+.alt-channel a { font-weight: 700; }
 
 /* ---------- 3종 시리즈 ---------- */
 .series-grid {
