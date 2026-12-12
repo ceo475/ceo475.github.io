@@ -67,6 +67,42 @@
 @media (max-width: 360px) {
   .mobile-bar.mb-calc .btn { font-size: .75rem; }
 }
+/* 2026-12-12 모바일 결제 동선 — 결과 직후 유료 승격·입력하면 유료 단일 바·폼 앵커 */
+#calcForm { scroll-margin-top: 80px; }
+.calc-next .btn-primary.btn-lg { width: 100%; }
+.calc-live { display: none; }
+@media (max-width: 920px) {
+  .calc-live {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: -4px 0 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #cfe6d8;
+    background: #f1f8f3;
+    font-size: .84rem;
+    font-weight: 700;
+    color: #4a5a6a;
+  }
+  .calc-live b { font-size: .98rem; color: #131c2b; font-variant-numeric: tabular-nums; }
+  .calc-live b.neg { color: #c2410c; }
+  .calc-live b.pos { color: #14663a; }
+  .calc-live .cl-jump {
+    margin-left: auto;
+    color: var(--orange-600);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+}
+.mobile-bar.mb-paid .mb-free { display: none; }
+.mobile-bar.mb-paid .btn-primary { flex: 1 1 100%; font-size: .9rem; }
+@media (max-width: 420px) {
+  .calc-next .btn-primary.btn-lg { font-size: 1rem; padding: 16px 12px; }
+}
 </style>
 
 <!-- Open Graph -->
@@ -175,7 +211,7 @@
 <script data-goatcounter="https://ceo475.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 
-<body>
+<body class="page-funnel">
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
 <header class="site-header">
@@ -216,7 +252,7 @@
 
       <div class="hero-cta">
         <a class="btn btn-gold btn-lg" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p-hero">🎁 무료 10쪽 PDF 받기</a>
-        <a class="btn btn-outline btn-lg" href="#calc" data-goatcounter-click="calc/jump-to-form">🧮 바로 계산해 보기</a>
+        <a class="btn btn-outline btn-lg" href="#calcForm" data-goatcounter-click="calc/jump-to-form">🧮 바로 계산해 보기</a>
       </div>
       <p class="hero-note">결제·회원가입 없이 PDF로 바로 받습니다. 계산기가 못 잡는 <strong>보관료·반품 회수비·월 이용료</strong>까지 10쪽으로 정리했습니다.</p>
     </div>
@@ -238,6 +274,11 @@
       <div class="calculator">
         <form class="panel calc-form" id="calcForm" autocomplete="off" aria-label="마진 계산 입력">
           <p class="panel-title">입력값</p>
+
+          <div class="calc-live" id="calcLive">
+            <span>건당 <b id="liveAfter">−355원</b> · 손익분기 ROAS <b id="liveBep">232%</b></span>
+            <a class="cl-jump" href="#resultPanel" data-goatcounter-click="calc/live-result-jump">결과 자세히 ↓</a>
+          </div>
 
           <div class="field-row">
             <div class="field">
@@ -311,10 +352,10 @@
           </div>
 
           <div class="calc-next">
-            <p class="cn-label">이 결과에 빠진 3곳</p>
-            <p>방금 계산은 <b>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원</b>을 빼고 낸 값입니다. 이 3곳에서 새는 돈을 막는 자가점검표와 80cm 경계 방어 5단계를 <b>10쪽</b>으로 정리했습니다.</p>
-            <a class="btn btn-gold" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p-result">🎁 무료 10쪽 점검표 바로 받기</a>
-            <p class="cn-more"><a href="https://www.latpeed.com/products/htBzF" data-goatcounter-click="calc/htbzf-result" rel="noopener">📘 이 계산식 그대로 내 상품에 적용하는 29,000원 단품 — 마진·손익분기 ROAS 역산 (상품소싱 편, 53쪽) →</a></p>
+            <p class="cn-label">이 결과를 내 상품에</p>
+            <p>방금 계산은 <b>보관료(입고 30일 초과) · 반품 회수·재입고비(월 20건 초과) · 월 이용료 55,000원</b>을 빼고 낸 값입니다. 이 계산식을 내 판매가·원가·카테고리 요율에 그대로 넣는 방법과, 새는 3곳을 막는 자가점검표·80cm 경계 방어 5단계를 <b>상품소싱 편 53쪽</b>으로 정리했습니다.</p>
+            <a class="btn btn-primary btn-lg" href="https://www.latpeed.com/products/htBzF" data-goatcounter-click="calc/htbzf-result" rel="noopener">내 상품에 적용하기 · 29,000원</a>
+            <p class="cn-more">돈 안 쓰고 먼저 볼 것: <a href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p-result">무료 10쪽 점검표 PDF 받기 →</a></p>
           </div>
 
           <div class="calc">
@@ -380,7 +421,7 @@
         <div class="cb-actions">
           <a class="btn btn-gold btn-lg" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p">🎁 무료 10쪽 점검표 받기 (0원)</a>
           <a class="btn btn-outline btn-lg" href="https://www.latpeed.com/products/htBzF" data-goatcounter-click="calc/htbzf" rel="noopener">📘 29,000원 단품 — 마진·손익분기 ROAS 역산 (상품소싱 편)</a>
-          <p class="alt-channel">같은 책을 <a href="https://kmong.com/self-marketing/887797/iYouEmTRSg" data-goatcounter-click="kmong/887797" rel="noopener">크몽에서도 29,000원</a>에 받을 수 있습니다. 3종 단품·69,000원 번들도 크몽에 있습니다 — <a href="https://kmong.com/self-marketing/887814/hO2PyAnAGA" data-goatcounter-click="kmong/887814" rel="noopener">상세페이지</a> · <a href="https://kmong.com/self-marketing/887821/2FaXT0zxbQ" data-goatcounter-click="kmong/887821" rel="noopener">상품등록</a> · <a href="https://kmong.com/self-marketing/887828/jDRq5rDm5e" data-goatcounter-click="kmong/887828" rel="noopener">3종 번들 69,000원</a></p>
+          <p class="alt-channel">크몽은 결제 수수료 4.5%(VAT 포함)가 더해져 이 책의 실결제가 <b>30,305원</b>입니다. 수수료가 붙지 않는 <a href="https://www.latpeed.com/products/htBzF" data-goatcounter-click="calc/htbzf" rel="noopener">래피드 29,000원 직결제</a>를 먼저 권합니다. 크몽에는 3종 단품(각 30,305원)과 69,000원 번들(72,105원)도 있습니다 — <a href="https://kmong.com/self-marketing/887797/iYouEmTRSg" data-goatcounter-click="kmong/887797" rel="noopener">소싱</a> · <a href="https://kmong.com/self-marketing/887814/hO2PyAnAGA" data-goatcounter-click="kmong/887814" rel="noopener">상세페이지</a> · <a href="https://kmong.com/self-marketing/887821/2FaXT0zxbQ" data-goatcounter-click="kmong/887821" rel="noopener">상품등록</a> · <a href="https://kmong.com/self-marketing/887828/jDRq5rDm5e" data-goatcounter-click="kmong/887828" rel="noopener">3종 번들</a></p>
           <a class="btn btn-ghost btn-lg" href="https://kmong.com/gig/886087" data-goatcounter-click="calc/kmong" rel="noopener">직접 세팅이 막히면 1:1 세팅 99,000원</a>
         </div>
       </aside>
@@ -482,7 +523,8 @@
         로켓그로스 입출고·배송비는 포장 후 세 변의 합과 무게 중 더 높은 구간으로 정해집니다. 극소형(80cm 이하·2kg 이하)과 소형(100cm 이하·5kg 이하)의 단가 차이는 부가세 별도 250원, 포함 275원입니다. 79cm로 재었는데 OPP 비닐 날개가 2cm 삐져나와 81cm로 찍히면 그 순간 소형 요금이 붙고, 월 500개면 13만 7,500원이 사라집니다.
       </div>
 
-      <div class="table-wrap" style="background:transparent;border-color:rgba(255,255,255,.14)">
+      <div class="table-wrap table-wrap-wide" style="background:transparent;border-color:rgba(255,255,255,.14)">
+        <p class="table-hint" style="color:#93a2b5">← 이 표는 좌우로 밀어서 보세요 →</p>
         <table class="tier-table" style="color:#dbe4ee">
           <caption style="color:#93a2b5">표 2. 사이즈 6단계와 계산기 기준 단가 (부가세 별도)</caption>
           <thead>
@@ -758,8 +800,8 @@
 </footer>
 
 <div class="mobile-bar mb-calc" role="complementary" aria-label="모바일 무료 PDF·단품 바">
-  <a class="btn btn-gold btn-sm" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p-bar">🎁 무료 10쪽 PDF</a>
-  <a class="btn btn-primary btn-sm" href="https://www.latpeed.com/products/htBzF" data-goatcounter-click="calc/htbzf-bar" rel="noopener">📘 29,000원 단품</a> 
+  <a class="btn btn-gold btn-sm mb-free" href="https://ceo475.github.io/assets/coupang-ai-free-sample-10p.pdf" download data-goatcounter-click="calc/free-sample-10p-bar">🎁 무료 10쪽 PDF</a>
+  <a class="btn btn-primary btn-sm" id="barPaid" href="https://www.latpeed.com/products/htBzF" data-goatcounter-click="calc/htbzf-bar" rel="noopener">📘 29,000원 단품</a>
 </div>
 
 <script>
@@ -901,6 +943,18 @@
       dietLine.innerHTML = "한 단계만 내려도 <b>건당 " + won(d.dietUnit) + "원</b>, <b>월 " + won(d.dietMonth) + "원</b>이 남습니다. " + d.size.name + "(" + won(d.size.base) + "원) → " + SIZES[d.idx - 1].name + "(" + won(d.downBase) + "원) 기준입니다.";
     }
 
+    // 모바일 입력 패널의 실시간 요약 (결과 패널까지 스크롤하지 않아도 보임)
+    var liveAfter = el("liveAfter");
+    var liveBep = el("liveBep");
+    if (liveAfter) {
+      liveAfter.textContent = signed(d.after);
+      liveAfter.className = d.after < 0 ? "neg" : "pos";
+    }
+    if (liveBep) {
+      liveBep.textContent = d.bep === null ? "계산 불가" : d.bep + "%";
+      liveBep.className = d.bep === null || d.roas < d.bep ? "neg" : "pos";
+    }
+
     // 판정 배너
     var verdict = el("verdict");
     var big = el("verdictBig");
@@ -1014,11 +1068,20 @@
     render();
   });
 
+  // 첫 입력·값 변경에서 하단 바를 유료 단일 CTA로 전환 (2026-12-12)
+  var mobileBar = document.querySelector(".mobile-bar.mb-calc");
+  var barPaid = el("barPaid");
+  function promotePaidBar() {
+    if (!mobileBar || mobileBar.classList.contains("mb-paid")) { return; }
+    mobileBar.classList.add("mb-paid");
+    if (barPaid) { barPaid.textContent = "내 상품에 적용하기 29,000원"; }
+  }
+
   [inputPrice, inputCost, inputFee, inputRoas, inputQty].forEach(function (node) {
-    node.addEventListener("input", render);
-    node.addEventListener("change", render);
+    node.addEventListener("input", function () { promotePaidBar(); render(); });
+    node.addEventListener("change", function () { promotePaidBar(); render(); });
   });
-  inputSize.addEventListener("change", render);
+  inputSize.addEventListener("change", function () { promotePaidBar(); render(); });
 
   render();
 })();
