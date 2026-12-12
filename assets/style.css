@@ -501,6 +501,30 @@ tbody th { font-weight: 700; color: var(--ink); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .table-note { font-size: .84rem; color: var(--ink-mute); margin-bottom: 0; }
 
+/* 모바일 표 — 오른쪽 잘림 방지: 폭 좁은 표는 화면에 맞추고, 열이 많은 표는 가로 스크롤 + 안내 (2026-12-12) */
+.table-hint { display: none; }
+@media (max-width: 720px) {
+  /* 적용 범위: index.html·calc.html(body.page-funnel)만 — 다른 글의 표는 기존 스크롤 유지 */
+  .page-funnel .table-wrap { -webkit-overflow-scrolling: touch; }
+  .page-funnel .table-wrap table { min-width: 0; font-size: .82rem; }
+  .page-funnel .table-wrap thead th { white-space: normal; font-size: .78rem; line-height: 1.35; }
+  .page-funnel .table-wrap th, .page-funnel .table-wrap td { padding: 9px 8px; }
+  .page-funnel .table-wrap caption { padding: 12px 12px 0; font-size: .78rem; line-height: 1.45; }
+  .page-funnel .table-wrap td, .page-funnel .table-wrap th { word-break: keep-all; overflow-wrap: anywhere; }
+  .page-funnel .table-wrap td.num, .page-funnel .table-wrap th.num { white-space: nowrap; }
+  /* 5열 이상 — 화면에 욱여넣으면 읽을 수 없음: 스크롤 + 힌트 */
+  .page-funnel .table-wrap-wide table { min-width: 620px; }
+  .page-funnel .table-wrap-wide thead th { white-space: nowrap; }
+  .page-funnel .table-wrap-wide .table-hint {
+    display: block;
+    margin: 0;
+    padding: 10px 12px 2px;
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--ink-mute);
+  }
+}
+
 /* 계산 예시 */
 .calc {
   background: #fff;
@@ -808,9 +832,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   align-items: center;
   gap: 10px;
 }
-.mobile-bar .mb-price { color: #fff; font-size: .8rem; line-height: 1.3; }
-.mobile-bar .mb-price b { display: block; color: var(--orange-500); font-size: 1.06rem; letter-spacing: -.02em; }
-.mobile-bar .btn { flex: 1; }
+.mobile-bar .mb-price { flex: none; color: #fff; font-size: .74rem; line-height: 1.25; white-space: nowrap; }
+.mobile-bar .mb-price b { display: block; color: var(--orange-500); font-size: 1rem; letter-spacing: -.02em; }
+.mobile-bar .btn { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
 @media (max-width: 720px) {
   .mobile-bar { display: flex; }
   body { padding-bottom: 76px; }
